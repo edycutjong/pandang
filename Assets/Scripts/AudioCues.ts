@@ -6,7 +6,7 @@
 // actually started on a source with a clip (skipped counts the rest); a listener won back while queued is dropped (cancel).
 // Must not: decide when a listener fades (AttentionModel does) or touch visuals.
 
-import {APPLAUSE_VOLUME, CHIME_GAP_S, CHIME_VOLUME, LOG_TAG} from "./PandangConfig"
+import {APPLAUSE_VOLUME, ARC_RADIUS_CM, CHIME_GAP_S, CHIME_VOLUME, LOG_TAG} from "./PandangConfig"
 
 export interface ChimePlay {
   seat: number
@@ -132,7 +132,9 @@ export class AudioCues {
       a.spatialAudio.enabled = true
       a.spatialAudio.positionEffect.enabled = true
       a.spatialAudio.distanceEffect.enabled = true
-      a.spatialAudio.distanceEffect.minDistance = 100 // full level inside 1 m; the seats sit at 2.5 m
+      // every seat sits ARC_RADIUS_CM from the start pose, so distance carries no information here: keep the chime at
+      // full level out to 1.2 x the arc radius (a lean or a step back does not quieten it); direction comes from positionEffect
+      a.spatialAudio.distanceEffect.minDistance = ARC_RADIUS_CM * 1.2
       a.spatialAudio.distanceEffect.maxDistance = 1500
     }
     return a

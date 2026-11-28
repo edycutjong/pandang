@@ -3,7 +3,7 @@
 // Same real path as every live scenario: ViewRig rotation -> Camera -> GazeSource -> AimResolver -> AttentionModel ->
 // views -> End (LEAF interactor) -> debrief. No test-aim override (PandangLive.init asserts it off).
 // Beats: land listeners 2, 3, 4 in turn while 5 is ignored; hold a view between 4 and 5 from about 6.5 s, so the whole
-// cooling of 5 (COOL_START_S to FADE_END_S after Start) plays beside a freshly warmed 4, until 5 fades and chimes; land 5 (it warms again); a circular round-robin until the live coverage reaches TARGET;
+// cooling of 5 (COOL_START_S to FADE_END_S after Start) plays beside a freshly warmed 4, until 5 fades and chimes; land 5 (its first contact: it warms); a circular round-robin until the live coverage reaches TARGET;
 // turn back to the start pose; End; after the cheer, step the view back STEP_BACK_CM for an overview of the debrief.
 // It asserts what it shows (every look landed through the real resolver, 5 chimed once before its first contact, the
 // debrief passed) and prints PANDANG_BROLL marks used to label the recording. The LEAF log overlay

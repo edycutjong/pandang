@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pandang · architecture as built</title>
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600&family=Recursive:wght,MONO@400..600,1&family=Ultra&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: #1C1310; color: #F7EDE0; font-family: 'Lexend', system-ui, sans-serif;
+           min-height: 100vh; display: flex; flex-direction: column; align-items: center; padding: 2.5rem 1.5rem; }
+    .frame { width: 100%; max-width: 1280px; min-width: 0; }
+    /* The SVG keeps its readable width (min-width == viewBox width); this wrapper scrolls on a narrow screen. */
+    .diagram-container { width: 100%; overflow-x: auto; }
+    svg { width: 100%; min-width: 1280px; display: block; }
+    .note { max-width: 72ch; margin: 1.25rem 0 0 0; font-size: 0.875rem; line-height: 1.55; color: #B5A595; }
+    .note code { font-family: 'Recursive', ui-monospace, monospace; font-size: 0.8rem; color: #F7EDE0; }
+    @media print {
+      .diagram-container { overflow-x: visible; }
+      svg { min-width: 0; }
+    }
+  </style>
+</head>
+<body>
+  <main class="frame">
+    <div class="diagram-container">
+      <svg viewBox="0 0 1280 864" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="architecture-title architecture-desc">
+        <title id="architecture-title">Pandang architecture, as built</title>
+        <desc id="architecture-desc">Every frame PandangController reads the camera's view from GazeSource, asks AimResolver which listener it is on, and lets AttentionModel decide when a 1.5 second look lands contact; the resulting states go to the six ListenerViews, a fade or a pass to AudioCues, and the End coverage to DebriefUI, while LEAF scenarios in the Lens Studio preview drive the real view and check the two pure modules.</desc>
+        <defs>
+          <style>
+    .t-title { font-family: 'Ultra', 'Alfa Slab One', Georgia, serif; font-size: 34px; }
+    .t-eyebrow { font-family: 'Lexend', system-ui, sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.16em; }
+    .t-zone { font-family: 'Lexend', system-ui, sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.12em; }
+    .t-tag { font-family: 'Lexend', system-ui, sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.12em; }
+    .t-sub { font-family: 'Lexend', system-ui, sans-serif; font-size: 15px; }
+    .t-name { font-family: 'Lexend', system-ui, sans-serif; font-size: 17px; font-weight: 600; }
+    .t-desc { font-family: 'Lexend', system-ui, sans-serif; font-size: 13.5px; }
+    .t-foot { font-family: 'Lexend', system-ui, sans-serif; font-size: 13.5px; font-weight: 600; }
+    .t-label { font-family: 'Lexend', system-ui, sans-serif; font-size: 12px; font-weight: 600; letter-spacing: 0.06em; }
+    .t-legend { font-family: 'Lexend', system-ui, sans-serif; font-size: 12.5px; }
+    .t-note { font-family: 'Lexend', system-ui, sans-serif; font-size: 11.5px; }
+    .t-badge { font-family: 'Lexend', system-ui, sans-serif; font-size: 11.5px; font-weight: 600; }
+    .t-badge-s { font-family: 'Lexend', system-ui, sans-serif; font-size: 10px; font-weight: 600; }
+    .t-mono { font-family: 'Recursive', ui-monospace, monospace; font-size: 12px; }
+    .t-chip { font-family: 'Recursive', ui-monospace, monospace; font-size: 11px; }
+</style>
+          <marker id="arch-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#B5A595"/></marker>
+          <marker id="arch-arrow-ink" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#F7EDE0"/></marker>
+          <linearGradient id="arch-cooling" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFB861"/><stop offset="1" stop-color="#BFD0F2"/></linearGradient>
+        </defs>
+<rect width="1280" height="864" fill="#1C1310"/>
+<text x="40" y="56" class="t-eyebrow" fill="#B5A595">PANDANG · LENS ARCHITECTURE, AS BUILT</text>
+<text x="40" y="100" class="t-title" fill="#F7EDE0">How a held look warms a listener</text>
+<text x="40" y="132" class="t-sub" fill="#B5A595">Every box is a file in this repo; solid arrows are data. PandangController.ts moves it every frame, and on a press, a fade or End.</text>
+<text x="40" y="180" class="t-eyebrow" fill="#B5A595">WHAT YOU DO</text>
+<text x="320" y="180" class="t-eyebrow" fill="#B5A595">WHAT THE LENS DECIDES</text>
+<text x="968" y="180" class="t-eyebrow" fill="#B5A595">WHAT YOU SEE AND HEAR</text>
+<rect data-zone="pure" x="320" y="324" width="568" height="180" rx="10" fill="none" stroke="rgba(247,237,224,0.16)" stroke-width="1"/>
+<text x="336" y="346" class="t-zone" fill="#B5A595">PURE TYPESCRIPT · NO LENS API · ALSO RUNS UNDER NODE</text>
+<rect data-zone="leaf" x="40" y="536" width="696" height="224" rx="10" fill="none" stroke="rgba(247,237,224,0.22)" stroke-width="1" stroke-dasharray="4,4"/>
+<path data-edge="view-dir" d="M232,426 H333" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="#F7EDE0" stroke-width="2" marker-end="url(#arch-arrow-ink)"/>
+<path data-edge="seat" d="M576,426 H637" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="#F7EDE0" stroke-width="2" marker-end="url(#arch-arrow-ink)"/>
+<path data-edge="states" d="M872,426 H965" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="#F7EDE0" stroke-width="2" marker-end="url(#arch-arrow-ink)"/>
+<path data-edge="press" d="M232,248 H317" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="#B5A595" stroke-width="1.25" marker-end="url(#arch-arrow)"/>
+<path data-edge="spawn" d="M888,248 H965" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="#B5A595" stroke-width="1.25" marker-end="url(#arch-arrow)"/>
+<path data-edge="fade-pass" d="M832,488 V574 Q832,582 840,582 H965" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="#B5A595" stroke-width="1.25" marker-end="url(#arch-arrow)"/>
+<path data-edge="coverage" d="M772,488 V698 Q772,706 780,706 H965" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="#B5A595" stroke-width="1.25" marker-end="url(#arch-arrow)"/>
+<path data-edge="turns" d="M136,556 V491" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="#B5A595" stroke-width="1.1" stroke-dasharray="4,3" marker-end="url(#arch-arrow)"/>
+<path data-edge="cases-aim" d="M456,556 V491" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="#B5A595" stroke-width="1.1" stroke-dasharray="4,3" marker-end="url(#arch-arrow)"/>
+<path data-edge="cases-model" d="M680,556 V491" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="#B5A595" stroke-width="1.1" stroke-dasharray="4,3" marker-end="url(#arch-arrow)"/>
+<rect data-label-mask="1" x="236" y="402" width="80" height="16" rx="2" fill="#1C1310"/>
+<text x="276" y="414" class="t-label" fill="#F7EDE0" text-anchor="middle">VIEW DIR</text>
+<rect data-label-mask="1" x="576" y="402" width="64" height="16" rx="2" fill="#1C1310"/>
+<text x="608" y="414" class="t-label" fill="#F7EDE0" text-anchor="middle">SEAT i</text>
+<rect data-label-mask="1" x="896" y="402" width="64" height="16" rx="2" fill="#1C1310"/>
+<text x="928" y="414" class="t-label" fill="#F7EDE0" text-anchor="middle">STATES</text>
+<rect data-label-mask="1" x="248" y="224" width="56" height="16" rx="2" fill="#1C1310"/>
+<text x="276" y="236" class="t-label" fill="#B5A595" text-anchor="middle">PRESS</text>
+<rect data-label-mask="1" x="900" y="224" width="56" height="16" rx="2" fill="#1C1310"/>
+<text x="928" y="236" class="t-label" fill="#B5A595" text-anchor="middle">SPAWN</text>
+<rect data-label-mask="1" x="851" y="558" width="104" height="16" rx="2" fill="#1C1310"/>
+<text x="903" y="570" class="t-label" fill="#B5A595" text-anchor="middle">FADE · PASS</text>
+<rect data-label-mask="1" x="811" y="682" width="124" height="16" rx="2" fill="#1C1310"/>
+<text x="873" y="694" class="t-label" fill="#B5A595" text-anchor="middle">END: COVERAGE</text>
+<rect data-label-mask="1" x="144" y="512" width="96" height="16" rx="2" fill="#1C1310"/>
+<text x="192" y="524" class="t-label" fill="#B5A595" text-anchor="middle">TURNS VIEW</text>
+<rect data-label-mask="1" x="464" y="512" width="80" height="16" rx="2" fill="#1C1310"/>
+<text x="504" y="524" class="t-label" fill="#B5A595" text-anchor="middle">17 CASES</text>
+<rect data-label-mask="1" x="592" y="512" width="80" height="16" rx="2" fill="#1C1310"/>
+<text x="632" y="524" class="t-label" fill="#B5A595" text-anchor="middle">21 CASES</text>
+<g data-node="main-button">
+<rect x="40" y="196" width="192" height="104" rx="6" fill="#1C1310"/>
+<rect data-role="bounds" x="40" y="196" width="192" height="104" rx="6" fill="rgba(247,237,224,0.04)" stroke="rgba(247,237,224,0.42)" stroke-width="1"/>
+<text x="56" y="226" class="t-name" fill="#F7EDE0">MainButtonUI.ts</text>
+<text x="56" y="248" class="t-desc" fill="rgba(247,237,224,0.88)">One button: Start,</text>
+<text x="56" y="266" class="t-desc" fill="rgba(247,237,224,0.88)">End, Rehearse again.</text>
+<text x="56" y="288" class="t-mono" fill="#B5A595">onPress · UI Kit</text>
+</g>
+<g data-node="gaze">
+<rect x="40" y="364" width="192" height="124" rx="6" fill="#1C1310"/>
+<rect data-role="bounds" x="40" y="364" width="192" height="124" rx="6" fill="rgba(247,237,224,0.04)" stroke="rgba(247,237,224,0.42)" stroke-width="1"/>
+<circle cx="208" cy="388" r="10" fill="#1C1310" stroke="rgba(247,237,224,0.7)" stroke-width="1.2"/>
+<text x="208" y="392" class="t-badge" fill="#F7EDE0" text-anchor="middle">1</text>
+<text x="56" y="394" class="t-name" fill="#F7EDE0">GazeSource.ts</text>
+<text x="56" y="416" class="t-desc" fill="rgba(247,237,224,0.88)">Head direction =</text>
+<text x="56" y="434" class="t-desc" fill="rgba(247,237,224,0.88)">the camera&#x27;s view,</text>
+<text x="56" y="452" class="t-desc" fill="rgba(247,237,224,0.88)">every frame.</text>
+<text x="56" y="474" class="t-mono" fill="#B5A595">viewDir()</text>
+</g>
+<g data-node="controller">
+<rect x="320" y="196" width="568" height="104" rx="6" fill="#1C1310"/>
+<rect data-role="bounds" x="320" y="196" width="568" height="104" rx="6" fill="rgba(247,237,224,0.07)" stroke="rgba(247,237,224,0.62)" stroke-width="1.3"/>
+<text x="336" y="226" class="t-name" fill="#F7EDE0">PandangController.ts</text>
+<text x="872" y="218" class="t-tag" fill="#B5A595" text-anchor="end">THE HUB</text>
+<text x="336" y="250" class="t-desc" fill="rgba(247,237,224,0.88)">Phases idle → running → debrief, one press each. Every frame:</text>
+<text x="336" y="280" class="t-mono" fill="#B5A595">stepModel():</text>
+<circle cx="442" cy="276" r="8" fill="#1C1310" stroke="rgba(247,237,224,0.7)" stroke-width="1.1"/>
+<text x="442" y="279.5" class="t-badge-s" fill="#F7EDE0" text-anchor="middle">1</text>
+<text x="454" y="280" class="t-mono" fill="#F7EDE0">read view</text>
+<circle cx="541" cy="276" r="8" fill="#1C1310" stroke="rgba(247,237,224,0.7)" stroke-width="1.1"/>
+<text x="541" y="279.5" class="t-badge-s" fill="#F7EDE0" text-anchor="middle">2</text>
+<text x="553" y="280" class="t-mono" fill="#F7EDE0">resolveAim</text>
+<circle cx="647" cy="276" r="8" fill="#1C1310" stroke="rgba(247,237,224,0.7)" stroke-width="1.1"/>
+<text x="647" y="279.5" class="t-badge-s" fill="#F7EDE0" text-anchor="middle">3</text>
+<text x="659" y="280" class="t-mono" fill="#F7EDE0">model.step</text>
+<circle cx="753" cy="276" r="8" fill="#1C1310" stroke="rgba(247,237,224,0.7)" stroke-width="1.1"/>
+<text x="753" y="279.5" class="t-badge-s" fill="#F7EDE0" text-anchor="middle">4</text>
+<text x="765" y="280" class="t-mono" fill="#F7EDE0">render</text>
+</g>
+<g data-node="aim">
+<rect x="336" y="364" width="240" height="124" rx="6" fill="#1C1310"/>
+<rect data-role="bounds" x="336" y="364" width="240" height="124" rx="6" fill="rgba(247,237,224,0.07)" stroke="rgba(247,237,224,0.62)" stroke-width="1.3"/>
+<circle cx="552" cy="388" r="10" fill="#1C1310" stroke="rgba(247,237,224,0.7)" stroke-width="1.2"/>
+<text x="552" y="392" class="t-badge" fill="#F7EDE0" text-anchor="middle">2</text>
+<text x="352" y="394" class="t-name" fill="#F7EDE0">AimResolver.ts</text>
+<text x="352" y="416" class="t-desc" fill="rgba(247,237,224,0.88)">Which listener is the view on?</text>
+<text x="352" y="434" class="t-desc" fill="rgba(247,237,224,0.88)">Nearest SeatArc figure in 10°;</text>
+<text x="352" y="452" class="t-desc" fill="rgba(247,237,224,0.88)">the MainButtonUI rect blocks it.</text>
+<text x="352" y="474" class="t-mono" fill="#B5A595">resolveAim() → seat | null</text>
+</g>
+<g data-node="model">
+<rect x="640" y="364" width="232" height="124" rx="6" fill="#1C1310"/>
+<rect data-role="bounds" x="640" y="364" width="232" height="124" rx="6" fill="rgba(255,184,97,0.09)" stroke="#FFB861" stroke-width="1.6"/>
+<circle cx="848" cy="388" r="10" fill="#1C1310" stroke="#FFB861" stroke-width="1.2"/>
+<text x="848" y="392" class="t-badge" fill="#FFB861" text-anchor="middle">3</text>
+<text x="656" y="394" class="t-name" fill="#F7EDE0">AttentionModel.ts</text>
+<text x="656" y="416" class="t-desc" fill="rgba(247,237,224,0.88)">A 1.5 s look lands contact.</text>
+<text x="656" y="434" class="t-desc" fill="rgba(247,237,224,0.88)">8 s later warmth drops; faded</text>
+<text x="656" y="452" class="t-desc" fill="rgba(247,237,224,0.88)">at 15 s. Pass: coverage ≥ 70 %.</text>
+<text x="656" y="474" class="t-mono" fill="#B5A595">step(dt, aimed) · debrief()</text>
+</g>
+<g data-node="seat-arc">
+<rect x="968" y="196" width="272" height="104" rx="6" fill="#1C1310"/>
+<rect data-role="bounds" x="968" y="196" width="272" height="104" rx="6" fill="none" stroke="rgba(247,237,224,0.34)" stroke-width="1"/>
+<text x="984" y="226" class="t-name" fill="#F7EDE0">SeatArc.ts</text>
+<text x="984" y="248" class="t-desc" fill="rgba(247,237,224,0.88)">On Start: 6 seats over 120°,</text>
+<text x="984" y="266" class="t-desc" fill="rgba(247,237,224,0.88)">250 cm out, fixed in the room.</text>
+<text x="984" y="288" class="t-mono" fill="#B5A595">spawn() → 6 ListenerViews</text>
+</g>
+<g data-node="listener">
+<rect x="968" y="364" width="272" height="140" rx="6" fill="#1C1310"/>
+<rect data-role="bounds" x="968" y="364" width="272" height="140" rx="6" fill="none" stroke="rgba(247,237,224,0.34)" stroke-width="1"/>
+<circle cx="1216" cy="388" r="10" fill="#1C1310" stroke="rgba(247,237,224,0.7)" stroke-width="1.2"/>
+<text x="1216" y="392" class="t-badge" fill="#F7EDE0" text-anchor="middle">4</text>
+<text x="984" y="394" class="t-name" fill="#F7EDE0">ListenerView.ts</text>
+<text x="984" y="416" class="t-desc" fill="rgba(247,237,224,0.88)">One per seat (×6): nods when</text>
+<text x="984" y="434" class="t-desc" fill="rgba(247,237,224,0.88)">contact lands, glows at End.</text>
+<rect x="984" y="444" width="60" height="20" rx="2" fill="none" stroke="rgba(247,237,224,0.6)" stroke-width="1"/>
+<text x="1014" y="458" class="t-chip" fill="rgba(247,237,224,0.85)" text-anchor="middle">waiting</text>
+<rect x="1050" y="444" width="40" height="20" rx="2" fill="rgba(255,184,97,0.16)" stroke="#FFB861" stroke-width="1"/>
+<text x="1070" y="458" class="t-chip" fill="#FFB861" text-anchor="middle">warm</text>
+<rect x="1096" y="444" width="60" height="20" rx="2" fill="none" stroke="url(#arch-cooling)" stroke-width="1"/>
+<text x="1126" y="458" class="t-chip" fill="#DFC4A9" text-anchor="middle">cooling</text>
+<rect x="1162" y="444" width="48" height="20" rx="2" fill="none" stroke="rgba(191,208,242,0.5)" stroke-width="1"/>
+<text x="1186" y="458" class="t-chip" fill="rgba(191,208,242,0.9)" text-anchor="middle">faded</text>
+<text x="984" y="484" class="t-mono" fill="#B5A595">render() · FacetMesh.ts geometry</text>
+</g>
+<g data-node="audio">
+<rect x="968" y="528" width="272" height="108" rx="6" fill="#1C1310"/>
+<rect data-role="bounds" x="968" y="528" width="272" height="108" rx="6" fill="none" stroke="rgba(247,237,224,0.34)" stroke-width="1"/>
+<text x="984" y="558" class="t-name" fill="#F7EDE0">AudioCues.ts</text>
+<text x="984" y="580" class="t-desc" fill="rgba(247,237,224,0.88)">Spatial chime from a faded seat;</text>
+<text x="984" y="598" class="t-desc" fill="rgba(247,237,224,0.88)">applause on a pass.</text>
+<text x="984" y="620" class="t-mono" fill="#B5A595">GeneratedSFX/pandang_*.wav</text>
+</g>
+<g data-node="debrief">
+<rect x="968" y="652" width="272" height="108" rx="6" fill="#1C1310"/>
+<rect data-role="bounds" x="968" y="652" width="272" height="108" rx="6" fill="none" stroke="rgba(247,237,224,0.34)" stroke-width="1"/>
+<text x="984" y="682" class="t-name" fill="#F7EDE0">DebriefUI.ts</text>
+<text x="984" y="704" class="t-desc" fill="rgba(247,237,224,0.88)">On End: one big number,</text>
+<text x="984" y="722" class="t-desc" fill="rgba(247,237,224,0.88)">amber on a pass.</text>
+<text x="984" y="744" class="t-mono" fill="#B5A595">show(result) · Ultra.ttf</text>
+</g>
+<g data-node="leaf-live">
+<rect x="56" y="556" width="280" height="108" rx="6" fill="#1C1310"/>
+<rect data-role="bounds" x="56" y="556" width="280" height="108" rx="6" fill="none" stroke="rgba(247,237,224,0.42)" stroke-width="1" stroke-dasharray="5,4"/>
+<text x="72" y="586" class="t-name" fill="#F7EDE0">PandangLive.ts</text>
+<text x="72" y="608" class="t-desc" fill="rgba(247,237,224,0.88)">Turns ViewRig, presses MainButton,</text>
+<text x="72" y="626" class="t-desc" fill="rgba(247,237,224,0.88)">logs every frame and landing.</text>
+<text x="72" y="648" class="t-mono" fill="#B5A595">used by 7 live scenarios</text>
+</g>
+<g data-node="leaf-pure">
+<rect x="400" y="556" width="320" height="108" rx="6" fill="#1C1310"/>
+<rect data-role="bounds" x="400" y="556" width="320" height="108" rx="6" fill="none" stroke="rgba(247,237,224,0.42)" stroke-width="1" stroke-dasharray="5,4"/>
+<text x="416" y="586" class="t-name" fill="#F7EDE0">PureChecks.ts</text>
+<text x="416" y="608" class="t-desc" fill="rgba(247,237,224,0.88)">Same checks in LEAF and under Node;</text>
+<text x="416" y="626" class="t-desc" fill="rgba(247,237,224,0.88)">fixtures in AttentionFixtures.ts.</text>
+<text x="416" y="648" class="t-mono" fill="#B5A595">tests/node/run-pure.sh</text>
+</g>
+<g data-node="leaf-index">
+<rect data-role="bounds" x="40" y="536" width="696" height="224" rx="10" fill="none" stroke="none"/>
+<text x="56" y="694" class="t-foot" fill="#F7EDE0">LEAF, Lens Studio's test framework, runs these in the preview.</text>
+<text x="56" y="714" class="t-desc" fill="rgba(247,237,224,0.88)">LeafIndex.ts registers 12 scenarios: 7 live (they read the views back), 2 pure, 3 standalone.</text>
+<text x="56" y="736" class="t-mono" fill="#B5A595">full run 2026-11-28 · 12 passed, 0 failed · evidence/leaf-2026-11-28-p1e-r2.log</text>
+</g>
+<line x1="40" y1="784" x2="1240" y2="784" stroke="#4A3A31" stroke-width="1"/>
+<line x1="40" y1="804" x2="76" y2="804" stroke="#F7EDE0" stroke-width="2" marker-end="url(#arch-arrow-ink)"/>
+<text x="86" y="808" class="t-legend" fill="#B5A595">data, every frame (steps 1–4)</text>
+<line x1="300" y1="804" x2="336" y2="804" stroke="#B5A595" stroke-width="1.25" marker-end="url(#arch-arrow)"/>
+<text x="346" y="808" class="t-legend" fill="#B5A595">data on a press, a fade or End</text>
+<line x1="574" y1="804" x2="610" y2="804" stroke="#B5A595" stroke-width="1.1" stroke-dasharray="4,3" marker-end="url(#arch-arrow)"/>
+<text x="620" y="808" class="t-legend" fill="#B5A595">LEAF drives or checks it</text>
+<rect x="808" y="797" width="18" height="14" rx="2" fill="rgba(255,184,97,0.09)" stroke="#FFB861" stroke-width="1.4"/>
+<text x="834" y="808" class="t-legend" fill="#B5A595">decides when a look lands contact</text>
+<text x="40" y="836" class="t-note" fill="rgba(247,237,224,0.6)">Timings, angles and sizes are constants in PandangConfig.ts, imported by the other 10 scripts; counts come from Assets/Tests and evidence/. Drawn from Assets/Scripts and Assets/Tests at commit 0659b25.</text>
+      </svg>
+    </div>
+    <p class="note">Drawn from <code>Assets/Scripts/</code> and <code>Assets/Tests/</code> at commit <code>0659b25</code>. Solid arrows are data flow; <code>PandangController.ts</code> carries every one of them, in <code>stepModel()</code> each frame (steps 1 to 4) or when a press, a fade or End happens. The two modules in the pure zone use no Lens API, so <code>tests/node/run-pure.sh</code> runs the same checks under Node.</p>
+  </main>
+</body>
+</html>

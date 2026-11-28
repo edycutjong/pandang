@@ -7,6 +7,8 @@ import {DwellLandsScenario} from "./DwellLandsScenario"
 import {IgnoredSeatCoolsScenario} from "./IgnoredSeatCoolsScenario"
 import {IKHeadProbeScenario} from "./IKHeadProbeScenario"
 import {ModelReferenceScenario} from "./ModelReferenceScenario"
+import {NumberOnArcCentreScenario} from "./NumberOnArcCentreScenario"
+import {NumberSizeProbeScenario} from "./NumberSizeProbeScenario"
 import {SeatCoverageFailResetScenario} from "./SeatCoverageFailResetScenario"
 import {SeatCoveragePassScenario} from "./SeatCoveragePassScenario"
 import {StartSpawnsArcScenario} from "./StartSpawnsArcScenario"
@@ -25,6 +27,8 @@ export class LeafIndex extends BaseScriptComponent {
     {id: "seat_coverage_pass", typename: SeatCoveragePassScenario.getTypeName()},
     {id: "seat_coverage_fail_reset", typename: SeatCoverageFailResetScenario.getTypeName()},
     {id: "probe_viewrig_gaze", typename: ViewRigGazeProbeScenario.getTypeName()},
-    {id: "probe_ik_head", typename: IKHeadProbeScenario.getTypeName()}
+    {id: "probe_ik_head", typename: IKHeadProbeScenario.getTypeName()},
+    {id: "number_on_arc_centre", typename: NumberOnArcCentreScenario.getTypeName()},
+    {id: "probe_number_size", typename: NumberSizeProbeScenario.getTypeName()}
   ]
 }

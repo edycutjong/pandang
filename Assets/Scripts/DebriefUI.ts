@@ -5,7 +5,7 @@
 // Must not: compute coverage (AttentionModel owns it) or touch the listeners.
 
 import {DebriefResult, formatCoverage} from "./AttentionModel"
-import {AFTER, DIGIT_CM, INK, LOG_TAG, NUMBER_TEXT_SIZE, TEXT_SIZE_PER_CAP_CM, rgb} from "./PandangConfig"
+import {AFTER, ARC_RADIUS_CM, DIGIT_CM, FIGURE_CM, INK, LOG_TAG, NUMBER_GAP_CM, NUMBER_TEXT_SIZE, TEXT_SIZE_PER_CAP_CM, rgb, seatTopBelowEyeCm} from "./PandangConfig"
 
 @component
 export class DebriefUI extends BaseScriptComponent {
@@ -37,6 +37,9 @@ export class DebriefUI extends BaseScriptComponent {
     t.size = NUMBER_TEXT_SIZE
     const k = (DIGIT_CM * TEXT_SIZE_PER_CAP_CM) / NUMBER_TEXT_SIZE
     this.sceneObject.getTransform().setLocalScale(new vec3(k, k, k))
+    // above the centre of the arc (brief): on the centre line, NUMBER_GAP_CM over the head tops (digits centred vertically).
+    // CoverageNumber is a child of SeatArc, so this is arc-local (the arc follows the start pose).
+    this.sceneObject.getTransform().setLocalPosition(new vec3(0, seatTopBelowEyeCm() + FIGURE_CM + NUMBER_GAP_CM + DIGIT_CM / 2, -ARC_RADIUS_CM))
     t.horizontalAlignment = HorizontalAlignment.Center
     t.verticalAlignment = VerticalAlignment.Center
     t.horizontalOverflow = HorizontalOverflow.Overflow

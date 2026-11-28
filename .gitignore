@@ -59,4 +59,11 @@ ls-live-instance.json.tmp
 leaf_plugin_settings.json
 
 # MCP-injected preview helper (tool, not part of the Lens)
-Packages/AiPreviewAgentInspect.lspkg*
+Packages/AiPreviewAgent*
+
+# lens-evaluation artifacts (kitchen; the evaluator writes them into the project folder)
+eval_frames/
+internal_report.md
+evaluation_*.json
+evaluation_improvements.md
+capture_config.json

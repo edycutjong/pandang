@@ -1,0 +1,30 @@
+# mcp_view_path — editor-driven camera via the Lens Studio MCP (agent-run, NOT a LEAF scenario, not in the LEAF count)
+# Date 2026-11-28 ~22:28 local. Preview 1 (Interactive Preview, Evening Room), camera at (0, -17.4, 0) (eye 159.9 cm above the room floor).
+# Steps (each a separate MCP call by the agent, so the pace is the agent's, not a script's):
+#   PreviewPanelTool refresh (Preview 1) -> PreviewInteractTool Pinch MainButton (Start)
+#   MovePreviewCamera lookAt (-216.5,-100,-125)  [seat 0]
+#   MovePreviewCamera lookAt ( 216.5,-100,-125)  [seat 5]
+#   MovePreviewCamera lookAt ( -52.0,-100,-244.5) [seat 2]
+#   PreviewInteractTool Pinch MainButton (End)
+# Path exercised: real preview camera -> GazeSource -> AimResolver -> AttentionModel -> ListenerView / AudioCues -> debrief.
+# What it shows: contacts land from a camera turned by the MCP (seats 0, 5, 2), the five never-contacted seats fade on the same
+# frame with ONE chime each, played first-in first-out 0.80-0.81 s apart, and End prints the debrief line.
+# What it does NOT show: a pass. The agent's call latency (several seconds per hop) is far slower than the 8 s cool clock, so the
+# run is a fail (coverage 13% is real and is not quoted as a score anywhere). Exact numbers are owned by
+# model_reference / seat_coverage_pass (LEAF).
+# Raw Lens log lines (PANDANG prefix), unedited except the Lens Studio worker prefix is trimmed:
+I 22:28:43.815 [PandangController.ts:141] PANDANG phase running (Start)
+I 22:28:54.027 [PandangController.ts:186] PANDANG landed 0 t=10.26 frame_t=10.29 nods=1
+I 22:28:58.759 [PandangController.ts:189] PANDANG faded 1 t=15.02 chimes=1
+I 22:28:58.760 [PandangController.ts:189] PANDANG faded 2 t=15.02 chimes=1
+I 22:28:58.760 [PandangController.ts:189] PANDANG faded 3 t=15.02 chimes=1
+I 22:28:58.761 [PandangController.ts:189] PANDANG faded 4 t=15.02 chimes=1
+I 22:28:58.761 [PandangController.ts:189] PANDANG faded 5 t=15.02 chimes=1
+I 22:28:58.763 [AudioCues.ts:90] PANDANG chime played seat=1 t=15.02 queued=4
+I 22:28:59.562 [AudioCues.ts:90] PANDANG chime played seat=2 t=15.82 queued=3
+I 22:29:00.381 [AudioCues.ts:90] PANDANG chime played seat=3 t=16.64 queued=2
+I 22:29:01.186 [AudioCues.ts:90] PANDANG chime played seat=4 t=17.44 queued=1
+I 22:29:01.994 [AudioCues.ts:90] PANDANG chime played seat=5 t=18.25 queued=0
+I 22:29:10.070 [PandangController.ts:186] PANDANG landed 5 t=26.33 frame_t=26.33 nods=1
+I 22:29:11.963 [PandangController.ts:186] PANDANG landed 2 t=28.21 frame_t=28.22 nods=1
+I 22:29:13.477 [PandangController.ts:161] PANDANG phase debrief (End) T=29.73 coverage=0.14 number=13% pass=false glow=0.65,0.00,0.05,0.00,0.00,0.11

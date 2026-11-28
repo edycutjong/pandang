@@ -1,0 +1,32 @@
+# Coverage number size measurement (turn 07) | 2026-11-28 | Lens Studio 5.25.0 | LEAF 4.0.0 | Preview 1 (SPECS 27, Interactive, preview camera y=-17.4 cm)
+# Config under test (not changed): DIGIT_CM 36, TEXT_SIZE_PER_CAP_CM 56.8, NUMBER_TEXT_SIZE 100, NUMBER_GAP_CM 15, font Ultra.
+# State measured: probe_number_size (LEAF) drove Start -> End through the interactor, then showed "88%" on the real CoverageNumber (DebriefUI.show with a synthetic 0.88 result; test display only) and left it up.
+
+## A. What the Text component reports (runtime, from the probe's own prints in the Lens Studio log)
+text='88%' size=100 world_scale=(20.448,20.448,20.448) world_pos=(0.000,-19.400,-250.000)   [20.448 = 36*56.8/100, as configured]
+Text.getBoundingBox() whole string, Text-local: left=-2.695 right=2.695 bottom=-1.470 top=1.470 (w 5.390, h 2.940)
+  x world scale: width 110.222 cm, height 60.121 cm   <- h is the LINE box (ascent+descent), not the digit ink; do not read it as digit height
+  glyph '8': w 33.067 cm | glyph '8': w 33.067 cm | glyph '%': w 40.081 cm   (advance boxes)
+QueryRuntimeSceneTool bounds on CoverageNumber: a fixed 20x20x20 cm box centred on the pivot (-19.4 y, -250 z); it is not a glyph measure, so it was not used.
+
+## B. Digit ink height and "88%" ink width from rendered pixels (two independent captures of the same state)
+B1. Panel screenshot of the real preview (perspective, isotropic): evidence/number-size-panel-2026-11-28.png (1146 x 1600 px)
+  ink (amber mask) bbox: x 137..1007 (871 px wide), y 582..857 (276 px tall for the two 8s; % is 272 px); glyph runs: 8 = 260 px, 8 = 258 px, % = 314 px
+  ruler 1 (given FOV): 32.284 deg hFOV at 250 cm = 144.71 cm across 1146 px = 7.919 px/cm
+  ruler 2 (head as ruler, read by eye +-3 px): heads of seats 2 and 3 are 24 cm spheres 836 px apart centre to centre = 103.96 cm -> 8.042 px/cm at depth 244.5, 7.865 px/cm at the number's depth 250; head width 195 px -> 24.2 cm (consistent with 24)
+  digit height : 34.9 cm (FOV ruler) | 35.1 cm (head ruler, depth-corrected) | 34.3 cm (head ruler, same-plane, the old method)    vs DIGIT_CM 36  -> 0.95 .. 0.975 of 36 (1 to 1.7 cm short)
+  "88%" width  : 110.0 cm (FOV ruler) | 110.7 cm (head, depth-corrected) | 108.3 cm (head, same-plane)    ; getBoundingBox said 110.2 cm   vs the 145 cm the glasses show at 250 cm -> 74.8 .. 76.3 percent of the view width
+  margins: 137 px left, 139 px right of 1146 -> about 17.3 cm each side at 250 cm; the number fits inside the 145 cm frame
+B2. CaptureRuntimeViewTool front view (orthographic, centre (0,-45,-250), distance 200, high): evidence/number-size-ortho-front-2026-11-28.jpg (1024 x 768)
+  NOTE: this tool's picture is anisotropic (heads are 91 x 59 px ellipses): 3.896 px/cm horizontally (seat spacing 103.96 cm = 405 px) and 2.489 px/cm vertically (cushion 45 cm = 112 px; head top to cushion top 80 cm = 199 px). Each axis was calibrated on its own.
+  ink bbox x 298..724 (427 px), y 276..363 (88 px for the 8s)
+  digit height 88 / 2.489 = 35.3 cm ; "88%" width 427 / 3.896 = 109.6 cm
+  => agrees with B1 within 1 cm.
+
+## C. Vertical placement of the ink (this is a finding, not a pass/fail check)
+  ink centre above the head tops: 35.4 cm (B1, FOV ruler) | 35.5 cm (B2)   ; pivot (what number_on_arc_centre asserts) is DIGIT_CM/2 + NUMBER_GAP_CM = 33.0 cm above the head tops.
+  => the Ultra digits' ink centre sits about 2.4 to 2.5 cm ABOVE the Text pivot (the line box is centred, the digits are not). Measured gap between the digit bottoms and the head tops is about 18 cm, against NUMBER_GAP_CM 15.
+  Head tops themselves: head top 79.3 cm above the seat top in B2 (aim figure uses FIGURE_CM 80), within the +-1 cm read error.
+
+## Summary
+  digit cm: 34.3 .. 35.3 measured (three rulers, two captures) vs DIGIT_CM 36 ; "88%" width 108.3 .. 110.7 cm vs 145 cm frame (about 76 percent, 17 cm spare per side) ; ink centre 2.4-2.5 cm above the pivot.

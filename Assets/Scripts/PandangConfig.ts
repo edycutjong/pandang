@@ -42,11 +42,12 @@ export const LABEL_EM_CM = 4 // label em height at 1 m
 export const LABELS = {start: "Start", end: "End", again: "Rehearse again"}
 
 // ---- the coverage number ----
-export const DIGIT_CM = 40 // digit height, readable from 2.5 m
+export const DIGIT_CM = 36 // digit height, readable from 2.5 m (brief: about 40; 3 glyphs of Ultra at 40 cm are ~126 cm wide, too close to the 145 cm the glasses show at that distance)
 export const NUMBER_GAP_CM = 15 // bottom of the digits above the head tops
 // World-space Text.size per cm, measured in the preview (turn 01): size 40 -> "9%" glyph box 1.15 cm tall,
 // size 4 -> "Start" 0.11 cm tall (Lexend Bold). Cap height ~0.7 em.
-export const TEXT_SIZE_PER_CAP_CM = 34.8
+// P1c re-measurement (Ultra, head diameter 24 cm as the ruler in the same preview frame): the old 34.8 drew the digits ~24.5 cm tall for DIGIT_CM 40.
+export const TEXT_SIZE_PER_CAP_CM = 56.8
 export const TEXT_SIZE_PER_EM_CM = 25.5
 export const NUMBER_TEXT_SIZE = 100 // the number is drawn at this size and scaled up to DIGIT_CM
 

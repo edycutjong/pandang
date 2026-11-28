@@ -2,8 +2,8 @@
 // with eased head turns so docs/broll.gif can be recorded from the Lens Studio preview window.
 // Same real path as every live scenario: ViewRig rotation -> Camera -> GazeSource -> AimResolver -> AttentionModel ->
 // views -> End (LEAF interactor) -> debrief. No test-aim override (PandangLive.init asserts it off).
-// Beats: land listeners 2, 1, 0, 3, 4 in turn while 5 is ignored; hold a view between 4 and 5 until 5 fades and chimes
-// (FADE_END_S after Start); land 5 (it warms again); a circular round-robin until the live coverage reaches TARGET;
+// Beats: land listeners 2, 3, 4 in turn while 5 is ignored; hold a view between 4 and 5 from about 6.5 s, so the whole
+// cooling of 5 (COOL_START_S to FADE_END_S after Start) plays beside a freshly warmed 4, until 5 fades and chimes; land 5 (it warms again); a circular round-robin until the live coverage reaches TARGET;
 // turn back to the start pose; End; after the cheer, step the view back STEP_BACK_CM for an overview of the debrief.
 // It asserts what it shows (every look landed through the real resolver, 5 chimed once before its first contact, the
 // debrief passed) and prints PANDANG_BROLL marks used to label the recording. The LEAF log overlay
@@ -17,14 +17,15 @@ import {FADE_END_S, PASS} from "../Scripts/PandangConfig"
 import {Live, WAIT_MS, angleDeg, f3} from "./PandangLive"
 
 const TAG = "PANDANG_BROLL"
-const FIRST = [2, 1, 0, 3, 4] // the tour; listener 5 is left alone until it chimes
+const FIRST = [2, 3, 4] // the tour; listeners 0, 1 and 5 are left alone until 5 chimes
 const IGNORED = 5
 const RR = [4, 3, 2, 1, 0, 5] // circular round-robin after 5 is back
 const TARGET = 0.75 // end once the live coverage reaches this (pass is PASS = 0.7)
 const MAX_T = 180
+const HOLD_FIRST_S = 0.9 // after the first landing: the warm flip reads in real time
 const HOLD_TOUR_S = 0.45 // after a landing on the tour: long enough to see the nod and the bloom
 const HOLD_RR_S = 0.25
-const AFTER_CHIME_S = 0.9
+const AFTER_CHIME_S = 1.2
 const CHEER_HOLD_S = 2.4
 const STEP_BACK_CM = 400
 const STEP_BACK_S = 2.6
@@ -121,8 +122,9 @@ export class BrollCaptureScenario extends Scenario {
       const m = live.model()
       this.mark("started")
 
-      for (const s of FIRST) {
-        const at = await this.look(s, HOLD_TOUR_S, false)
+      for (let j = 0; j < FIRST.length; j++) {
+        const s = FIRST[j]
+        const at = await this.look(s, j === 0 ? HOLD_FIRST_S : HOLD_TOUR_S, false)
         this.mark("landed", "seat=" + s + " at=" + f3(at))
       }
       expect(m.contacted(IGNORED), "listener " + IGNORED + " not contacted on the tour").toBe(false)

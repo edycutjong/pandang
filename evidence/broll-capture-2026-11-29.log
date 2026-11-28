@@ -1,68 +1,73 @@
-# LEAF capture run capture_broll (Assets/Tests/BrollCaptureScenario.ts) used to record docs/broll.gif. Preview 1 (SPECS 27, Interactive, Evening Room), Lens Studio 5.25.0, 2026-11-29 local time.
-# Not a done-criterion check: a scripted gaze path with eased head turns (ViewRig rotation, the real path ViewRig -> Camera -> GazeSource -> AimResolver -> AttentionModel; no test-aim override), End through the LEAF interactor, then the view steps back 400 cm for the debrief overview. It still asserts what it shows (each look landed, listener 5 chimed once before its first contact, debrief pass) and PASSED.
+# LEAF capture run capture_broll (Assets/Tests/BrollCaptureScenario.ts), take 2, used to record docs/broll.gif. Preview 1 (SPECS 27, Interactive, Evening Room), Lens Studio 5.25.0, 2026-11-29 local time, run with __leaf__log_level=WARN (so the LEAF log banner is never drawn; LEAF's own PASSED line is info-level and therefore absent — the final 'mark done' line prints only after every assert held).
+# Not a done-criterion check: a scripted gaze path with eased head turns (ViewRig rotation, the real path ViewRig -> Camera -> GazeSource -> AimResolver -> AttentionModel; no test-aim override): listeners 2, 3, 4 land, the view holds between 4 and 5 while 5 cools, fades and chimes, 5 lands again, a round-robin until live coverage >= 0.75, End through the LEAF interactor, then the view steps back 400 cm. Take 1 (tour 2,1,0,3,4; 9843a18) was superseded because 5 was already mostly cooled when it came into view.
 # The window was recorded with ScreenCaptureKit (kitchen tool, Preview render rect only, 1578x1960 px). One line per lens print, Lens Studio worker prefix trimmed.
-01:44:25.630 [Assets/Scripts/PandangController.ts:264] PANDANG audio listener added on Camera Object
-01:44:25.630 [Assets/Scripts/PandangController.ts:83] PANDANG phase idle (ready)
-01:44:25.638 [Assets/Scripts/PandangController.ts:277] PANDANG start pose eye=(0.00,-17.40,0.00) yaw=0.00
-01:44:25.735 [Packages/Leaf.lspkg/Utils/common/Logger.ts:147] I [DefaultLeafScenarioManager] [  0.000s]RUNS: capture_broll with args: []
-01:44:26.037 [Assets/Tests/BrollCaptureScenario.ts:53] PANDANG_BROLL mark ready t=-1.000 wall=0.404 coverage=0.000
-01:44:26.184 [Assets/Scripts/SeatArc.ts:108] PANDANG arc spawned seats=6 radius=250 yaw=0 bearings=-60,-36,-12,12,36,60
-01:44:26.196 [Assets/Scripts/PandangController.ts:178] PANDANG phase running (Start)
-01:44:26.249 [Assets/Tests/BrollCaptureScenario.ts:53] PANDANG_BROLL mark started t=0.077 wall=0.622 coverage=0.000
-01:44:27.910 [Assets/Scripts/PandangController.ts:225] PANDANG landed 2 t=1.72 frame_t=1.74 nods=1
-01:44:28.360 [Assets/Tests/BrollCaptureScenario.ts:53] PANDANG_BROLL mark landed t=2.189 wall=2.734 coverage=0.036 seat=2 at=1.722
-01:44:30.145 [Assets/Scripts/PandangController.ts:225] PANDANG landed 1 t=3.97 frame_t=3.97 nods=1
-01:44:30.607 [Assets/Tests/BrollCaptureScenario.ts:53] PANDANG_BROLL mark landed t=4.436 wall=4.981 coverage=0.120 seat=1 at=3.968
-01:44:32.398 [Assets/Scripts/PandangController.ts:225] PANDANG landed 0 t=6.21 frame_t=6.23 nods=1
-01:44:32.854 [Assets/Tests/BrollCaptureScenario.ts:53] PANDANG_BROLL mark landed t=6.684 wall=7.229 coverage=0.203 seat=0 at=6.212
-01:44:34.956 [Assets/Scripts/PandangController.ts:225] PANDANG landed 3 t=8.78 frame_t=8.79 nods=1
-01:44:35.427 [Assets/Tests/BrollCaptureScenario.ts:53] PANDANG_BROLL mark landed t=9.257 wall=9.802 coverage=0.294 seat=3 at=8.778
-01:44:37.211 [Assets/Scripts/PandangController.ts:225] PANDANG landed 4 t=11.03 frame_t=11.04 nods=1
-01:44:37.658 [Assets/Tests/BrollCaptureScenario.ts:53] PANDANG_BROLL mark landed t=11.487 wall=12.032 coverage=0.372 seat=4 at=11.033
-01:44:38.087 [Assets/Tests/BrollCaptureScenario.ts:53] PANDANG_BROLL mark between t=11.916 wall=12.461 coverage=0.388
-01:44:41.185 [Assets/Scripts/PandangController.ts:228] PANDANG faded 5 t=15.01 chimes=1
-01:44:41.186 [Assets/Scripts/AudioCues.ts:90] PANDANG chime played seat=5 t=15.01 queued=0
-01:44:41.186 [Assets/Tests/BrollCaptureScenario.ts:53] PANDANG_BROLL mark chimed t=15.015 wall=15.560 coverage=0.460 seat=5 age=15.015 chimes=1
-01:44:43.600 [Assets/Scripts/PandangController.ts:228] PANDANG faded 2 t=17.43 chimes=1
-01:44:43.600 [Assets/Scripts/AudioCues.ts:90] PANDANG chime played seat=2 t=17.43 queued=0
-01:44:43.745 [Assets/Scripts/PandangController.ts:225] PANDANG landed 5 t=17.56 frame_t=17.57 nods=1
-01:44:44.349 [Assets/Tests/BrollCaptureScenario.ts:53] PANDANG_BROLL mark landed t=18.178 wall=18.723 coverage=0.482 seat=5 at=17.565 (warm again)
-01:44:44.349 [Assets/Tests/BrollCaptureScenario.ts:53] PANDANG_BROLL mark rr_start t=18.178 wall=18.723 coverage=0.482
-01:44:45.825 [Assets/Scripts/PandangController.ts:228] PANDANG faded 1 t=19.65 chimes=1
-01:44:45.825 [Assets/Scripts/AudioCues.ts:90] PANDANG chime played seat=1 t=19.65 queued=0
-01:44:46.043 [Assets/Scripts/PandangController.ts:225] PANDANG landed 4 t=19.84 frame_t=19.87 nods=2
-01:44:47.957 [Assets/Scripts/PandangController.ts:225] PANDANG landed 3 t=21.78 frame_t=21.79 nods=2
-01:44:48.094 [Assets/Scripts/PandangController.ts:228] PANDANG faded 0 t=21.92 chimes=1
-01:44:48.094 [Assets/Scripts/AudioCues.ts:90] PANDANG chime played seat=0 t=21.92 queued=0
-01:44:49.891 [Assets/Scripts/PandangController.ts:225] PANDANG landed 2 t=23.71 frame_t=23.72 nods=2
-01:44:51.855 [Assets/Scripts/PandangController.ts:225] PANDANG landed 1 t=25.66 frame_t=25.68 nods=2
-01:44:53.794 [Assets/Scripts/PandangController.ts:225] PANDANG landed 0 t=27.60 frame_t=27.62 nods=2
-01:44:56.101 [Assets/Scripts/PandangController.ts:225] PANDANG landed 5 t=29.92 frame_t=29.93 nods=2
-01:44:58.043 [Assets/Scripts/PandangController.ts:225] PANDANG landed 4 t=31.86 frame_t=31.87 nods=3
-01:44:59.984 [Assets/Scripts/PandangController.ts:225] PANDANG landed 3 t=33.80 frame_t=33.81 nods=3
-01:45:01.917 [Assets/Scripts/PandangController.ts:225] PANDANG landed 2 t=35.73 frame_t=35.75 nods=3
-01:45:03.846 [Assets/Scripts/PandangController.ts:225] PANDANG landed 1 t=37.68 frame_t=37.68 nods=3
-01:45:05.806 [Assets/Scripts/PandangController.ts:225] PANDANG landed 0 t=39.63 frame_t=39.64 nods=3
-01:45:08.106 [Assets/Scripts/PandangController.ts:225] PANDANG landed 5 t=41.92 frame_t=41.94 nods=3
-01:45:10.037 [Assets/Scripts/PandangController.ts:225] PANDANG landed 4 t=43.87 frame_t=43.87 nods=4
-01:45:11.968 [Assets/Scripts/PandangController.ts:225] PANDANG landed 3 t=45.79 frame_t=45.80 nods=4
-01:45:13.906 [Assets/Scripts/PandangController.ts:225] PANDANG landed 2 t=47.73 frame_t=47.73 nods=4
-01:45:15.854 [Assets/Scripts/PandangController.ts:225] PANDANG landed 1 t=49.68 frame_t=49.68 nods=4
-01:45:17.785 [Assets/Scripts/PandangController.ts:225] PANDANG landed 0 t=51.60 frame_t=51.61 nods=4
-01:45:20.090 [Assets/Scripts/PandangController.ts:225] PANDANG landed 5 t=53.91 frame_t=53.92 nods=4
-01:45:22.025 [Assets/Scripts/PandangController.ts:225] PANDANG landed 4 t=55.84 frame_t=55.85 nods=5
-01:45:23.960 [Assets/Scripts/PandangController.ts:225] PANDANG landed 3 t=57.77 frame_t=57.79 nods=5
-01:45:25.896 [Assets/Scripts/PandangController.ts:225] PANDANG landed 2 t=59.71 frame_t=59.72 nods=5
-01:45:27.827 [Assets/Scripts/PandangController.ts:225] PANDANG landed 1 t=61.65 frame_t=61.66 nods=5
-01:45:29.765 [Assets/Scripts/PandangController.ts:225] PANDANG landed 0 t=63.58 frame_t=63.59 nods=5
-01:45:32.079 [Assets/Scripts/PandangController.ts:225] PANDANG landed 5 t=65.90 frame_t=65.91 nods=5
-01:45:32.323 [Assets/Tests/BrollCaptureScenario.ts:53] PANDANG_BROLL mark rr_end t=66.152 wall=66.697 coverage=0.756 looks=24
-01:45:33.073 [Assets/Tests/BrollCaptureScenario.ts:53] PANDANG_BROLL mark home t=66.902 wall=67.447 coverage=0.758
-01:45:33.194 [Assets/Scripts/PandangController.ts:254] PANDANG applause count=1
-01:45:33.195 [Assets/Scripts/PandangController.ts:200] PANDANG phase debrief (End) T=67.01 coverage=0.76 number=75% pass=true glow=0.73,0.76,0.79,0.81,0.79,0.68
-01:45:33.245 [Assets/Tests/BrollCaptureScenario.ts:53] PANDANG_BROLL mark debrief t=-1.000 wall=67.618 coverage=0.758 coverage=0.758 pass=true number=75% glow=0.729,0.757,0.787,0.807,0.786,0.682 applause=1 T=67.011
-01:45:35.651 [Assets/Tests/BrollCaptureScenario.ts:53] PANDANG_BROLL mark step_back t=-1.000 wall=70.025 coverage=0.758
-01:45:38.292 [Assets/Tests/BrollCaptureScenario.ts:53] PANDANG_BROLL mark overview t=-1.000 wall=72.666 coverage=0.758
-01:45:41.318 [Assets/Tests/BrollCaptureScenario.ts:53] PANDANG_BROLL mark done t=-1.000 wall=75.687 coverage=0.758 frames=2901 dt_mean=0.023 dt_p50=0.021 dt_max=0.078 fps=43.344 order(ctrl_before_recorder/after)=2901/0
-01:45:41.321 [Packages/Leaf.lspkg/Utils/common/Logger.ts:147] I [DefaultLeafScenarioManager] [ 75.587s]PASSED: capture_broll
-01:45:41.321 [Packages/Leaf.lspkg/Utils/common/Logger.ts:147] I [DefaultLeafScenarioManager] [ 75.587s][capture_broll] PASSED
+02:07:57.437 [Assets/Scripts/PandangController.ts:264] PANDANG audio listener added on Camera Object
+02:07:57.437 [Assets/Scripts/PandangController.ts:83] PANDANG phase idle (ready)
+02:07:57.446 [Assets/Scripts/PandangController.ts:277] PANDANG start pose eye=(0.00,-17.40,0.00) yaw=0.00
+02:07:57.778 [Assets/Tests/BrollCaptureScenario.ts:54] PANDANG_BROLL mark ready t=-1.000 wall=0.340 coverage=0.000
+02:07:57.903 [Assets/Scripts/SeatArc.ts:108] PANDANG arc spawned seats=6 radius=250 yaw=0 bearings=-60,-36,-12,12,36,60
+02:07:57.909 [Assets/Scripts/PandangController.ts:178] PANDANG phase running (Start)
+02:07:57.952 [Assets/Tests/BrollCaptureScenario.ts:54] PANDANG_BROLL mark started t=0.060 wall=0.519 coverage=0.000
+02:07:59.633 [Assets/Scripts/PandangController.ts:225] PANDANG landed 2 t=1.72 frame_t=1.74 nods=1
+02:08:00.516 [Assets/Tests/BrollCaptureScenario.ts:54] PANDANG_BROLL mark landed t=2.624 wall=3.083 coverage=0.058 seat=2 at=1.715
+02:08:02.314 [Assets/Scripts/PandangController.ts:225] PANDANG landed 3 t=4.41 frame_t=4.42 nods=1
+02:08:02.754 [Assets/Tests/BrollCaptureScenario.ts:54] PANDANG_BROLL mark landed t=4.862 wall=5.321 coverage=0.123 seat=3 at=4.409
+02:08:04.538 [Assets/Scripts/PandangController.ts:225] PANDANG landed 4 t=6.63 frame_t=6.65 nods=1
+02:08:04.981 [Assets/Tests/BrollCaptureScenario.ts:54] PANDANG_BROLL mark landed t=7.089 wall=7.548 coverage=0.200 seat=4 at=6.633
+02:08:05.405 [Assets/Tests/BrollCaptureScenario.ts:54] PANDANG_BROLL mark between t=7.513 wall=7.972 coverage=0.217
+02:08:12.894 [Assets/Scripts/PandangController.ts:228] PANDANG faded 0 t=15.00 chimes=1
+02:08:12.894 [Assets/Scripts/PandangController.ts:228] PANDANG faded 1 t=15.00 chimes=1
+02:08:12.895 [Assets/Scripts/PandangController.ts:228] PANDANG faded 5 t=15.00 chimes=1
+02:08:12.895 [Assets/Scripts/AudioCues.ts:90] PANDANG chime played seat=0 t=15.00 queued=2
+02:08:12.896 [Assets/Tests/BrollCaptureScenario.ts:54] PANDANG_BROLL mark chimed t=15.002 wall=15.461 coverage=0.342 seat=5 age=15.002 chimes=1
+02:08:13.713 [Assets/Scripts/AudioCues.ts:90] PANDANG chime played seat=1 t=15.82 queued=1
+02:08:14.526 [Assets/Scripts/AudioCues.ts:90] PANDANG chime played seat=5 t=16.63 queued=0
+02:08:15.759 [Assets/Scripts/PandangController.ts:225] PANDANG landed 5 t=17.86 frame_t=17.87 nods=1
+02:08:15.759 [Assets/Scripts/PandangController.ts:228] PANDANG faded 2 t=17.87 chimes=1
+02:08:15.760 [Assets/Scripts/AudioCues.ts:90] PANDANG chime played seat=2 t=17.87 queued=0
+02:08:16.357 [Assets/Tests/BrollCaptureScenario.ts:54] PANDANG_BROLL mark landed t=18.464 wall=18.924 coverage=0.328 seat=5 at=17.860 (warm again)
+02:08:16.357 [Assets/Tests/BrollCaptureScenario.ts:54] PANDANG_BROLL mark rr_start t=18.464 wall=18.924 coverage=0.328
+02:08:17.974 [Assets/Scripts/PandangController.ts:228] PANDANG faded 3 t=20.08 chimes=1
+02:08:17.975 [Assets/Scripts/AudioCues.ts:90] PANDANG chime played seat=3 t=20.08 queued=0
+02:08:18.043 [Assets/Scripts/PandangController.ts:225] PANDANG landed 4 t=20.15 frame_t=20.15 nods=2
+02:08:20.002 [Assets/Scripts/PandangController.ts:225] PANDANG landed 3 t=22.11 frame_t=22.11 nods=2
+02:08:21.962 [Assets/Scripts/PandangController.ts:225] PANDANG landed 2 t=24.05 frame_t=24.07 nods=2
+02:08:23.892 [Assets/Scripts/PandangController.ts:225] PANDANG landed 1 t=25.99 frame_t=26.00 nods=1
+02:08:25.864 [Assets/Scripts/PandangController.ts:225] PANDANG landed 0 t=27.95 frame_t=27.97 nods=1
+02:08:28.157 [Assets/Scripts/PandangController.ts:225] PANDANG landed 5 t=30.25 frame_t=30.26 nods=2
+02:08:30.099 [Assets/Scripts/PandangController.ts:225] PANDANG landed 4 t=32.20 frame_t=32.21 nods=3
+02:08:32.030 [Assets/Scripts/PandangController.ts:225] PANDANG landed 3 t=34.13 frame_t=34.14 nods=3
+02:08:33.977 [Assets/Scripts/PandangController.ts:225] PANDANG landed 2 t=36.08 frame_t=36.09 nods=3
+02:08:35.934 [Assets/Scripts/PandangController.ts:225] PANDANG landed 1 t=38.02 frame_t=38.04 nods=2
+02:08:37.871 [Assets/Scripts/PandangController.ts:225] PANDANG landed 0 t=39.97 frame_t=39.98 nods=2
+02:08:40.155 [Assets/Scripts/PandangController.ts:225] PANDANG landed 5 t=42.25 frame_t=42.26 nods=3
+02:08:42.113 [Assets/Scripts/PandangController.ts:225] PANDANG landed 4 t=44.21 frame_t=44.22 nods=4
+02:08:44.055 [Assets/Scripts/PandangController.ts:225] PANDANG landed 3 t=46.15 frame_t=46.16 nods=4
+02:08:45.973 [Assets/Scripts/PandangController.ts:225] PANDANG landed 2 t=48.07 frame_t=48.08 nods=4
+02:08:47.927 [Assets/Scripts/PandangController.ts:225] PANDANG landed 1 t=50.03 frame_t=50.03 nods=3
+02:08:49.885 [Assets/Scripts/PandangController.ts:225] PANDANG landed 0 t=51.98 frame_t=51.99 nods=3
+02:08:52.180 [Assets/Scripts/PandangController.ts:225] PANDANG landed 5 t=54.28 frame_t=54.29 nods=4
+02:08:54.131 [Assets/Scripts/PandangController.ts:225] PANDANG landed 4 t=56.22 frame_t=56.24 nods=5
+02:08:56.082 [Assets/Scripts/PandangController.ts:225] PANDANG landed 3 t=58.16 frame_t=58.19 nods=5
+02:08:58.010 [Assets/Scripts/PandangController.ts:225] PANDANG landed 2 t=60.10 frame_t=60.12 nods=5
+02:08:59.944 [Assets/Scripts/PandangController.ts:225] PANDANG landed 1 t=62.05 frame_t=62.05 nods=4
+02:09:01.905 [Assets/Scripts/PandangController.ts:225] PANDANG landed 0 t=63.99 frame_t=64.01 nods=4
+02:09:04.170 [Assets/Scripts/PandangController.ts:225] PANDANG landed 5 t=66.27 frame_t=66.28 nods=5
+02:09:06.104 [Assets/Scripts/PandangController.ts:225] PANDANG landed 4 t=68.21 frame_t=68.21 nods=6
+02:09:08.054 [Assets/Scripts/PandangController.ts:225] PANDANG landed 3 t=70.16 frame_t=70.16 nods=6
+02:09:10.003 [Assets/Scripts/PandangController.ts:225] PANDANG landed 2 t=72.11 frame_t=72.11 nods=6
+02:09:11.948 [Assets/Scripts/PandangController.ts:225] PANDANG landed 1 t=74.04 frame_t=74.06 nods=5
+02:09:13.901 [Assets/Scripts/PandangController.ts:225] PANDANG landed 0 t=75.98 frame_t=76.01 nods=5
+02:09:16.187 [Assets/Scripts/PandangController.ts:225] PANDANG landed 5 t=78.29 frame_t=78.29 nods=6
+02:09:18.139 [Assets/Scripts/PandangController.ts:225] PANDANG landed 4 t=80.24 frame_t=80.25 nods=7
+02:09:20.062 [Assets/Scripts/PandangController.ts:225] PANDANG landed 3 t=82.17 frame_t=82.17 nods=7
+02:09:21.996 [Assets/Scripts/PandangController.ts:225] PANDANG landed 2 t=84.09 frame_t=84.10 nods=7
+02:09:23.912 [Assets/Scripts/PandangController.ts:225] PANDANG landed 1 t=86.02 frame_t=86.02 nods=6
+02:09:24.170 [Assets/Tests/BrollCaptureScenario.ts:54] PANDANG_BROLL mark rr_end t=86.278 wall=86.737 coverage=0.751 looks=34
+02:09:24.755 [Assets/Tests/BrollCaptureScenario.ts:54] PANDANG_BROLL mark home t=86.862 wall=87.321 coverage=0.753
+02:09:24.881 [Assets/Scripts/PandangController.ts:254] PANDANG applause count=1
+02:09:24.882 [Assets/Scripts/PandangController.ts:200] PANDANG phase debrief (End) T=86.97 coverage=0.75 number=75% pass=true glow=0.63,0.65,0.82,0.83,0.85,0.74
+02:09:24.924 [Assets/Tests/BrollCaptureScenario.ts:54] PANDANG_BROLL mark debrief t=-1.000 wall=87.491 coverage=0.753 coverage=0.753 pass=true number=75% glow=0.631,0.648,0.815,0.832,0.851,0.741 applause=1 T=86.973
+02:09:27.342 [Assets/Tests/BrollCaptureScenario.ts:54] PANDANG_BROLL mark step_back t=-1.000 wall=89.908 coverage=0.753
+02:09:29.968 [Assets/Tests/BrollCaptureScenario.ts:54] PANDANG_BROLL mark overview t=-1.000 wall=92.535 coverage=0.753
+02:09:32.994 [Assets/Tests/BrollCaptureScenario.ts:54] PANDANG_BROLL mark done t=-1.000 wall=95.553 coverage=0.753 frames=3801 dt_mean=0.023 dt_p50=0.021 dt_max=0.079 fps=43.736 order(ctrl_before_recorder/after)=3801/0

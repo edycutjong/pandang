@@ -53,6 +53,12 @@ export interface RenderExtra {
 }
 
 const RAD = Math.PI / 180
+// Palette parsed once (render() runs per listener per frame; mix() and map() return new arrays, so these are never mutated)
+const INK_RGB = rgb(INK)
+const BEFORE_RGB = rgb(BEFORE)
+const WARM_BODY_RGB = rgb(WARM_BODY)
+const AFTER_RGB = rgb(AFTER)
+const SEAT_RGB = rgb(SEAT)
 
 function mix(a: number[], b: number[], t: number): number[] {
   return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t]
@@ -128,8 +134,8 @@ export class ListenerView extends BaseScriptComponent {
     this.rimFill = new Ring(RIM_OUTER_CM, RIM_INNER_CM, RIM_SEGMENTS)
     this.rimTrackMat = this.makeMat(unlit, false)
     this.rimFillMat = this.makeMat(unlit, false)
-    this.setColor(this.rimTrackMat, rgb(INK), RIM_TRACK_ALPHA)
-    this.setColor(this.rimFillMat, rgb(INK), 1)
+    this.setColor(this.rimTrackMat, INK_RGB, RIM_TRACK_ALPHA)
+    this.setColor(this.rimFillMat, INK_RGB, 1)
     this.rimTrackObj = this.child("RimTrack", rimRoot)
     this.addVisual(this.rimTrackObj, track.mesh(), this.rimTrackMat)
     this.rimFillObj = this.child("RimFill", rimRoot)
@@ -156,8 +162,8 @@ export class ListenerView extends BaseScriptComponent {
     this.aimed = false
     this.aimProgress = 0
     this.visualState = "waiting"
-    this.applyFigure(rgb(INK), rgb(INK), WAITING_OPACITY, false, 0)
-    this.applySeat(rgb(SEAT), SEAT_OPACITY)
+    this.applyFigure(INK_RGB, INK_RGB, WAITING_OPACITY, false, 0)
+    this.applySeat(SEAT_RGB, SEAT_OPACITY)
     this.sceneObject.getTransform().setLocalScale(vec3.one())
   }
 
@@ -180,11 +186,11 @@ export class ListenerView extends BaseScriptComponent {
     const fc = 1 - clamp01(warmth) // contacted cooling fraction (warmth is linear in age)
 
     // never-contacted palette: ink 60 % -> before 30 %, never amber
-    const waitCol = mix(rgb(INK), rgb(BEFORE), fadeNever)
+    const waitCol = mix(INK_RGB, BEFORE_RGB, fadeNever)
     const waitA = WAITING_OPACITY + (FADED_OPACITY - WAITING_OPACITY) * fadeNever
     // contacted palette: warm body / amber head -> before, opacity 100 % -> 30 %
-    const warmBody = mix(rgb(WARM_BODY), rgb(BEFORE), fc)
-    const warmHead = mix(rgb(AFTER), rgb(BEFORE), fc)
+    const warmBody = mix(WARM_BODY_RGB, BEFORE_RGB, fc)
+    const warmHead = mix(AFTER_RGB, BEFORE_RGB, fc)
     const warmA = 1 + (FADED_OPACITY - 1) * fc
 
     const b = easeOutCubic(this.warmBlend)
@@ -207,7 +213,7 @@ export class ListenerView extends BaseScriptComponent {
     this.debriefGlow = gg
     this.visualState = "debrief"
     const a = GLOW_MIN_OPACITY + (1 - GLOW_MIN_OPACITY) * gg
-    this.applyFigure(mix(rgb(BEFORE), rgb(WARM_BODY), gg), mix(rgb(BEFORE), rgb(AFTER), gg), a, true, gg)
+    this.applyFigure(mix(BEFORE_RGB, WARM_BODY_RGB, gg), mix(BEFORE_RGB, AFTER_RGB, gg), a, true, gg)
     this.setAim(null)
   }
 
@@ -269,19 +275,19 @@ export class ListenerView extends BaseScriptComponent {
         this.pulseT = -1
         this.sceneObject.getTransform().setLocalScale(vec3.one())
         if (this.debriefGlow >= 0) this.showGlow(this.debriefGlow)
-        this.applySeat(rgb(SEAT), SEAT_OPACITY)
+        this.applySeat(SEAT_RGB, SEAT_OPACITY)
       } else {
         const w = Math.sin(p * Math.PI) // 0 -> 1 -> 0
         const s = 1 + (PULSE_SCALE - 1) * w
         this.sceneObject.getTransform().setLocalScale(new vec3(s, s, s))
         const base = this.debriefGlow >= 0 ? GLOW_MIN_OPACITY + (1 - GLOW_MIN_OPACITY) * this.debriefGlow : this.opacity
         const a = base + (PULSE_PEAK_OPACITY - base) * w
-        const col = rgb(BEFORE)
+        const col = BEFORE_RGB
         for (let i = 0; i < 3; i++) {
           if (this.bodyMats[i]) this.setColor(this.bodyMats[i], col.map((c) => c * SHADES[i]), a)
           if (this.headMats[i]) this.setColor(this.headMats[i], col.map((c) => c * SHADES[i]), a)
         }
-        this.applySeat(mix(rgb(SEAT), rgb(BEFORE), w), SEAT_OPACITY + (PULSE_PEAK_OPACITY - SEAT_OPACITY) * w)
+        this.applySeat(mix(SEAT_RGB, BEFORE_RGB, w), SEAT_OPACITY + (PULSE_PEAK_OPACITY - SEAT_OPACITY) * w)
       }
     }
   }

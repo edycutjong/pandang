@@ -24,9 +24,10 @@ export class NumberOnArcCentreScenario extends Scenario {
       await live.init()
       const numObj = findSceneObjectByName("CoverageNumber")
       expect(numObj !== undefined, "CoverageNumber exists").toBe(true)
-      const origin = live.ctrl.startPose().pos
-      const yaw = live.ctrl.startPose().yawRad
-      expect(origin !== null && origin !== undefined, "start pose captured").toBe(true)
+      const pose = live.ctrl.startPose()
+      expect(pose !== null, "start pose captured").toBe(true)
+      const origin = pose.pos
+      const yaw = pose.yawRad
 
       const wantHeadTopY = origin.y + seatTopBelowEyeCm() + FIGURE_CM
       const wantCentreY = wantHeadTopY + NUMBER_GAP_CM + DIGIT_CM / 2
@@ -62,7 +63,9 @@ export class NumberOnArcCentreScenario extends Scenario {
       expect(res !== null, "debrief result").toBe(true)
       await waitUntil(() => live.debrief.isShown(), WAIT_MS, () => "number not shown in debrief")
       expect(live.debrief.numberText(), "number text in debrief").toBe(DebriefUI.format(res.coverage))
-      expect(live.debrief.numberTextComponent().enabled, "number Text enabled in debrief").toBe(true)
+      const numText = live.debrief.numberTextComponent()
+      expect(numText !== null, "CoverageNumber has its Text").toBe(true)
+      expect(numText.enabled, "number Text enabled in debrief").toBe(true)
       live.log("debrief number text=" + live.debrief.numberText())
       check("after End")
 

@@ -1,6 +1,8 @@
 // LEAF scenario start_spawns_arc (design brief, done criterion 1).
-// Presses MainButton through a LEAF interactor (real InteractionKit hover -> trigger start -> trigger end on the
-// button's Interactable, no direct onPress() call), then checks the phase, the spawned arc geometry and the label.
+// Presses Start through a LEAF interactor (real InteractionKit hover -> trigger start -> trigger end on the button's
+// Interactable, no direct onPress() call), then checks the phase, the spawned arc geometry and the label. Last, the
+// controller's double-click guard is checked deterministically with two direct onPress() calls in one frame (End,
+// then Rehearse again): the second call of each pair is inside MIN_PHASE_S and must change nothing.
 // Waits are state polls with generous timeouts (the preview can stall for seconds); nothing asserts on timing.
 
 import {Interactable} from "InteractionKit.lspkg/Components/Interaction/Interactable/Interactable"
@@ -70,19 +72,11 @@ export class StartSpawnsArcScenario extends Scenario {
 
     // 1. phase
     expect(ctrl.phase(), "phase after Start").toBe("running")
-    // 1b. double-click guard: a second press right after Start is ignored, so a fumbled click never ends a run at 0%
-    const age = ctrl.phaseAgeSeconds()
-    if (age < MIN_PHASE_S - 0.1) {
-      ctrl.onPress()
-      expect(ctrl.phase(), "phase after a second press " + age.toFixed(3) + " s after Start").toBe("running")
-      print(TAG + " double-click guard OK (second press at " + age.toFixed(3) + " s ignored)")
-    } else {
-      print(TAG + " double-click guard NOT CHECKED (a preview stall: phase age " + age.toFixed(3) + " s at the check)")
-    }
-
     // ---- the start pose: the controller's own, cross-checked against the world-locked button ----
-    const origin = ctrl.startPose().pos
-    const yaw = ctrl.startPose().yawRad
+    const pose = ctrl.startPose()
+    expect(pose !== null, "start pose captured").toBe(true)
+    const origin = pose.pos
+    const yaw = pose.yawRad
     const btnTr = findSceneObjectByName("MainButton").getTransform()
     const fwd = quat.angleAxis(yaw, vec3.up()).multiplyVec3(new vec3(0, 0, -1))
     const btnExpected = origin.add(fwd.uniformScale(BUTTON_DIST_CM)).add(new vec3(0, -BUTTON_DROP_CM, 0))
@@ -120,5 +114,18 @@ export class StartSpawnsArcScenario extends Scenario {
     await waitUntil(() => label.text === LABELS.end, WAIT_MS, () => "label is " + label.text)
     expect(label.text, "label after Start").toBe("End")
     print(TAG + " OK seats=" + N + " label=" + label.text + " phase=" + ctrl.phase())
+
+    // 6. double-click guard: a second press in the same frame as a phase change is ignored, both ways
+    await waitUntil(() => ctrl.phaseAgeSeconds() >= MIN_PHASE_S + 0.05, WAIT_MS, () => "phase age " + ctrl.phaseAgeSeconds())
+    ctrl.onPress() // End
+    ctrl.onPress() // same frame: inside MIN_PHASE_S
+    expect(ctrl.phase(), "End + same-frame second press").toBe("debrief")
+    expect(label.text, "label after End + same-frame second press").toBe(LABELS.again)
+    await waitUntil(() => ctrl.phaseAgeSeconds() >= MIN_PHASE_S + 0.05, WAIT_MS, () => "phase age " + ctrl.phaseAgeSeconds())
+    ctrl.onPress() // Rehearse again
+    ctrl.onPress() // same frame: inside MIN_PHASE_S
+    expect(ctrl.phase(), "Rehearse again + same-frame second press").toBe("running")
+    expect(label.text, "label after Rehearse again + same-frame second press").toBe(LABELS.end)
+    print(TAG + " double-click guard OK (End + same-frame press stayed in debrief; Rehearse again + same-frame press stayed running)")
   }
 }

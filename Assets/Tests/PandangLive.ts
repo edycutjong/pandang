@@ -128,8 +128,11 @@ export class Live {
     return this.ctrl.runSeconds()
   }
 
+  /** Listener i's view; fails the scenario (never returns null) if the arc has no listener i. */
   view(i: number): ListenerView {
-    return this.arc.listener(i)
+    const v = this.arc.listener(i)
+    expect(v !== null, "Listener_" + i + " exists").toBe(true)
+    return v
   }
 
   /** Wait for the Lens (controller ready, start pose captured, button interactable) and capture the rig pose. */
@@ -270,7 +273,9 @@ export class Live {
   /** Turn the view onto listener i's head (SeatArc.aimPoint) and check the real resolver picks i. */
   turnToSeat(i: number): number {
     let tOn = 0
-    for (let k = 0; k < 2; k++) tOn = this.turnToDir(this.arc.aimPoint(i).sub(this.gaze.viewOrigin())) // 2nd pass absorbs any origin offset
+    const head = this.arc.aimPoint(i)
+    expect(head !== null, "aim point of listener " + i).toBe(true)
+    for (let k = 0; k < 2; k++) tOn = this.turnToDir(head.sub(this.gaze.viewOrigin())) // 2nd pass absorbs any origin offset
     const aimed = resolveAim(this.gaze.viewOrigin(), this.gaze.viewDir(), this.arc.figures(), this.buttonUI.buttonRect())
     expect(aimed, "AimResolver on the real camera after turning onto listener " + i).toBe(i)
     return tOn
@@ -278,7 +283,9 @@ export class Live {
 
   /** Turn to an empty direction (EMPTY_PITCH_DEG above the start heading) and check nobody is aimed. */
   turnEmpty(): number {
-    const yaw = this.ctrl.startPose().yawRad
+    const pose = this.ctrl.startPose()
+    expect(pose !== null, "start pose captured").toBe(true)
+    const yaw = pose.yawRad
     const p = EMPTY_PITCH_DEG * RAD
     const dir = quat.angleAxis(yaw, vec3.up()).multiplyVec3(new vec3(0, Math.sin(p), -Math.cos(p)))
     const tOff = this.turnToDir(dir)

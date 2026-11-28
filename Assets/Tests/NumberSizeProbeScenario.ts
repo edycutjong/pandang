@@ -35,6 +35,7 @@ export class NumberSizeProbeScenario extends Scenario {
       await sleep(1500)
       const obj = findSceneObjectByName("CoverageNumber")
       const t = live.debrief.numberTextComponent()
+      expect(t !== null, "CoverageNumber has its Text").toBe(true)
       const ws = obj.getTransform().getWorldScale()
       const wp = obj.getTransform().getWorldPosition()
       live.log("text='" + t.text + "' size=" + t.size + " NUMBER_TEXT_SIZE=" + NUMBER_TEXT_SIZE + " world_scale=(" + f3(ws.x) + "," + f3(ws.y) + "," + f3(ws.z) + ") world_pos=(" + f3(wp.x) + "," + f3(wp.y) + "," + f3(wp.z) + ")")

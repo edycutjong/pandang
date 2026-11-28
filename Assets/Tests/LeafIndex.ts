@@ -4,6 +4,8 @@ import {scenariosIndex, ScenarioIndexEntry} from "Leaf.lspkg/Scenarios/decorator
 import {AimResolverGapsScenario} from "./AimResolverGapsScenario"
 import {AudioCuesQueueScenario} from "./AudioCuesQueueScenario"
 import {BrollCaptureScenario} from "./BrollCaptureScenario"
+import {DemoTake1Scenario} from "./DemoTake1Scenario"
+import {DemoTake2Scenario} from "./DemoTake2Scenario"
 import {DwellLandsScenario} from "./DwellLandsScenario"
 import {IgnoredSeatCoolsScenario} from "./IgnoredSeatCoolsScenario"
 import {IKHeadProbeScenario} from "./IKHeadProbeScenario"
@@ -31,6 +33,8 @@ export class LeafIndex extends BaseScriptComponent {
     {id: "probe_ik_head", typename: IKHeadProbeScenario.getTypeName()},
     {id: "number_on_arc_centre", typename: NumberOnArcCentreScenario.getTypeName()},
     {id: "probe_number_size", typename: NumberSizeProbeScenario.getTypeName()},
-    {id: "capture_broll", typename: BrollCaptureScenario.getTypeName()} // records docs/broll.gif; not a check
+    {id: "capture_broll", typename: BrollCaptureScenario.getTypeName()}, // records docs/broll.gif; not a check
+    {id: "capture_take1", typename: DemoTake1Scenario.getTypeName()}, // demo video uncut take; not a check
+    {id: "capture_take2", typename: DemoTake2Scenario.getTypeName()} // demo video pass take; not a check
   ]
 }

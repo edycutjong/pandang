@@ -3,6 +3,7 @@
 import {scenariosIndex, ScenarioIndexEntry} from "Leaf.lspkg/Scenarios/decorator/ScenarioIndexDecorator"
 import {AimResolverGapsScenario} from "./AimResolverGapsScenario"
 import {AudioCuesQueueScenario} from "./AudioCuesQueueScenario"
+import {BrollCaptureScenario} from "./BrollCaptureScenario"
 import {DwellLandsScenario} from "./DwellLandsScenario"
 import {IgnoredSeatCoolsScenario} from "./IgnoredSeatCoolsScenario"
 import {IKHeadProbeScenario} from "./IKHeadProbeScenario"
@@ -29,6 +30,7 @@ export class LeafIndex extends BaseScriptComponent {
     {id: "probe_viewrig_gaze", typename: ViewRigGazeProbeScenario.getTypeName()},
     {id: "probe_ik_head", typename: IKHeadProbeScenario.getTypeName()},
     {id: "number_on_arc_centre", typename: NumberOnArcCentreScenario.getTypeName()},
-    {id: "probe_number_size", typename: NumberSizeProbeScenario.getTypeName()}
+    {id: "probe_number_size", typename: NumberSizeProbeScenario.getTypeName()},
+    {id: "capture_broll", typename: BrollCaptureScenario.getTypeName()} // records docs/broll.gif; not a check
   ]
 }

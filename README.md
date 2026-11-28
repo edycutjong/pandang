@@ -68,7 +68,7 @@ The Lens was built with the CLAD plugin driving Lens Studio over MCP, from a des
 
 ## 🧪 Engineering Rigor
 
-Last full LEAF run in the Lens Studio preview, 12 scenarios, **12 passed, 0 failed** ([`evidence/leaf-2026-11-28-p1e-r2.log`](evidence/leaf-2026-11-28-p1e-r2.log)):
+Last full LEAF run in the Lens Studio preview, 12 scenarios, **12 passed, 0 failed** ([`evidence/leaf-2026-11-29-p4.log`](evidence/leaf-2026-11-29-p4.log)):
 
 | Scenario | Checks | Result |
 |---|---|---|
@@ -77,7 +77,7 @@ Last full LEAF run in the Lens Studio preview, 12 scenarios, **12 passed, 0 fail
 | `ignored_seat_cools` | Cools at 8 s, fades at 15 s, one chime | PASSED |
 | `audio_cues_queue` | Chimes play in fade order at least 0.8 s apart; a won-back seat's queued chime is cancelled; no play skipped | PASSED |
 | `number_on_arc_centre` | Coverage number sits above the arc centre | PASSED |
-| `seat_coverage_pass` | Even attention ends at 0.889 coverage (pass; 0.887 on another run) | PASSED |
+| `seat_coverage_pass` | Even attention ends at 0.888 coverage (pass; 0.889 on an earlier run) | PASSED |
 | `seat_coverage_fail_reset` | Ignoring half the room ends at 0.471 (fail), Rehearse again clears it | PASSED |
 | `model_reference` | Attention model matches the reference oracle (21 checks) | PASSED |
 | `aim_resolver_gaps` | Aim resolver edge cases (17 checks) | PASSED |

@@ -2,7 +2,7 @@
 # lap: thighs, shins, feet, forearms on the thighs, hands at the knees), 28 deg nod + 10 deg upper-body lean with ease-out-back, staggered
 # breathing, ignored slump + look-away (+ a 7 deg head tilt added by the agent), button 52 cm down, seat fades with its listener,
 # centre-outward reveal on first Start, contact burst ring, warm-body pressed label). Preview, Lens Studio 5.25.0, working tree on top of
-# edcaea9 (uncommitted). One Lens Studio session, no relaunch; the 12 check scenarios run one at a time (RUNS/PASSED never interleave);
+# edcaea9 + uncommitted turn-08 edits (committed as 1d1a51f). One Lens Studio session, no relaunch; the 12 check scenarios run one at a time (RUNS/PASSED never interleave);
 # capture_broll (a capture, not a check) not run. An identical 12/12 run passed earlier in the session on the tree without the head tilt.
 # Test edits this turn: ignored_seat_cools never-contacted colour + amber threshold use WAITING_INK, and its opacity window follows
 # WAITING_OPACITY (ramp at 11 s +/- 0.07, was fixed 0.40-0.55); aim_resolver_gaps button-block row looks at the button-centre pitch (was

@@ -1,0 +1,60 @@
+- !<AssetImportMetadata/32529306-8ac2-44b7-93ce-781a9ce4b9fb>
+  ImportedAssetIds:
+    TypeScriptAsset: !<reference> d5e1086c-74b3-419e-a737-1a14d37720a1
+  ImporterName: TypeScriptAssetImporter
+  PrimaryAsset: !<reference> d5e1086c-74b3-419e-a737-1a14d37720a1
+  PackageType: NotAPackage
+  LegacyPackagePolicy: ~
+  ExtraData:
+    {}
+  AssetDataMap:
+    TypeScriptAsset: !<own> da19f07a-ef58-48f7-9ae2-580c4f449cc3
+  DependentFiles:
+    []
+  ImporterSettings: !<AssetImporterSettings>
+    {}
+  CompressionSettings: !<own> 00000000-0000-0000-0000-000000000000
+- !<TypeScriptAssetData/da19f07a-ef58-48f7-9ae2-580c4f449cc3>
+  SvgIcon: ""
+  SetupScript:
+    code: ""
+  Description: ""
+  VersionMajor: 0
+  VersionMinor: 0
+  VersionPatch: 0
+  VersionPrerelease: ""
+  UpdateOrder: 0
+  RunInEditor: false
+  ComponentUid: 4b593754-63de-4fae-9343-187951fe78f3
+  ExportUid: 00000000-0000-0000-0000-000000000000
+  PackagePolicy: CanBeUnpacked
+  ScriptInputsHidden:
+    button: false
+    debrief: false
+    gaze: false
+    seatArc: false
+  ScriptTypesHidden:
+    {}
+  ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
+  DeclarationFile: !<reference> 00000000-0000-0000-0000-000000000000
+  Tags:
+    []
+  Attachments:
+    []
+  DefaultScriptInputs:
+    - gaze: !<MappingBased.AssignableType_1> 00000000-0000-0000-0000-000000000000
+      seatArc: !<MappingBased.AssignableType_2> 00000000-0000-0000-0000-000000000000
+      button: !<MappingBased.AssignableType_3> 00000000-0000-0000-0000-000000000000
+      debrief: !<MappingBased.AssignableType_4> 00000000-0000-0000-0000-000000000000
+  ScriptTypes:
+    -
+      {}
+  InputLines:
+    - '// @ui {"widget":"label", "label":"<span style=\"color: #60A5FA;\">PandangController – rehearsal state machine</span>"}'
+    - '// @ui {"widget":"separator"}'
+    - '// @ui {"widget":"group_start", "label":"References"}'
+    - '// @input AssignableType_1 gaze {"hint":"GazeSource on ViewRig (found by name if empty)"}'
+    - '// @input AssignableType_2 seatArc {"hint":"SeatArc on SeatArc (found by name if empty)"}'
+    - '// @input AssignableType_3 button {"hint":"MainButtonView on MainButton (found by name if empty)"}'
+    - '// @input AssignableType_4 debrief {"hint":"DebriefView on CoverageNumber (found by name if empty)"}'
+    - '// @ui {"widget":"group_end"}'

@@ -1,0 +1,54 @@
+- !<AssetImportMetadata/f66ded83-6679-48be-b404-a4f0c64449ca>
+  ImportedAssetIds:
+    TypeScriptAsset: !<reference> e27e3e10-6c7d-47be-a7f7-992ed4dac517
+  ImporterName: TypeScriptAssetImporter
+  PrimaryAsset: !<reference> e27e3e10-6c7d-47be-a7f7-992ed4dac517
+  PackageType: NotAPackage
+  LegacyPackagePolicy: ~
+  ExtraData:
+    {}
+  AssetDataMap:
+    TypeScriptAsset: !<own> 7d3241a5-6a39-40f0-8488-12f2e4c274d2
+  DependentFiles:
+    []
+  ImporterSettings: !<AssetImporterSettings>
+    {}
+  CompressionSettings: !<own> 00000000-0000-0000-0000-000000000000
+- !<TypeScriptAssetData/7d3241a5-6a39-40f0-8488-12f2e4c274d2>
+  SvgIcon: ""
+  SetupScript:
+    code: ""
+  Description: ""
+  VersionMajor: 0
+  VersionMinor: 0
+  VersionPatch: 0
+  VersionPrerelease: ""
+  UpdateOrder: 0
+  RunInEditor: false
+  ComponentUid: 517a5478-ad91-46b4-9efb-4497ed0f0000
+  ExportUid: 00000000-0000-0000-0000-000000000000
+  PackagePolicy: CanBeUnpacked
+  ScriptInputsHidden:
+    coverageText: false
+    numberFont: false
+  ScriptTypesHidden:
+    {}
+  ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
+  DeclarationFile: !<reference> 00000000-0000-0000-0000-000000000000
+  Tags:
+    []
+  Attachments:
+    []
+  DefaultScriptInputs:
+    - coverageText: !<reference.Text> 00000000-0000-0000-0000-000000000000
+      numberFont: !<reference.Font> 00000000-0000-0000-0000-000000000000
+  ScriptTypes:
+    -
+      {}
+  InputLines:
+    - '// @ui {"widget":"label", "label":"<span style=\"color: #60A5FA;\">DebriefView – the coverage number</span>"}'
+    - '// @ui {"widget":"separator"}'
+    - '// @ui {"widget":"group_start", "label":"References"}'
+    - '// @input Component.Text coverageText {"hint":"Text component of CoverageNumber (found on this object if empty)"}'
+    - '// @input Asset.Font numberFont {"hint":"Font for the number"}'
+    - '// @ui {"widget":"group_end"}'

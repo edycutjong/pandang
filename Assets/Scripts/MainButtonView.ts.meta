@@ -1,0 +1,57 @@
+- !<AssetImportMetadata/d46a3534-1135-44cf-8495-ae2dec6f0f44>
+  ImportedAssetIds:
+    TypeScriptAsset: !<reference> 11c5931f-675d-45ce-88a0-86525b38fa75
+  ImporterName: TypeScriptAssetImporter
+  PrimaryAsset: !<reference> 11c5931f-675d-45ce-88a0-86525b38fa75
+  PackageType: NotAPackage
+  LegacyPackagePolicy: ~
+  ExtraData:
+    {}
+  AssetDataMap:
+    TypeScriptAsset: !<own> c8cee800-02c7-4e45-b4d1-792cf2f21483
+  DependentFiles:
+    []
+  ImporterSettings: !<AssetImporterSettings>
+    {}
+  CompressionSettings: !<own> 00000000-0000-0000-0000-000000000000
+- !<TypeScriptAssetData/c8cee800-02c7-4e45-b4d1-792cf2f21483>
+  SvgIcon: ""
+  SetupScript:
+    code: ""
+  Description: ""
+  VersionMajor: 0
+  VersionMinor: 0
+  VersionPatch: 0
+  VersionPrerelease: ""
+  UpdateOrder: 0
+  RunInEditor: false
+  ComponentUid: 7f0888ec-c4aa-4786-85e0-b3efe941e9e9
+  ExportUid: 00000000-0000-0000-0000-000000000000
+  PackagePolicy: CanBeUnpacked
+  ScriptInputsHidden:
+    labelFont: false
+    labelText: false
+    plateHost: false
+  ScriptTypesHidden:
+    {}
+  ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
+  DeclarationFile: !<reference> 00000000-0000-0000-0000-000000000000
+  Tags:
+    []
+  Attachments:
+    []
+  DefaultScriptInputs:
+    - labelText: !<reference.Text> 00000000-0000-0000-0000-000000000000
+      plateHost: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      labelFont: !<reference.Font> 00000000-0000-0000-0000-000000000000
+  ScriptTypes:
+    -
+      {}
+  InputLines:
+    - '// @ui {"widget":"label", "label":"<span style=\"color: #60A5FA;\">MainButtonView – Start / End / Rehearse again</span>"}'
+    - '// @ui {"widget":"separator"}'
+    - '// @ui {"widget":"group_start", "label":"References"}'
+    - '// @input Component.Text labelText {"hint":"Text on the MainButtonLabel child (found by name if empty)"}'
+    - '// @input SceneObject plateHost {"hint":"Host for the plate (MainButtonPlate child; found by name if empty)"}'
+    - '// @input Asset.Font labelFont {"hint":"Label font (Lexend Bold)"}'
+    - '// @ui {"widget":"group_end"}'

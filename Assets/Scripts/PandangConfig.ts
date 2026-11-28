@@ -1,0 +1,103 @@
+// PandangConfig: every tuning number of the Lens, defined once.
+// Owns: timing, geometry, palette, typography and animation constants.
+// Must not: import Lens scene state or hold runtime values. Bearings derive from SEATS and ARC_SPAN_DEG.
+
+// ---- attention model (seconds, ratios, degrees) ----
+export const DWELL_S = 1.5 // a look this long on one listener lands contact
+export const GRACE_S = 0.2 // a gap shorter than this keeps the dwell
+export const COOL_START_S = 8 // warmth starts to drop this long after the last contact
+export const FADE_END_S = 15 // fully faded (and one chime) this long after the last contact
+export const FADED_OPACITY = 0.3 // a faded listener stays findable at this opacity
+export const PASS = 0.7 // coverage at or above this is a pass
+export const CONE_DEG = 10 // the view centre must be within this angle of a figure to aim at it
+
+// ---- the audience arc ----
+export const SEATS: number = 6
+export const ARC_SPAN_DEG = 120
+export const ARC_RADIUS_CM = 250
+export const EYE_HEIGHT_CM = 160 // assumed standing eye height above the floor
+export const SEAT_H_CM = 45
+export const SEAT_W_CM = 60
+export const SEAT_D_CM = 50
+export const SEAT_BEVEL_CM = 4
+export const FIGURE_CM = 80 // seat top to head top
+export const HEAD_D_CM = 24
+export const NECK_Y_CM = FIGURE_CM - HEAD_D_CM - 2 // head pivot height above the seat top (head sits on it)
+
+// ---- the one button ----
+export const BUTTON_DIST_CM = 100
+export const BUTTON_DROP_CM = 40
+export const BUTTON_W_CM = 30
+export const BUTTON_H_CM = 22
+export const BUTTON_RIM_CM = 1
+export const BUTTON_CORNER_CM = 2
+export const BUTTON_PLATE_ALPHA = 0.15 // idle plate opacity
+export const BUTTON_PLATE_AIMED_ALPHA = 0.3 // plate opacity while hovered / aimed
+export const BUTTON_DIMMED = 0.35 // whole-button opacity during a run
+export const BUTTON_PRESS_S = 0.25 // press highlight duration
+export const BUTTON_PRESS_SCALE = 0.96
+export const LABEL_BOX_W_CM = 26
+export const LABEL_BOX_H_CM = 11
+export const LABEL_EM_CM = 4 // label em height at 1 m
+export const LABELS = {start: "Start", end: "End", again: "Rehearse again"}
+
+// ---- the coverage number ----
+export const DIGIT_CM = 40 // digit height, readable from 2.5 m
+export const NUMBER_GAP_CM = 15 // bottom of the digits above the head tops
+// World-space Text.size per cm, measured in the preview (turn 01): size 40 -> "9%" glyph box 1.15 cm tall,
+// size 4 -> "Start" 0.11 cm tall (Lexend Bold). Cap height ~0.7 em.
+export const TEXT_SIZE_PER_CAP_CM = 34.8
+export const TEXT_SIZE_PER_EM_CM = 25.5
+export const NUMBER_TEXT_SIZE = 100 // the number is drawn at this size and scaled up to DIGIT_CM
+
+// ---- palette (the display is additive: black is transparent; every base colour >= #8C7F74) ----
+export const INK = "#F7EDE0" // waiting listener, button
+export const AFTER = "#FFB861" // warm glow core / head, pass number
+export const WARM_BODY = "#FFD7A8" // warm body
+export const BEFORE = "#BFD0F2" // cooled / faded
+export const SEAT = "#D9C7B5"
+export const WAITING_OPACITY = 0.6
+export const SEAT_OPACITY = 0.7
+export const SHADES = [0.88, 0.94, 1.0] // facet shade buckets so the facets read on an unlit material
+
+// ---- aim rim (halo around the head, fills with dwell) ----
+export const RIM_OUTER_CM = 30
+export const RIM_INNER_CM = 25.5
+export const RIM_CENTER_Y_CM = 71
+export const RIM_FORWARD_CM = 14
+export const RIM_SEGMENTS = 48
+export const RIM_TRACK_ALPHA = 0.18
+
+// ---- motion ----
+export const HEAD_LIFT_CM = 2
+export const HEAD_LIFT_S = 0.15
+export const BLOOM_S = 0.3
+export const NOD_DEG = 18
+export const NOD_DOWN_S = 0.18
+export const NOD_UP_S = 0.24
+export const PULSE_S = 0.6
+export const PULSE_SCALE = 1.08
+export const PULSE_PEAK_OPACITY = 0.9
+export const GLOW_MIN_OPACITY = 0.3 // debrief glow opacity = min + (1 - min) * glow
+export const ANIM_DT_MAX_S = 0.1 // only animations clamp dt; the run clock never does
+
+export const LOG_TAG = "PANDANG"
+
+/** Seat bearings in degrees, index 0 = leftmost, evenly spread over ARC_SPAN_DEG. */
+export function bearingsDeg(): number[] {
+  const out: number[] = []
+  if (SEATS === 1) return [0]
+  for (let i = 0; i < SEATS; i++) out.push(-ARC_SPAN_DEG / 2 + (i * ARC_SPAN_DEG) / (SEATS - 1))
+  return out
+}
+
+/** Seat-top height relative to the eye (negative = below the eye). */
+export function seatTopBelowEyeCm(): number {
+  return -(EYE_HEIGHT_CM - SEAT_H_CM)
+}
+
+/** "#RRGGBB" -> [r, g, b] in 0..1. */
+export function rgb(hex: string): number[] {
+  const h = hex.replace("#", "")
+  return [parseInt(h.substring(0, 2), 16) / 255, parseInt(h.substring(2, 4), 16) / 255, parseInt(h.substring(4, 6), 16) / 255]
+}

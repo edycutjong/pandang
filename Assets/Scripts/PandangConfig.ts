@@ -26,7 +26,7 @@ export const NECK_Y_CM = FIGURE_CM - HEAD_D_CM - 2 // head pivot height above th
 
 // ---- the one button ----
 export const BUTTON_DIST_CM = 100
-export const BUTTON_DROP_CM = 40
+export const BUTTON_DROP_CM = 52 // ~27.5 deg below the eye at 1 m: the plate clears the two centre listeners in the default view (was 40)
 export const BUTTON_W_CM = 30
 export const BUTTON_H_CM = 22
 export const BUTTON_RIM_CM = 1
@@ -53,14 +53,16 @@ export const TEXT_SIZE_PER_EM_CM = 25.5
 export const NUMBER_TEXT_SIZE = 100 // the number is drawn at this size and scaled up to DIGIT_CM
 
 // ---- palette (the display is additive: black is transparent; every base colour >= #8C7F74) ----
-export const INK = "#F7EDE0" // waiting listener, button
+export const INK = "#F7EDE0" // button face + label, aim rim
+export const WAITING_INK = "#EBD9C4" // oat: a waiting listener reads warm and solid, not ghostly (was INK at 60 %)
 export const AFTER = "#FFB861" // warm glow core / head, pass number
 export const WARM_BODY = "#FFD7A8" // warm body
 export const BEFORE = "#BFD0F2" // cooled / faded
 export const SEAT = "#A8998A" // darker than the listener ink so the figure separates from its cushion (rubric P1d, F2); still >= #8C7F74
-export const WAITING_OPACITY = 0.6
+export const WAITING_OPACITY = 0.85 // waiting listener: dense enough that the room does not show through (was 0.6)
 export const SEAT_OPACITY = 0.55 // was 0.7; lower so the figure stands off its cushion (rubric P1d round 3)
-export const SHADES = [0.88, 0.94, 1.0] // facet shade buckets so the facets read on an unlit material
+export const SEAT_FADED_OPACITY = 0.3 // the seat fades with its listener (same fade amount), so a faded figure is never dimmer than its cushion
+export const SHADES = [0.84, 0.92, 1.0] // facet shade buckets so the facets read on an unlit material (darkest SEAT facet = #8D8174, still >= #8C7F74)
 
 // ---- aim rim (halo around the head, fills with dwell) ----
 export const RIM_OUTER_CM = 30
@@ -74,9 +76,25 @@ export const RIM_TRACK_ALPHA = 0.18
 export const HEAD_LIFT_CM = 2
 export const HEAD_LIFT_S = 0.15
 export const BLOOM_S = 0.3
-export const NOD_DEG = 18
-export const NOD_DOWN_S = 0.18
-export const NOD_UP_S = 0.24
+export const NOD_DEG = 28 // head pitch at the bottom of a nod (on top of the lean): readable from 2.5 m (was 18)
+export const NOD_LEAN_DEG = 10 // the upper body leans forward with the nod
+export const NOD_DOWN_S = 0.22 // nod: down
+export const NOD_UP_S = 0.38 // nod: back up, ease-out-back
+export const NOD_OVERSHOOT = 1.3 // ease-out-back constant on the way up: ~6 % past upright, then settles
+export const STRAIGHTEN_S = 0.4 // a slumped listener won back straightens over this, then nods
+export const SLUMP_DEG = 8 // ignored: torso leans forward up to this as warmth drops (COOL_START_S -> FADE_END_S)
+export const LOOK_AWAY_DEG = 15 // ignored: head turns away from the user, toward the outside of the arc
+export const LOOK_DOWN_DEG = 6 // ignored: head drops this much
+export const LOOK_AWAY_ROLL_DEG = 7 // ignored: head also tilts toward the outside, because a 15 deg turn of a faceless head does not read from the front (P4 addition beyond the design note; 0 = the note alone)
+export const BREATH_AMP = 0.012 // idle breathing: torso Y-scale 1 + amp * sin(2 pi t / period + seat * phase); head rides it (~0.8 cm)
+export const BREATH_PERIOD_S = 3.6
+export const BREATH_PHASE_RAD = 1.1 // per-seat phase step, so the audience never breathes in unison
+export const BREATH_FADED_K = 0.3 // breathing amplitude multiplier when fully faded
+export const REVEAL_S = 0.35 // first Start: each listener + seat scales up and fades in over this
+export const REVEAL_STAGGER_S = 0.12 // centre-outward: seats 2-3, then 1-4, then 0-5 (visual only; the run clock starts at the press)
+export const REVEAL_FROM_SCALE = 0.6
+export const BURST_S = 0.35 // contact landed: a copy of the full aim ring scales out and fades over this
+export const BURST_SCALE = 1.3
 export const PULSE_S = 0.6
 export const PULSE_SCALE = 1.08
 export const PULSE_PEAK_OPACITY = 0.9
@@ -94,6 +112,11 @@ export const GLOW_Z_CM = 13 // glow offset toward the user
 export const GLOW_MIN_OPACITY = 0.3 // debrief glow opacity = min + (1 - min) * glow
 export const ANIM_DT_MAX_S = 0.1 // only animations clamp dt; the run clock never does
 
+// ---- per-seat figure variation (deterministic by seat index, no runtime randomness) ----
+export const SHOULDER_VAR = 0.08 // shoulder width x (1 +/- this)
+export const HEAD_VAR = 0.04 // head diameter x (1 +/- this); the head top stays at the same height
+export const POSTURE_YAW_DEG = 4 // upper-body turn +/- this
+
 export const LOG_TAG = "PANDANG"
 
 /** Seat bearings in degrees, index 0 = leftmost, evenly spread over ARC_SPAN_DEG. */
@@ -107,6 +130,16 @@ export function bearingsDeg(): number[] {
 /** Seat-top height relative to the eye (negative = below the eye). */
 export function seatTopBelowEyeCm(): number {
   return -(EYE_HEIGHT_CM - SEAT_H_CM)
+}
+
+/** Deterministic per-seat variation (golden-ratio sequence by index): shoulder and head scale factors, posture yaw in degrees. */
+export function seatVariation(i: number): {shoulder: number; head: number; yawDeg: number} {
+  const PHI = 0.6180339887
+  const v = (offset: number): number => {
+    const x = (i + 1) * PHI + offset
+    return 2 * (x - Math.floor(x)) - 1 // -1..1
+  }
+  return {shoulder: 1 + SHOULDER_VAR * v(0), head: 1 + HEAD_VAR * v(0.37), yawDeg: POSTURE_YAW_DEG * v(0.71)}
 }
 
 /** "#RRGGBB" -> [r, g, b] in 0..1. */

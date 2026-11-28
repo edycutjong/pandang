@@ -4,7 +4,9 @@
 // left (the model's last contact with listener 0): "warm" at COOL_START_S - 0.5, "cooling" at COOL_START_S + 0.5,
 // "faded" at FADE_END_S + 0.5; exactly one chime (audio().chimeCount[0] === 1, still 1 at 20 s) and a seat-0 entry
 // in playLog; then a 2.0 s look wins it back ("warm", 2 nods). Also: a never-contacted listener at 11 s after Start
-// is "cooling", opacity 0.40-0.55, and its colour is the pale never-contacted mix, not amber.
+// is "cooling", its opacity is the waiting->faded ramp at 11 s +/- 0.07 (0.54-0.68 with WAITING_OPACITY 0.85; the window
+// was 0.40-0.55 around 0.47 with the old 0.6), and its colour is the pale never-contacted mix (WAITING_INK -> BEFORE),
+// not amber.
 // States are sampled by the per-frame recorder on the model clock of the step that rendered them; every frame of the
 // ignored stretch is also checked against the age rule. A stall that jumps past a window restarts the run (logged).
 
@@ -17,9 +19,9 @@ import {
   DWELL_S,
   FADED_OPACITY,
   FADE_END_S,
-  INK,
   SEATS,
   SHADES,
+  WAITING_INK,
   WAITING_OPACITY,
   WARM_BODY,
   rgb
@@ -32,7 +34,8 @@ const NC = SEATS - 1 // never contacted in this scenario
 const MARGIN_S = 0.5 // window samples: COOL_START_S -/+ MARGIN_S, FADE_END_S + MARGIN_S
 const STILL_ONE_AT_S = 20
 const NC_AT_S = 11
-const NC_OPACITY = [0.4, 0.55]
+const NC_OPACITY_HALF = 0.07 // window half-width; the old fixed window 0.40-0.55 sat -0.071/+0.079 around its 0.471, so this is not wider
+const NC_OPACITY = [ncOpacity(NC_AT_S) - NC_OPACITY_HALF, ncOpacity(NC_AT_S) + NC_OPACITY_HALF] // follows WAITING_OPACITY
 const HOLD_AFTER_LAND_S = 0.3
 const WIN_BACK_HOLD_S = 2.0
 const MAX_ATTEMPTS = 3
@@ -158,7 +161,7 @@ export class IgnoredSeatCoolsScenario extends Scenario {
     expect(nc.op, "never-contacted opacity").toBeWithinRange(NC_OPACITY[0], NC_OPACITY[1])
     expect(nc.op, "never-contacted opacity = the waiting->faded ramp at its age").toBeCloseTo(nc.wantOp, 3)
     expect(nc.parts > 0, "never-contacted head/body materials found").toBe(true)
-    expect(nc.maxErr, "never-contacted colour = mix(INK, BEFORE, fade) per shade (max channel error)").toBeLessThan(0.01)
+    expect(nc.maxErr, "never-contacted colour = mix(WAITING_INK, BEFORE, fade) per shade (max channel error)").toBeLessThan(0.01)
     expect(nc.ratio, "never-contacted colour is not amber (min blue/red over parts)").toBeGreaterThan(nc.threshold)
     expect(nc.glowOn, "never-contacted listener shows no glow").toBe(false)
     expect(vn.nodCount, "never-contacted listener never nodded").toBe(0)
@@ -204,10 +207,10 @@ export class IgnoredSeatCoolsScenario extends Scenario {
     const vn = live.view(NC)
     const t = m.runSeconds()
     const fade = m.fade(NC)
-    const want = mix(rgb(INK), rgb(BEFORE), fade)
+    const want = mix(rgb(WAITING_INK), rgb(BEFORE), fade)
     // "not amber": blue/red must stay above the midpoint between the warm body and the waiting ink
     const ratio = (c: number[]) => c[2] / Math.max(1e-6, c[0])
-    const threshold = (ratio(rgb(WARM_BODY)) + ratio(rgb(INK))) / 2
+    const threshold = (ratio(rgb(WARM_BODY)) + ratio(rgb(WAITING_INK))) / 2
     let maxErr = 0
     let minRatio = Infinity
     let parts = 0

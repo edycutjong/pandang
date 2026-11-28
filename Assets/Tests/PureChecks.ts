@@ -144,13 +144,15 @@ export function aimResolverRows(): CheckRow[] {
   const rows: CheckRow[] = []
   const last = SEATS - 1
   const gap = ARC_SPAN_DEG / (SEATS - 1) / 2 // half the bearing spacing: 12 deg with six seats
+  const btnPitch = Math.atan2(-BUTTON_DROP_CM, BUTTON_DIST_CM) / RAD // the button centre's pitch from the eye (-27.5 deg at 52 cm down)
   const cases: [string, number, number, number | null][] = [
     // [name, yaw, pitch, expected listener or null]
     ["seat 0, pitch -16, yaw err +9.5 aims", bearingDeg(0) + 9.5, -16, 0],
     ["seat 0, pitch -16, yaw err -9.5 aims", bearingDeg(0) - 9.5, -16, 0],
     ["seat 0, pitch -16, yaw err +10.5 nobody", bearingDeg(0) + 10.5, -16, null],
     ["seat 0, pitch -16, yaw err -10.5 nobody", bearingDeg(0) - 10.5, -16, null],
-    ["seat 2, pitch -20, yaw -6: button blocks", -6, -20, null],
+    // a view that would aim seat 2 (6.6 deg error: yaw 6, 2.8 below its seat top) but meets the button first
+    ["seat 2, button-centre pitch " + btnPitch.toFixed(1) + ", yaw -6: button blocks", -6, btnPitch, null],
     ["seat 2, pitch -11, yaw -6: face height aims", -6, -11, 2],
     ["level view, seat 0, yaw err +5.5 aims", bearingDeg(0) + 5.5, 0, 0],
     ["level view, seat 0, yaw err -5.5 aims", bearingDeg(0) - 5.5, 0, 0],

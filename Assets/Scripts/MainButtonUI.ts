@@ -12,7 +12,6 @@ import {Button} from "UIKit.lspkg/Scripts/Components/Button/Button"
 import {RoundedRectangle} from "UIKit.lspkg/Scripts/Visuals/RoundedRectangle/RoundedRectangle"
 import {ButtonRect} from "./AimResolver"
 import {
-  AFTER,
   ANIM_DT_MAX_S,
   BUTTON_CORNER_CM,
   BUTTON_DIMMED,
@@ -30,6 +29,7 @@ import {
   LABEL_EM_CM,
   LOG_TAG,
   TEXT_SIZE_PER_EM_CM,
+  WARM_BODY,
   rgb
 } from "./PandangConfig"
 
@@ -137,7 +137,7 @@ export class MainButtonUI extends BaseScriptComponent {
     return this.dimmed
   }
 
-  /** Press flash (amber label, slight shrink for BUTTON_PRESS_S): called by the controller after an accepted press. */
+  /** Press flash (warm-body label, slight shrink for BUTTON_PRESS_S): called by the controller after an accepted press. */
   confirmPress(): void {
     this.pressT = 0
     this.applyLook()
@@ -185,7 +185,7 @@ export class MainButtonUI extends BaseScriptComponent {
       this.plate.borderColor = new vec4(ink[0], ink[1], ink[2], k)
     }
     if (this.labelText) {
-      const c = pressing ? rgb(AFTER) : ink
+      const c = pressing ? rgb(WARM_BODY) : ink // WARM_BODY reads on the plate; amber was hard to read (P4)
       this.labelText.textFill.color = new vec4(c[0], c[1], c[2], k)
     }
     const s = pressing ? BUTTON_PRESS_SCALE : 1

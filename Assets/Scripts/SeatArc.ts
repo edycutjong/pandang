@@ -1,6 +1,7 @@
 // SeatArc: the audience arc (stand-in for the user's sofa and chairs), on the authored `SeatArc` root.
 // Owns: spawn(startPos, startYawRad) -> Seat_0..N-1 cushion blocks + Listener_0..N-1 (each with a ListenerView),
-// spread over ARC_SPAN_DEG at ARC_RADIUS_CM, centred on the start yaw, fixed in the room.
+// spread over ARC_SPAN_DEG at ARC_RADIUS_CM, centred on the start yaw, fixed in the room; on that first spawn the
+// listeners and seats are revealed centre-outward (visual only: the run clock and the model start at the press).
 // Inputs: unlitMaterial (the project's unlit material; cloned per part).
 // Must not: run attention logic or move after spawning (Rehearse again keeps the arc where it is).
 
@@ -10,6 +11,8 @@ import {
   HEAD_D_CM,
   LOG_TAG,
   NECK_Y_CM,
+  REVEAL_S,
+  REVEAL_STAGGER_S,
   SEATS,
   bearingsDeg,
   seatTopBelowEyeCm
@@ -89,7 +92,7 @@ export class SeatArc extends BaseScriptComponent {
         lo.getTransform().setLocalPosition(local)
         lo.getTransform().setLocalRotation(facing)
         const view = lo.createComponent(ListenerView.getTypeName()) as ListenerView
-        view.build(i, this.unlitMaterial, seatMats)
+        view.build(i, this.unlitMaterial, seatMats, seat)
         this.listeners.push(view)
       }
     } catch (e) {
@@ -106,6 +109,19 @@ export class SeatArc extends BaseScriptComponent {
     this.spawned = true
     const yawDeg = Math.round(startYawRad / RAD * 10) / 10
     print(LOG_TAG + " arc spawned seats=" + SEATS + " radius=" + ARC_RADIUS_CM + " yaw=" + yawDeg + " bearings=" + this.bearings.join(","))
+    const delays: string[] = []
+    for (let i = 0; i < SEATS; i++) {
+      const d = SeatArc.revealDelayS(i)
+      this.listeners[i].reveal(d)
+      delays.push((Math.round(d * 100) / 100).toFixed(2))
+    }
+    const done = Math.round((SeatArc.revealDelayS(0) + REVEAL_S) * 100) / 100
+    print(LOG_TAG + " arc reveal centre-outward delays_s=" + delays.join(",") + " each=" + REVEAL_S + " done_by_s=" + done.toFixed(2))
+  }
+
+  /** Reveal delay of seat i: rings outward from the arc centre (6 seats: 2,3 at 0; 1,4 at one stagger; 0,5 at two). */
+  static revealDelayS(i: number): number {
+    return Math.floor(Math.abs(i - (SEATS - 1) / 2) + 1e-9) * REVEAL_STAGGER_S
   }
 
   count(): number {

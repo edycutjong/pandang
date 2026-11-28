@@ -1,7 +1,9 @@
 // FacetMesh: runtime MeshBuilder geometry for the faceted low-poly listeners, seats and the aim rim.
 // Owns: flat-normal triangle soup split into three shade buckets (the unlit material ignores light,
-// so each bucket gets its own colour multiplier and the facets read), lathe, icosphere, ring.
-// Adapted from the P0c scratch prototype (style A: icosphere head, tapered six-sided torso).
+// so each bucket gets its own colour multiplier and the facets read), lathe, icosphere, chamfered prism, ring.
+// Adapted from the P0c scratch prototype (style A: icosphere head, six-sided torso), seated in P4: a torso with
+// shoulders and upper arms, and a lap (thighs, shins, feet, forearms resting on the thighs, hands near the knees).
+// Listener triangle budget (counted from the builders): torso 84 + upper arms 56 + lap 280 + head 80 + gem 20 = 520.
 // Must not: create scene objects or materials.
 
 import {FIGURE_CM, HEAD_D_CM, SEAT_BEVEL_CM, SEAT_D_CM, SEAT_H_CM, SEAT_W_CM} from "./PandangConfig"
@@ -74,11 +76,12 @@ export class FlatMesh {
   }
 }
 
-/** Revolve a [radius, y] profile with n sides; sx/sz squash the cross-section. */
-export function lathe(fm: FlatMesh, prof: number[][], n: number, rot: number, sx: number, sz: number, oy: number): void {
+/** Revolve a [radius, y] profile with n sides; sx/sz squash the cross-section (sx may vary with the profile y). */
+export function lathe(fm: FlatMesh, prof: number[][], n: number, rot: number, sx: number | ((y: number) => number), sz: number, oy: number): void {
+  const sxAt = (y: number): number => (typeof sx === "number" ? sx : sx(y))
   const P = (r: number, y: number, k: number): vec3 => {
     const a = rot + (k / n) * Math.PI * 2
-    return new vec3(Math.cos(a) * r * sx, oy + y, Math.sin(a) * r * sz)
+    return new vec3(Math.cos(a) * r * sxAt(y), oy + y, Math.sin(a) * r * sz)
   }
   const midY = oy + (prof[0][1] + prof[prof.length - 1][1]) / 2
   for (let i = 0; i < prof.length - 1; i++) {
@@ -132,20 +135,87 @@ export function icosphere(fm: FlatMesh, radius: number, subdiv: number, cy: numb
   for (const f of F) fm.tri(P(f[0]), P(f[1]), P(f[2]), inside)
 }
 
-// ---- the three listener parts (local origin = seat-top centre, +Y up, facing +Z) ----
+/**
+ * Tapered prism between points a and b with a chamfered-rectangle cross-section (8 sides, 28 triangles, capped):
+ * half width w / half height h at each end. `up` picks the cross-section's height direction (must not be parallel to b - a).
+ */
+export function prism(fm: FlatMesh, a: vec3, b: vec3, w0: number, h0: number, w1: number, h1: number, up: vec3): void {
+  const d = b.sub(a).normalize()
+  const v = up.sub(d.uniformScale(up.dot(d))).normalize()
+  const u = d.cross(v).normalize()
+  const ring = (c: vec3, w: number, h: number): vec3[] => {
+    const k = 0.35 * Math.min(w, h) // chamfer
+    const xy = [[w, h - k], [w - k, h], [-w + k, h], [-w, h - k], [-w, -h + k], [-w + k, -h], [w - k, -h], [w, -h + k]]
+    return xy.map((p) => c.add(u.uniformScale(p[0])).add(v.uniformScale(p[1])))
+  }
+  const ra = ring(a, w0, h0)
+  const rb = ring(b, w1, h1)
+  const inside = a.add(b).uniformScale(0.5)
+  const n = ra.length
+  for (let k = 0; k < n; k++) fm.quad(ra[k], ra[(k + 1) % n], rb[(k + 1) % n], rb[k], inside)
+  for (let k = 1; k < n - 1; k++) {
+    fm.tri(ra[0], ra[k], ra[k + 1], inside)
+    fm.tri(rb[0], rb[k], rb[k + 1], inside)
+  }
+}
 
-/** Tapered six-sided torso with a short neck, from just above the seat to under the head. */
-export function buildBody(): FacetPart[] {
+// ---- the listener parts (local origin = seat-top centre, +Y up, facing +Z toward the user; seat front edge at
+// z = SEAT_D/2, floor at y = -SEAT_H). Left/right parts are mirrored by s = -1 / +1. ----
+
+const UP = new vec3(0, 1, 0)
+const FWD = new vec3(0, 0, 1)
+
+/**
+ * Upper body: a six-sided torso (hips 30 cm, waist, chest, shoulders, neck) with a flat chest face toward the user,
+ * plus two upper arms hanging from the shoulders to the elbows. shoulderK widens the chest and shoulders only (the hips
+ * stay in the lap; the neck stays put). The ListenerView leans and breathes this part about its origin.
+ */
+export function buildBody(shoulderK: number = 1): FacetPart[] {
   const fm = new FlatMesh()
   const neckTop = FIGURE_CM - HEAD_D_CM + 0.4
-  lathe(fm, [[22, 0.3], [21, 16], [18.5, 36], [15.5, 48], [7, neckTop - 2], [6, neckTop]], 6, Math.PI / 6, 1, 0.8, 0)
+  const shoulderY = 41
+  const sx = (y: number): number => {
+    if (y <= 12) return 1
+    if (y <= shoulderY) return 1 + (shoulderK - 1) * ((y - 12) / (shoulderY - 12))
+    if (y <= 48) return shoulderK
+    return 1
+  }
+  lathe(fm, [[15, 0.3], [14.2, 12], [16.6, 30], [18, shoulderY], [14, 47.5], [6.8, neckTop - 3], [5.6, neckTop]], 6, 0, sx, 0.68, 0)
+  for (const s of [-1, 1]) {
+    // upper arm: top buried in the shoulder, elbow at the waist beside the torso (it meets the lap's forearm)
+    prism(fm, new vec3(s * (18 * shoulderK - 0.5), shoulderY, -0.5), new vec3(s * 17.8, 15.5, 5.5), 4.4, 4.8, 3.8, 4.2, FWD)
+  }
   return fm.parts()
 }
 
-/** Icosphere head; its origin is the neck pivot (the head centre sits HEAD_D/2 above it). */
-export function buildHead(): FacetPart[] {
+/**
+ * Seated lap (static): thighs from the hips forward to the seat's front edge, shins from the knees down to the floor,
+ * feet on the floor, forearms resting on the thighs, hands near the knees. Coloured exactly like the body.
+ */
+export function buildLap(): FacetPart[] {
   const fm = new FlatMesh()
-  icosphere(fm, HEAD_D_CM / 2, 1, HEAD_D_CM / 2, 0)
+  const floorY = -SEAT_H_CM
+  const kneeZ = SEAT_D_CM / 2 + 1.5 // the knee sits just past the seat's front edge
+  for (const s of [-1, 1]) {
+    // thigh: hip -> knee, resting on the seat top
+    prism(fm, new vec3(s * 8.6, 6.4, -2), new vec3(s * 9.4, 6.0, kneeZ), 7.2, 6.2, 6.2, 5.6, UP)
+    // shin: knee -> ankle, hanging just in front of the seat face
+    prism(fm, new vec3(s * 9.6, 5, kneeZ + 0.5), new vec3(s * 10, floorY + 5.5, kneeZ + 5), 5.2, 5.4, 3.8, 3.8, FWD)
+    // foot: heel -> toe, flat on the floor
+    prism(fm, new vec3(s * 10, floorY + 3.8, kneeZ + 1), new vec3(s * 10.8, floorY + 2.4, kneeZ + 15), 4.4, 3.6, 4.6, 2.2, UP)
+    // forearm: elbow (beside the waist) -> wrist, lying on the thigh
+    prism(fm, new vec3(s * 17.8, 15.5, 5.5), new vec3(s * 10.5, 15.2, 21), 3.6, 3.2, 3.0, 2.6, UP)
+    // hand: wrist -> fingertips, resting near the knee
+    prism(fm, new vec3(s * 10.5, 15.2, 21), new vec3(s * 9.3, 13.4, kneeZ + 3), 3.8, 1.9, 3.4, 1.4, UP)
+  }
+  return fm.parts()
+}
+
+/** Icosphere head of diameter HEAD_D * headK; its origin is the neck pivot (the head centre sits one radius above it). */
+export function buildHead(headK: number = 1): FacetPart[] {
+  const fm = new FlatMesh()
+  const r = (HEAD_D_CM * headK) / 2
+  icosphere(fm, r, 1, r, 0)
   return fm.parts()
 }
 

@@ -4,7 +4,7 @@
 // Inputs: coverageText (the Text on CoverageNumber; found on this object if empty), numberFont.
 // Must not: compute coverage (AttentionModel owns it) or touch the listeners.
 
-import {DebriefResult} from "./AttentionModel"
+import {DebriefResult, formatCoverage} from "./AttentionModel"
 import {AFTER, DIGIT_CM, INK, LOG_TAG, NUMBER_TEXT_SIZE, TEXT_SIZE_PER_CAP_CM, rgb} from "./PandangConfig"
 
 @component
@@ -47,8 +47,7 @@ export class DebriefUI extends BaseScriptComponent {
 
   /** Format a coverage ratio as a floored whole percent ("69%" for 0.6999). */
   static format(coverage: number): string {
-    const c = isFinite(coverage) ? Math.max(0, coverage) : 0
-    return Math.floor(c * 100 + 1e-9) + "%"
+    return formatCoverage(coverage)
   }
 
   show(result: DebriefResult): void {

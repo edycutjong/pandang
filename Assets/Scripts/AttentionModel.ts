@@ -28,6 +28,12 @@ export interface DebriefResult {
   dim: boolean[] // glow < PASS
 }
 
+/** The coverage number as shown: floored to a whole percent, so "70%" appears only on a pass. */
+export function formatCoverage(coverage: number): string {
+  const c = isFinite(coverage) ? Math.max(0, coverage) : 0
+  return Math.floor(c * 100 + 1e-9) + "%"
+}
+
 /** Warmth for a contacted listener at a given age: 1 before COOL_START, linear to 0 at FADE_END. */
 export function warmthAtAge(age: number): number {
   if (age < COOL_START_S) return 1

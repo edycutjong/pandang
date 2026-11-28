@@ -1,0 +1,41 @@
+# ./tests/node/run-pure.sh — 2026-11-28 21:27 WIB, node v22.22.0, tsc Version 6.0.3
+model_reference OK   fixture params match PandangConfig | fixture N=6 SEATS=6 (regenerate AttentionFixtures.ts if the config changed)
+model_reference OK   S1_glance_1.2s_then_away | coverage ts=0.0000 ref=0.0000 |d|=0.0000 nods=0,0,0,0,0,0 chimes=0,0,0,0,0,0 pass=false
+model_reference OK   S1_dwell_1.6s | coverage ts=0.1106 ref=0.1111 |d|=0.0005 nods=0,0,1,0,0,0 chimes=0,0,0,0,0,0 pass=false
+model_reference OK   S2_left_alone_20s | coverage ts=0.0965 ref=0.0966 |d|=0.0001 nods=1,0,0,0,0,0 chimes=1,1,1,1,1,1 pass=false
+model_reference OK   S2_win_back_at_19s | coverage ts=0.1046 ref=0.1048 |d|=0.0002 nods=2,0,0,0,0,0 chimes=1,1,1,1,1,1 pass=false
+model_reference OK   S3_round_robin_45s | coverage ts=0.7386 ref=0.7393 |d|=0.0007 nods=4,4,3,3,3,3 chimes=0,0,0,0,0,0 pass=true
+model_reference OK   S3_ignore_right_45s | coverage ts=0.4526 ref=0.4528 |d|=0.0002 nods=5,10,5,0,0,0 chimes=0,0,0,1,1,1 pass=false
+model_reference OK   S3_pingpong_45s | coverage ts=0.6384 ref=0.6389 |d|=0.0005 nods=2,4,4,4,4,2 chimes=2,2,0,0,1,1 pass=false
+model_reference OK   S4_round_robin_30s | coverage ts=0.6732 ref=0.6740 |d|=0.0008 nods=3,2,2,2,2,2 chimes=0,0,0,0,0,0 pass=false
+model_reference OK   S4_round_robin_fast_30s | coverage ts=0.7314 ref=0.7322 |d|=0.0008 nods=3,3,3,2,2,2 chimes=0,0,0,0,0,0 pass=true
+model_reference OK   S4_ignore_right_30s | coverage ts=0.4292 ref=0.4295 |d|=0.0003 nods=4,6,3,0,0,0 chimes=0,0,0,1,1,1 pass=false
+model_reference OK   S4_round_robin_60s | coverage ts=0.7711 ref=0.7717 |d|=0.0006 nods=5,5,5,4,4,4 chimes=0,0,0,0,0,0 pass=true
+model_reference OK   S4_ignore_right_60s | coverage ts=0.4642 ref=0.4644 |d|=0.0002 nods=7,13,7,0,0,0 chimes=0,0,0,1,1,1 pass=false
+model_reference OK   S4_pingpong_60s | coverage ts=0.6678 ref=0.6683 |d|=0.0005 nods=3,5,5,5,6,3 chimes=2,2,0,0,2,2 pass=false
+model_reference OK   S4_stare_centre_60s | coverage ts=0.1611 ref=0.1611 |d|=0.0000 nods=0,0,1,0,0,0 chimes=1,1,0,1,1,1 pass=false
+model_reference OK   S5_warm_glance_no_refresh | coverage ts=0.0965 ref=0.0966 |d|=0.0001 nods=1,0,0,0,0,0 chimes=1,1,1,1,1,1 pass=false
+model_reference OK   seat_coverage_pass_90s | coverage ts=0.8035 ref=0.8040 |d|=0.0005 nods=7,7,7,7,6,6 chimes=0,0,0,0,0,0 pass=true
+model_reference OK   formatCoverage 0.6999 | got 69% want 69%
+model_reference OK   formatCoverage 0.7 | got 70% want 70%
+model_reference OK   formatCoverage 0 | got 0% want 0%
+model_reference OK   formatCoverage 1 | got 100% want 100%
+model_reference summary 21/21
+aim_resolver_gaps OK   gap width | bearing spacing 24.0 deg, cones 10 deg, gap 4.0 deg
+aim_resolver_gaps OK   seat 0, pitch -16, yaw err +9.5 aims | yaw -50.5 pitch -16.0 -> seat 0 (want seat 0)
+aim_resolver_gaps OK   seat 0, pitch -16, yaw err -9.5 aims | yaw -69.5 pitch -16.0 -> seat 0 (want seat 0)
+aim_resolver_gaps OK   seat 0, pitch -16, yaw err +10.5 nobody | yaw -49.5 pitch -16.0 -> nobody (want nobody)
+aim_resolver_gaps OK   seat 0, pitch -16, yaw err -10.5 nobody | yaw -70.5 pitch -16.0 -> nobody (want nobody)
+aim_resolver_gaps OK   seat 2, pitch -20, yaw -6: button blocks | yaw -6.0 pitch -20.0 -> nobody (want nobody)
+aim_resolver_gaps OK   seat 2, pitch -11, yaw -6: face height aims | yaw -6.0 pitch -11.0 -> seat 2 (want seat 2)
+aim_resolver_gaps OK   level view, seat 0, yaw err +5.5 aims | yaw -54.5 pitch 0.0 -> seat 0 (want seat 0)
+aim_resolver_gaps OK   level view, seat 0, yaw err -5.5 aims | yaw -65.5 pitch 0.0 -> seat 0 (want seat 0)
+aim_resolver_gaps OK   level view, seat 0, yaw err +6.5 nobody | yaw -53.5 pitch 0.0 -> nobody (want nobody)
+aim_resolver_gaps OK   level view, seat 0, yaw err -6.5 nobody | yaw -66.5 pitch 0.0 -> nobody (want nobody)
+aim_resolver_gaps OK   level view, seat 5, yaw err -6.5 nobody | yaw 53.5 pitch 0.0 -> nobody (want nobody)
+aim_resolver_gaps OK   gap between seats 3|4, pitch -16, mid | yaw 24.0 pitch -16.0 -> nobody (want nobody)
+aim_resolver_gaps OK   gap between seats 3|4, pitch -16, 10.5 past 3 | yaw 22.5 pitch -16.0 -> nobody (want nobody)
+aim_resolver_gaps OK   gap between seats 3|4, pitch -16, 9.5 past 3 aims | yaw 21.5 pitch -16.0 -> seat 3 (want seat 3)
+aim_resolver_gaps OK   gap mid, pitch -40 (below the span) nobody | yaw 24.0 pitch -40.0 -> nobody (want nobody)
+aim_resolver_gaps OK   ray through the button centre nobody | yaw 0.0 pitch -21.8 -> nobody (want nobody)
+aim_resolver_gaps summary 17/17

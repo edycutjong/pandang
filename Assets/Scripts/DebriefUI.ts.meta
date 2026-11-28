@@ -46,7 +46,7 @@
     -
       {}
   InputLines:
-    - '// @ui {"widget":"label", "label":"<span style=\"color: #60A5FA;\">DebriefView – the coverage number</span>"}'
+    - '// @ui {"widget":"label", "label":"<span style=\"color: #60A5FA;\">DebriefUI – the coverage number</span>"}'
     - '// @ui {"widget":"separator"}'
     - '// @ui {"widget":"group_start", "label":"References"}'
     - '// @input Component.Text coverageText {"hint":"Text component of CoverageNumber (found on this object if empty)"}'

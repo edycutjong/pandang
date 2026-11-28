@@ -2,7 +2,9 @@
 // Owns: the UIKit Button (with its InteractionKit Interactable + collider) on MainButton, the light plate
 // (UIKit RoundedRectangle on the authored MainButtonPlate child, linen at 15 % with a 1 cm linen rim),
 // the Lexend Bold label on MainButtonLabel, hover / press feedback and dimming by opacity.
-// Public: setLabel(s), setDimmed(b), label(), onPress (event), placeAt(pos, rot), buttonRect().
+// Public: setLabel(s), setDimmed(b), label(), onPress (event), confirmPress(), placeAt(pos, rot), buttonRect().
+// The press flash is NOT fired by the trigger: the controller calls confirmPress() only when a press changed the phase,
+// so an ignored press (double-click guard, refused Start) never gets a confirmation.
 // Must not: decide phases (PandangController owns them).
 
 import Event from "InteractionKit.lspkg/Utils/Event"
@@ -83,10 +85,7 @@ export class MainButtonUI extends BaseScriptComponent {
       this.hovered = false
       this.applyLook()
     })
-    button.onTriggerUp.add(() => {
-      this.pressT = 0
-      this.onPress.invoke()
-    })
+    button.onTriggerUp.add(() => this.onPress.invoke())
     this.button = button
 
     if (this.plateHost) {
@@ -136,6 +135,16 @@ export class MainButtonUI extends BaseScriptComponent {
 
   isDimmed(): boolean {
     return this.dimmed
+  }
+
+  /** Press flash (amber label, slight shrink for BUTTON_PRESS_S): called by the controller after an accepted press. */
+  confirmPress(): void {
+    this.pressT = 0
+    this.applyLook()
+  }
+
+  isConfirming(): boolean {
+    return this.pressT >= 0
   }
 
   /** World-lock the button at a pose (called once at the start pose). */

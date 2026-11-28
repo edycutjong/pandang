@@ -178,6 +178,7 @@ export class PandangController extends BaseScriptComponent {
     this.phaseChangedAt = getTime()
     this.button.setLabel(LABELS.end)
     this.button.setDimmed(true)
+    this.button.confirmPress()
     print(LOG_TAG + " phase running (" + (again ? "Rehearse again" : "Start") + ")")
   }
 
@@ -199,6 +200,7 @@ export class PandangController extends BaseScriptComponent {
     else this.cues.endRun()
     this.button.setLabel(LABELS.again)
     this.button.setDimmed(false)
+    this.button.confirmPress()
     print(
       LOG_TAG + " phase debrief (End) T=" + r2(res.T) + " coverage=" + r2(res.coverage) + " number=" + this.debrief.numberText() +
         " pass=" + res.pass + " glow=" + res.glow.map((g) => r2(g)).join(",")

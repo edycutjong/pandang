@@ -38,7 +38,7 @@ export class SeatCoveragePassScenario extends Scenario {
       for (let i = 0; i < SEATS; i++) perSeat.push(looks.filter((l) => l.seat === i).length)
       live.log("looks=" + looks.length + " per_seat=" + perSeat.join(",") + " end_pressed_from_t=" + f3(tEndCall) + " T=" + f3(res.T) + " | " + live.dtStats())
       live.log("DEBRIEF coverage=" + f3(res.coverage) + " pass=" + res.pass + " number=" + live.debrief.numberText() + " glow=" + res.glow.map((g) => f3(g)).join(",") +
-        " applause=" + live.ctrl.audio().applauseCount + " label=" + live.label.text)
+        " applause=" + live.ctrl.audio().applauseCount + " skipped=" + live.ctrl.audio().skipped + " label=" + live.label.text)
 
       expect(res.T, "run length").toBeGreaterThan(RUN_S - 1e-3)
       for (let i = 0; i < SEATS; i++) expect(perSeat[i] > 0, "listener " + i + " was looked at").toBe(true)
@@ -46,6 +46,7 @@ export class SeatCoveragePassScenario extends Scenario {
       expect(res.pass, "pass").toBe(true)
       expect(res.coverage, "debrief coverage = model coverage").toBeCloseTo(m.coverage(), 6)
       expect(live.ctrl.audio().applauseCount, "applauseCount").toBe(1)
+      expect(live.ctrl.audio().skipped, "audio().skipped (every chime had a source and a clip)").toBe(0)
       for (let i = 0; i < SEATS; i++) {
         const v = live.view(i)
         const shown = live.debrief.displayedGlow(i)

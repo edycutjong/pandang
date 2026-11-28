@@ -84,7 +84,7 @@ export class SeatArc extends BaseScriptComponent {
       lo.getTransform().setLocalPosition(local)
       lo.getTransform().setLocalRotation(facing)
       const view = lo.createComponent(ListenerView.getTypeName()) as ListenerView
-      view.build(i, this.unlitMaterial, seat, seatMats)
+      view.build(i, this.unlitMaterial, seatMats)
       this.listeners.push(view)
     }
     const yawDeg = Math.round(startYawRad / RAD * 10) / 10

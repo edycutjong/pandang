@@ -35,12 +35,13 @@ export class SeatCoverageFailResetScenario extends Scenario {
       expect(res !== null, "debrief result").toBe(true)
       live.log("kept=" + keep.join(",") + " ignored=" + ignored.join(",") + " looks=" + looks.length + " T=" + f3(res.T) + " | " + live.dtStats())
       live.log("DEBRIEF coverage=" + f3(res.coverage) + " pass=" + res.pass + " number=" + live.debrief.numberText() + " glow=" + res.glow.map((g) => f3(g)).join(",") +
-        " dim=" + res.dim.join(",") + " applause=" + live.ctrl.audio().applauseCount)
+        " dim=" + res.dim.join(",") + " applause=" + live.ctrl.audio().applauseCount + " skipped=" + live.ctrl.audio().skipped)
 
       expect(res.T, "run length").toBeGreaterThan(RUN_S - 1e-3)
       expect(res.coverage, "coverage").toBeLessThan(PASS)
       expect(res.pass, "pass").toBe(false)
       expect(live.ctrl.audio().applauseCount, "applauseCount").toBe(0)
+      expect(live.ctrl.audio().skipped, "audio().skipped (every chime had a source and a clip)").toBe(0)
       expect(live.debrief.numberText(), "number text").toBe(DebriefUI.format(res.coverage))
       for (const i of ignored) {
         const v = live.view(i)

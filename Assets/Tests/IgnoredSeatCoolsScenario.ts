@@ -185,13 +185,14 @@ export class IgnoredSeatCoolsScenario extends Scenario {
     const win = live.landingsOf(SEAT)[1]
     const dtNext = live.frameAfter(tWin) - tWin
     live.log("WIN BACK on=" + f3(tWin) + " landed=" + f3(win.at) + " offset=" + f3(win.at - tWin) + " (DWELL_S + [0, " + f3(dtNext) + "]) state=" + v.visualState +
-      " nodCount=" + v.nodCount + " model_nods=" + m.nods(SEAT) + " chimeCount=" + audio.chimeCount[SEAT])
+      " nodCount=" + v.nodCount + " model_nods=" + m.nods(SEAT) + " chimeCount=" + audio.chimeCount[SEAT] + " skipped=" + audio.skipped)
     expect(win.at - tWin, "win-back landing >= DWELL_S").toBeGreaterThan(DWELL_S - 1e-3)
     expect(win.at - tWin, "win-back landing <= DWELL_S + one frame").toBeLessThan(DWELL_S + dtNext + 1e-3)
     expect(v.visualState, "listener " + SEAT + " after the win-back look").toBe("warm")
     expect(v.nodCount, "ListenerView nodCount after win back").toBe(2)
     expect(m.nods(SEAT), "model nods after win back").toBe(2)
     expect(audio.chimeCount[SEAT], "no extra chime on win back").toBe(1)
+    expect(audio.skipped, "audio().skipped (every chime had a source and a clip)").toBe(0)
     live.restoreView()
     live.log("OK attempt=" + attempt + " t_left=" + f3(tLeft) + " warm@" + f3(w1.value.age) + " cooling@" + f3(w2.value.age) + " faded@" + f3(w3.value.age) +
       " chime@" + f3(chimeAge) + " | " + live.dtStats())

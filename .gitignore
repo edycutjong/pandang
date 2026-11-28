@@ -57,3 +57,6 @@ ls-live-instance.json.tmp
 
 # Added by Lens Studio (LEAF plugin)
 leaf_plugin_settings.json
+
+# MCP-injected preview helper (tool, not part of the Lens)
+Packages/AiPreviewAgentInspect.lspkg*

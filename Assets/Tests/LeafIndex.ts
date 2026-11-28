@@ -2,6 +2,7 @@
 
 import {scenariosIndex, ScenarioIndexEntry} from "Leaf.lspkg/Scenarios/decorator/ScenarioIndexDecorator"
 import {AimResolverGapsScenario} from "./AimResolverGapsScenario"
+import {AudioCuesQueueScenario} from "./AudioCuesQueueScenario"
 import {DwellLandsScenario} from "./DwellLandsScenario"
 import {IgnoredSeatCoolsScenario} from "./IgnoredSeatCoolsScenario"
 import {IKHeadProbeScenario} from "./IKHeadProbeScenario"
@@ -20,6 +21,7 @@ export class LeafIndex extends BaseScriptComponent {
     {id: "aim_resolver_gaps", typename: AimResolverGapsScenario.getTypeName()},
     {id: "dwell_lands", typename: DwellLandsScenario.getTypeName()},
     {id: "ignored_seat_cools", typename: IgnoredSeatCoolsScenario.getTypeName()},
+    {id: "audio_cues_queue", typename: AudioCuesQueueScenario.getTypeName()},
     {id: "seat_coverage_pass", typename: SeatCoveragePassScenario.getTypeName()},
     {id: "seat_coverage_fail_reset", typename: SeatCoverageFailResetScenario.getTypeName()},
     {id: "probe_viewrig_gaze", typename: ViewRigGazeProbeScenario.getTypeName()},

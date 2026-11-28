@@ -1568,7 +1568,7 @@
 - !<ScriptComponent/93ff8b92-b740-46ab-9bb6-8820ecd93d38>
   PrefabRemaps:
     []
-  Name: DebriefView
+  Name: DebriefUI
   Enabled: true
   ScriptAsset: !<reference> e27e3e10-6c7d-47be-a7f7-992ed4dac517
   ScriptInputsDefault:
@@ -1578,7 +1578,7 @@
   ScriptInputs:
     "":
       coverageText: !<reference.Text> ce61b35e-5501-4800-b8c6-554b7bdd0eb7
-      numberFont: !<reference.Font> 987ea43d-bdc6-41d5-be9f-d4386d1a0083
+      numberFont: !<reference.Font> 61ce23ef-51f0-4dc7-84a8-5fe41d20c0e6
   ScriptTypes:
     "":
       {}
@@ -2241,8 +2241,8 @@
   EnableRichText: false
   SizeToFit: false
   FontSize: 48.000000
-  FontSource: !<reference> 987ea43d-bdc6-41d5-be9f-d4386d1a0083
-  PreferredStyle: Bold
+  FontSource: !<reference> 61ce23ef-51f0-4dc7-84a8-5fe41d20c0e6
+  PreferredStyle: Regular
   LayoutRect:
     left: -7.500000
     bottom: -2.250000
@@ -2700,7 +2700,7 @@
 - !<ScriptComponent/f56ebedf-677f-49dd-838e-10a82472bb21>
   PrefabRemaps:
     []
-  Name: MainButtonView
+  Name: MainButtonUI
   Enabled: true
   ScriptAsset: !<reference> 11c5931f-675d-45ce-88a0-86525b38fa75
   ScriptInputsDefault:

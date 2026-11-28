@@ -2,8 +2,12 @@
 
 import {scenariosIndex, ScenarioIndexEntry} from "Leaf.lspkg/Scenarios/decorator/ScenarioIndexDecorator"
 import {AimResolverGapsScenario} from "./AimResolverGapsScenario"
+import {DwellLandsScenario} from "./DwellLandsScenario"
+import {IgnoredSeatCoolsScenario} from "./IgnoredSeatCoolsScenario"
 import {IKHeadProbeScenario} from "./IKHeadProbeScenario"
 import {ModelReferenceScenario} from "./ModelReferenceScenario"
+import {SeatCoverageFailResetScenario} from "./SeatCoverageFailResetScenario"
+import {SeatCoveragePassScenario} from "./SeatCoveragePassScenario"
 import {StartSpawnsArcScenario} from "./StartSpawnsArcScenario"
 import {ViewRigGazeProbeScenario} from "./ViewRigGazeProbeScenario"
 
@@ -14,6 +18,10 @@ export class LeafIndex extends BaseScriptComponent {
     {id: "start_spawns_arc", typename: StartSpawnsArcScenario.getTypeName()},
     {id: "model_reference", typename: ModelReferenceScenario.getTypeName()},
     {id: "aim_resolver_gaps", typename: AimResolverGapsScenario.getTypeName()},
+    {id: "dwell_lands", typename: DwellLandsScenario.getTypeName()},
+    {id: "ignored_seat_cools", typename: IgnoredSeatCoolsScenario.getTypeName()},
+    {id: "seat_coverage_pass", typename: SeatCoveragePassScenario.getTypeName()},
+    {id: "seat_coverage_fail_reset", typename: SeatCoverageFailResetScenario.getTypeName()},
     {id: "probe_viewrig_gaze", typename: ViewRigGazeProbeScenario.getTypeName()},
     {id: "probe_ik_head", typename: IKHeadProbeScenario.getTypeName()}
   ]

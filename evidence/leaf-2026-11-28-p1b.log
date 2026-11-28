@@ -1,0 +1,344 @@
+# LEAF run evidence (P1b) | 2026-11-28 21:48-21:57 local (UTC+7) | Lens Studio 5.25.0 | LEAF 4.0.0 (Leaf.lspkg) + InteractionKit 4.0.0 | target: preview (Preview 1 panel, device SPECS 27, Interactive)
+# Final green run of ALL 9 registered scenarios, started serially with the run_leaf_scenario MCP tool (onDevice=false), default __leaf__timeout_secs=600.
+# Source: the Lens Studio log, filtered to the PANDANG / PANDANG_TEST prints, the Lens-side DefaultLeafScenarioManager RUNS / PASSED / FAILED lines and the
+# LeafPlugin "Running scenario" / result lines (engine path prefixes stripped). Nothing else edited.
+# Gaze is turned by rotating the ViewRig parent of the Camera (the real camera -> GazeSource -> AimResolver -> AttentionModel -> views path); no test aim override.
+# All timings are on the Lens run clock (PandangController.runSeconds() / model ages). Machine load average ~10-13 on 10 cores during this run.
+# MCP tool results: start_spawns_arc, model_reference, aim_resolver_gaps, dwell_lands, ignored_seat_cools, probe_viewrig_gaze, probe_ik_head returned
+#   {"status":"succeeded","target":"preview"}. seat_coverage_pass (93.3 s) and seat_coverage_fail_reset (63.9 s) outlast the MCP call's ~60 s client timeout:
+#   the call returned "The operation timed out." while the scenario kept running in the Lens; their verdict is the PASSED line + the LeafPlugin "completed successfully" line below.
+# Result: 9/9 PASSED, 0 FAILED, 0 retries (no StallRetry fired).
+
+I 21:48:23.595 [Preview 1] [Assets/Scripts/PandangController.ts:81] PANDANG phase idle (ready)
+I 21:48:23.603 [Preview 1] [Assets/Scripts/PandangController.ts:222] PANDANG start pose eye=(0.00,0.00,0.00) yaw=0.00
+I 21:48:23.640 [LeafPlugin][PluginViewModel] Running scenario: start_spawns_arc
+I 21:48:23.664 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:147] I [DefaultLeafScenarioManager] [  0.000s]RUNS: start_spawns_arc with args: []
+I 21:48:24.055 [Preview 1] [Assets/Scripts/SeatArc.ts:91] PANDANG arc spawned seats=6 radius=250 yaw=0 bearings=-60,-36,-12,12,36,60
+I 21:48:24.062 [Preview 1] [Assets/Scripts/PandangController.ts:136] PANDANG phase running (Start)
+I 21:48:24.120 [Preview 1] [Assets/Tests/StartSpawnsArcScenario.ts:81] PANDANG_TEST start_spawns_arc start pose eye=(0.00,0.00,0.00) yaw=0.00 button_err_cm=0.00
+I 21:48:24.121 [Preview 1] [Assets/Tests/StartSpawnsArcScenario.ts:96] PANDANG_TEST start_spawns_arc listener 0 bearing=-60.00 want=-60.00 dist_cm=250.00 want=250
+I 21:48:24.121 [Preview 1] [Assets/Tests/StartSpawnsArcScenario.ts:96] PANDANG_TEST start_spawns_arc listener 1 bearing=-36.00 want=-36.00 dist_cm=250.00 want=250
+I 21:48:24.122 [Preview 1] [Assets/Tests/StartSpawnsArcScenario.ts:96] PANDANG_TEST start_spawns_arc listener 2 bearing=-12.00 want=-12.00 dist_cm=250.00 want=250
+I 21:48:24.123 [Preview 1] [Assets/Tests/StartSpawnsArcScenario.ts:96] PANDANG_TEST start_spawns_arc listener 3 bearing=12.00 want=12.00 dist_cm=250.00 want=250
+I 21:48:24.123 [Preview 1] [Assets/Tests/StartSpawnsArcScenario.ts:96] PANDANG_TEST start_spawns_arc listener 4 bearing=36.00 want=36.00 dist_cm=250.00 want=250
+I 21:48:24.123 [Preview 1] [Assets/Tests/StartSpawnsArcScenario.ts:96] PANDANG_TEST start_spawns_arc listener 5 bearing=60.00 want=60.00 dist_cm=250.00 want=250
+I 21:48:24.124 [Preview 1] [Assets/Tests/StartSpawnsArcScenario.ts:107] PANDANG_TEST start_spawns_arc spread=120.00 want=120
+I 21:48:24.124 [Preview 1] [Assets/Tests/StartSpawnsArcScenario.ts:113] PANDANG_TEST start_spawns_arc OK seats=6 label=End phase=running
+I 21:48:24.126 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:147] I [DefaultLeafScenarioManager] [  0.461s]PASSED: start_spawns_arc
+I 21:48:24.126 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:147] I [DefaultLeafScenarioManager] [  0.462s][start_spawns_arc] PASSED
+I 21:48:24.126 [LeafPlugin][PluginViewModel] ✅ Scenario start_spawns_arc completed successfully.
+I 21:48:30.275 [Preview 1] [Assets/Scripts/PandangController.ts:81] PANDANG phase idle (ready)
+I 21:48:30.308 [Preview 1] [Assets/Scripts/PandangController.ts:222] PANDANG start pose eye=(0.00,0.00,0.00) yaw=0.00
+I 21:48:30.755 [LeafPlugin][PluginViewModel] Running scenario: model_reference
+I 21:48:32.292 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:147] I [DefaultLeafScenarioManager] [  0.000s]RUNS: model_reference with args: []
+I 21:48:33.700 [Preview 1] [Assets/Tests/ModelReferenceScenario.ts:16] PANDANG_TEST model_reference OK fixture params match PandangConfig | fixture N=6 SEATS=6 (regenerate AttentionFixtures.ts if the config changed)
+I 21:48:33.700 [Preview 1] [Assets/Tests/ModelReferenceScenario.ts:16] PANDANG_TEST model_reference OK S1_glance_1.2s_then_away | coverage ts=0.0000 ref=0.0000 |d|=0.0000 nods=0,0,0,0,0,0 chimes=0,0,0,0,0,0 pass=false
+I 21:48:33.700 [Preview 1] [Assets/Tests/ModelReferenceScenario.ts:16] PANDANG_TEST model_reference OK S1_dwell_1.6s | coverage ts=0.1106 ref=0.1111 |d|=0.0005 nods=0,0,1,0,0,0 chimes=0,0,0,0,0,0 pass=false
+I 21:48:33.700 [Preview 1] [Assets/Tests/ModelReferenceScenario.ts:16] PANDANG_TEST model_reference OK S2_left_alone_20s | coverage ts=0.0965 ref=0.0966 |d|=0.0001 nods=1,0,0,0,0,0 chimes=1,1,1,1,1,1 pass=false
+I 21:48:33.701 [Preview 1] [Assets/Tests/ModelReferenceScenario.ts:16] PANDANG_TEST model_reference OK S2_win_back_at_19s | coverage ts=0.1046 ref=0.1048 |d|=0.0002 nods=2,0,0,0,0,0 chimes=1,1,1,1,1,1 pass=false
+I 21:48:33.701 [Preview 1] [Assets/Tests/ModelReferenceScenario.ts:16] PANDANG_TEST model_reference OK S3_round_robin_45s | coverage ts=0.7386 ref=0.7393 |d|=0.0007 nods=4,4,3,3,3,3 chimes=0,0,0,0,0,0 pass=true
+I 21:48:33.701 [Preview 1] [Assets/Tests/ModelReferenceScenario.ts:16] PANDANG_TEST model_reference OK S3_ignore_right_45s | coverage ts=0.4526 ref=0.4528 |d|=0.0002 nods=5,10,5,0,0,0 chimes=0,0,0,1,1,1 pass=false
+I 21:48:33.701 [Preview 1] [Assets/Tests/ModelReferenceScenario.ts:16] PANDANG_TEST model_reference OK S3_pingpong_45s | coverage ts=0.6384 ref=0.6389 |d|=0.0005 nods=2,4,4,4,4,2 chimes=2,2,0,0,1,1 pass=false
+I 21:48:33.701 [Preview 1] [Assets/Tests/ModelReferenceScenario.ts:16] PANDANG_TEST model_reference OK S4_round_robin_30s | coverage ts=0.6732 ref=0.6740 |d|=0.0008 nods=3,2,2,2,2,2 chimes=0,0,0,0,0,0 pass=false
+I 21:48:33.702 [Preview 1] [Assets/Tests/ModelReferenceScenario.ts:16] PANDANG_TEST model_reference OK S4_round_robin_fast_30s | coverage ts=0.7314 ref=0.7322 |d|=0.0008 nods=3,3,3,2,2,2 chimes=0,0,0,0,0,0 pass=true
+I 21:48:33.702 [Preview 1] [Assets/Tests/ModelReferenceScenario.ts:16] PANDANG_TEST model_reference OK S4_ignore_right_30s | coverage ts=0.4292 ref=0.4295 |d|=0.0003 nods=4,6,3,0,0,0 chimes=0,0,0,1,1,1 pass=false
+I 21:48:33.702 [Preview 1] [Assets/Tests/ModelReferenceScenario.ts:16] PANDANG_TEST model_reference OK S4_round_robin_60s | coverage ts=0.7711 ref=0.7717 |d|=0.0006 nods=5,5,5,4,4,4 chimes=0,0,0,0,0,0 pass=true
+I 21:48:33.702 [Preview 1] [Assets/Tests/ModelReferenceScenario.ts:16] PANDANG_TEST model_reference OK S4_ignore_right_60s | coverage ts=0.4642 ref=0.4644 |d|=0.0002 nods=7,13,7,0,0,0 chimes=0,0,0,1,1,1 pass=false
+I 21:48:33.702 [Preview 1] [Assets/Tests/ModelReferenceScenario.ts:16] PANDANG_TEST model_reference OK S4_pingpong_60s | coverage ts=0.6678 ref=0.6683 |d|=0.0005 nods=3,5,5,5,6,3 chimes=2,2,0,0,2,2 pass=false
+I 21:48:33.702 [Preview 1] [Assets/Tests/ModelReferenceScenario.ts:16] PANDANG_TEST model_reference OK S4_stare_centre_60s | coverage ts=0.1611 ref=0.1611 |d|=0.0000 nods=0,0,1,0,0,0 chimes=1,1,0,1,1,1 pass=false
+I 21:48:33.703 [Preview 1] [Assets/Tests/ModelReferenceScenario.ts:16] PANDANG_TEST model_reference OK S5_warm_glance_no_refresh | coverage ts=0.0965 ref=0.0966 |d|=0.0001 nods=1,0,0,0,0,0 chimes=1,1,1,1,1,1 pass=false
+I 21:48:33.703 [Preview 1] [Assets/Tests/ModelReferenceScenario.ts:16] PANDANG_TEST model_reference OK seat_coverage_pass_90s | coverage ts=0.8035 ref=0.8040 |d|=0.0005 nods=7,7,7,7,6,6 chimes=0,0,0,0,0,0 pass=true
+I 21:48:33.703 [Preview 1] [Assets/Tests/ModelReferenceScenario.ts:16] PANDANG_TEST model_reference OK formatCoverage 0.6999 | got 69% want 69%
+I 21:48:33.703 [Preview 1] [Assets/Tests/ModelReferenceScenario.ts:16] PANDANG_TEST model_reference OK formatCoverage 0.7 | got 70% want 70%
+I 21:48:33.703 [Preview 1] [Assets/Tests/ModelReferenceScenario.ts:16] PANDANG_TEST model_reference OK formatCoverage 0 | got 0% want 0%
+I 21:48:33.704 [Preview 1] [Assets/Tests/ModelReferenceScenario.ts:16] PANDANG_TEST model_reference OK formatCoverage 1 | got 100% want 100%
+I 21:48:33.704 [Preview 1] [Assets/Tests/ModelReferenceScenario.ts:19] PANDANG_TEST model_reference summary 21/21
+I 21:48:33.707 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:147] I [DefaultLeafScenarioManager] [  1.417s]PASSED: model_reference
+I 21:48:33.707 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:147] I [DefaultLeafScenarioManager] [  1.417s][model_reference] PASSED
+I 21:48:33.708 [LeafPlugin][PluginViewModel] ✅ Scenario model_reference completed successfully.
+I 21:48:39.016 [Preview 1] [Assets/Scripts/PandangController.ts:81] PANDANG phase idle (ready)
+I 21:48:39.048 [Preview 1] [Assets/Scripts/PandangController.ts:222] PANDANG start pose eye=(0.00,0.00,0.00) yaw=0.00
+I 21:48:39.174 [LeafPlugin][PluginViewModel] Running scenario: aim_resolver_gaps
+I 21:48:39.328 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:147] I [DefaultLeafScenarioManager] [  0.001s]RUNS: aim_resolver_gaps with args: []
+I 21:48:41.644 [Preview 1] [Assets/Tests/AimResolverGapsScenario.ts:16] PANDANG_TEST aim_resolver_gaps OK gap width | bearing spacing 24.0 deg, cones 10 deg, gap 4.0 deg
+I 21:48:41.644 [Preview 1] [Assets/Tests/AimResolverGapsScenario.ts:16] PANDANG_TEST aim_resolver_gaps OK seat 0, pitch -16, yaw err +9.5 aims | yaw -50.5 pitch -16.0 -> seat 0 (want seat 0)
+I 21:48:41.644 [Preview 1] [Assets/Tests/AimResolverGapsScenario.ts:16] PANDANG_TEST aim_resolver_gaps OK seat 0, pitch -16, yaw err -9.5 aims | yaw -69.5 pitch -16.0 -> seat 0 (want seat 0)
+I 21:48:41.645 [Preview 1] [Assets/Tests/AimResolverGapsScenario.ts:16] PANDANG_TEST aim_resolver_gaps OK seat 0, pitch -16, yaw err +10.5 nobody | yaw -49.5 pitch -16.0 -> nobody (want nobody)
+I 21:48:41.645 [Preview 1] [Assets/Tests/AimResolverGapsScenario.ts:16] PANDANG_TEST aim_resolver_gaps OK seat 0, pitch -16, yaw err -10.5 nobody | yaw -70.5 pitch -16.0 -> nobody (want nobody)
+I 21:48:41.645 [Preview 1] [Assets/Tests/AimResolverGapsScenario.ts:16] PANDANG_TEST aim_resolver_gaps OK seat 2, pitch -20, yaw -6: button blocks | yaw -6.0 pitch -20.0 -> nobody (want nobody)
+I 21:48:41.646 [Preview 1] [Assets/Tests/AimResolverGapsScenario.ts:16] PANDANG_TEST aim_resolver_gaps OK seat 2, pitch -11, yaw -6: face height aims | yaw -6.0 pitch -11.0 -> seat 2 (want seat 2)
+I 21:48:41.670 [Preview 1] [Assets/Tests/AimResolverGapsScenario.ts:16] PANDANG_TEST aim_resolver_gaps OK level view, seat 0, yaw err +5.5 aims | yaw -54.5 pitch 0.0 -> seat 0 (want seat 0)
+I 21:48:41.687 [Preview 1] [Assets/Tests/AimResolverGapsScenario.ts:16] PANDANG_TEST aim_resolver_gaps OK level view, seat 0, yaw err -5.5 aims | yaw -65.5 pitch 0.0 -> seat 0 (want seat 0)
+I 21:48:41.687 [Preview 1] [Assets/Tests/AimResolverGapsScenario.ts:16] PANDANG_TEST aim_resolver_gaps OK level view, seat 0, yaw err +6.5 nobody | yaw -53.5 pitch 0.0 -> nobody (want nobody)
+I 21:48:41.688 [Preview 1] [Assets/Tests/AimResolverGapsScenario.ts:16] PANDANG_TEST aim_resolver_gaps OK level view, seat 0, yaw err -6.5 nobody | yaw -66.5 pitch 0.0 -> nobody (want nobody)
+I 21:48:41.688 [Preview 1] [Assets/Tests/AimResolverGapsScenario.ts:16] PANDANG_TEST aim_resolver_gaps OK level view, seat 5, yaw err -6.5 nobody | yaw 53.5 pitch 0.0 -> nobody (want nobody)
+I 21:48:41.701 [Preview 1] [Assets/Tests/AimResolverGapsScenario.ts:16] PANDANG_TEST aim_resolver_gaps OK gap between seats 3|4, pitch -16, mid | yaw 24.0 pitch -16.0 -> nobody (want nobody)
+I 21:48:41.703 [Preview 1] [Assets/Tests/AimResolverGapsScenario.ts:16] PANDANG_TEST aim_resolver_gaps OK gap between seats 3|4, pitch -16, 10.5 past 3 | yaw 22.5 pitch -16.0 -> nobody (want nobody)
+I 21:48:41.704 [Preview 1] [Assets/Tests/AimResolverGapsScenario.ts:16] PANDANG_TEST aim_resolver_gaps OK gap between seats 3|4, pitch -16, 9.5 past 3 aims | yaw 21.5 pitch -16.0 -> seat 3 (want seat 3)
+I 21:48:41.704 [Preview 1] [Assets/Tests/AimResolverGapsScenario.ts:16] PANDANG_TEST aim_resolver_gaps OK gap mid, pitch -40 (below the span) nobody | yaw 24.0 pitch -40.0 -> nobody (want nobody)
+I 21:48:41.704 [Preview 1] [Assets/Tests/AimResolverGapsScenario.ts:16] PANDANG_TEST aim_resolver_gaps OK ray through the button centre nobody | yaw 0.0 pitch -21.8 -> nobody (want nobody)
+I 21:48:41.704 [Preview 1] [Assets/Tests/AimResolverGapsScenario.ts:19] PANDANG_TEST aim_resolver_gaps summary 17/17
+I 21:48:41.741 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:147] I [DefaultLeafScenarioManager] [  2.414s]PASSED: aim_resolver_gaps
+I 21:48:41.750 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:147] I [DefaultLeafScenarioManager] [  2.416s][aim_resolver_gaps] PASSED
+I 21:48:41.757 [LeafPlugin][PluginViewModel] ✅ Scenario aim_resolver_gaps completed successfully.
+I 21:48:47.082 [Preview 1] [Assets/Scripts/PandangController.ts:81] PANDANG phase idle (ready)
+I 21:48:47.243 [Preview 1] [Assets/Scripts/PandangController.ts:222] PANDANG start pose eye=(0.00,0.00,0.00) yaw=0.00
+I 21:48:47.515 [LeafPlugin][PluginViewModel] Running scenario: dwell_lands
+I 21:48:48.128 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:147] I [DefaultLeafScenarioManager] [  0.008s]RUNS: dwell_lands with args: []
+I 21:48:52.622 [Preview 1] [Assets/Scripts/SeatArc.ts:91] PANDANG arc spawned seats=6 radius=250 yaw=0 bearings=-60,-36,-12,12,36,60
+I 21:48:52.684 [Preview 1] [Assets/Scripts/PandangController.ts:136] PANDANG phase running (Start)
+I 21:48:52.867 [Preview 1] [Assets/Tests/PandangLive.ts:118] PANDANG_TEST dwell_lands attempt=1 look1 on t=0.301
+I 21:48:53.491 [Preview 1] [Assets/Tests/PandangLive.ts:118] PANDANG_TEST dwell_lands rim progress=0.420 seen_at=+0.630s (target ~0.6) step_t=0.931 first_frame_after_turn=+0.157
+I 21:48:54.229 [Preview 1] [Assets/Tests/PandangLive.ts:118] PANDANG_TEST dwell_lands look1 off t=1.628 held=1.327s nods=0
+I 21:48:54.777 [Preview 1] [Assets/Tests/PandangLive.ts:118] PANDANG_TEST dwell_lands short look: state=waiting nodCount=0 model_nods=0 t=2.212
+I 21:48:54.777 [Preview 1] [Assets/Tests/PandangLive.ts:118] PANDANG_TEST dwell_lands look2 on t=2.212
+I 21:48:56.711 [Preview 1] [Assets/Scripts/PandangController.ts:180] PANDANG landed 2 t=4.17 frame_t=4.17 nods=1
+I 21:48:56.792 [Preview 1] [Assets/Tests/PandangLive.ts:118] PANDANG_TEST dwell_lands LANDING on=2.212 landed_at=4.168 offset=1.956 want=1.5 + [0, frame_dt=0.456] (landing step t=4.169, step overshoot=0.001)
+I 21:48:56.799 [Preview 1] [Assets/Tests/PandangLive.ts:118] PANDANG_TEST dwell_lands OK attempt=1 offset_minus_dwell=0.456 frame_dt=0.456 | frames=24 dt_mean=0.168 dt_p50=0.125 dt_max=0.456 fps=5.946 order(ctrl_before_recorder/after)=24/0
+I 21:48:56.851 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:147] I [DefaultLeafScenarioManager] [  8.733s]PASSED: dwell_lands
+I 21:48:56.854 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:147] I [DefaultLeafScenarioManager] [  8.735s][dwell_lands] PASSED
+I 21:48:56.866 [LeafPlugin][PluginViewModel] ✅ Scenario dwell_lands completed successfully.
+I 21:49:02.483 [Preview 1] [Assets/Scripts/PandangController.ts:81] PANDANG phase idle (ready)
+I 21:49:02.603 [Preview 1] [Assets/Scripts/PandangController.ts:222] PANDANG start pose eye=(0.00,0.00,0.00) yaw=0.00
+I 21:49:02.940 [LeafPlugin][PluginViewModel] Running scenario: ignored_seat_cools
+I 21:49:03.692 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:147] I [DefaultLeafScenarioManager] [  0.002s]RUNS: ignored_seat_cools with args: []
+I 21:49:05.737 [Preview 1] [Assets/Scripts/SeatArc.ts:91] PANDANG arc spawned seats=6 radius=250 yaw=0 bearings=-60,-36,-12,12,36,60
+I 21:49:05.809 [Preview 1] [Assets/Scripts/PandangController.ts:136] PANDANG phase running (Start)
+I 21:49:07.932 [Preview 1] [Assets/Scripts/PandangController.ts:180] PANDANG landed 0 t=2.02 frame_t=2.14 nods=1
+I 21:49:08.061 [Preview 1] [Assets/Tests/PandangLive.ts:118] PANDANG_TEST ignored_seat_cools attempt=1 look seat=0 on=0.521 landed=2.021 off=2.388
+I 21:49:08.113 [Preview 1] [Assets/Tests/PandangLive.ts:118] PANDANG_TEST ignored_seat_cools view left listener 0: model last contact t=2.388 (turn at 2.388, gap 0.000)
+I 21:49:15.778 [Preview 1] [Assets/Tests/PandangLive.ts:118] PANDANG_TEST ignored_seat_cools SAMPLE warm-window age=7.587 (target 7.5) model=warm view=warm opacity=1.000
+I 21:49:16.706 [Preview 1] [Assets/Tests/PandangLive.ts:118] PANDANG_TEST ignored_seat_cools SAMPLE cooling-window age=8.560 (target 8.5) model=cooling view=cooling opacity=0.944
+I 21:49:20.742 [Preview 1] [Assets/Scripts/PandangController.ts:183] PANDANG faded 1 t=15.07 chimes=1
+I 21:49:20.743 [Preview 1] [Assets/Scripts/PandangController.ts:183] PANDANG faded 2 t=15.07 chimes=1
+I 21:49:20.743 [Preview 1] [Assets/Scripts/PandangController.ts:183] PANDANG faded 3 t=15.07 chimes=1
+I 21:49:20.743 [Preview 1] [Assets/Scripts/PandangController.ts:183] PANDANG faded 4 t=15.07 chimes=1
+I 21:49:20.751 [Preview 1] [Assets/Scripts/PandangController.ts:183] PANDANG faded 5 t=15.07 chimes=1
+I 21:49:20.795 [Preview 1] [Assets/Scripts/AudioCues.ts:80] PANDANG chime played seat=1 t=15.07 queued=4
+I 21:49:21.537 [Preview 1] [Assets/Scripts/AudioCues.ts:80] PANDANG chime played seat=2 t=15.87 queued=3
+I 21:49:22.355 [Preview 1] [Assets/Scripts/AudioCues.ts:80] PANDANG chime played seat=3 t=16.69 queued=2
+I 21:49:23.068 [Preview 1] [Assets/Scripts/PandangController.ts:183] PANDANG faded 0 t=17.40 chimes=1
+I 21:49:23.159 [Preview 1] [Assets/Scripts/AudioCues.ts:80] PANDANG chime played seat=4 t=17.49 queued=2
+I 21:49:23.587 [Preview 1] [Assets/Tests/PandangLive.ts:118] PANDANG_TEST ignored_seat_cools SAMPLE faded-window age=15.508 (target 15.5) model=faded view=faded opacity=0.300 chimeCount=1
+I 21:49:23.587 [Preview 1] [Assets/Tests/PandangLive.ts:118] PANDANG_TEST ignored_seat_cools chime (model fade event) at step t=17.401 age=15.013 want >= 15 (+ <= one frame, max frame dt 0.466)
+I 21:49:23.587 [Preview 1] [Assets/Tests/PandangLive.ts:118] PANDANG_TEST ignored_seat_cools SAMPLE never-contacted listener 5 at t=11.001 (target 11) model=cooling view=cooling opacity=0.471 (expected 0.471) colour_ok=true max_colour_err=0.000 blue/red=1.039 amber_threshold=0.783 glow_on=false parts=6
+I 21:49:23.969 [Preview 1] [Assets/Scripts/AudioCues.ts:80] PANDANG chime played seat=5 t=18.30 queued=1
+I 21:49:24.775 [Preview 1] [Assets/Scripts/AudioCues.ts:80] PANDANG chime played seat=0 t=19.11 queued=0
+I 21:49:28.058 [Preview 1] [Assets/Tests/PandangLive.ts:118] PANDANG_TEST ignored_seat_cools at age=20.002 chimeCount[0]=1 model chimes=1
+I 21:49:28.058 [Preview 1] [Assets/Tests/PandangLive.ts:118] PANDANG_TEST ignored_seat_cools playLog=1@15.069,2@15.870,3@16.688,4@17.492,5@18.302,0@19.107
+I 21:49:28.058 [Preview 1] [Assets/Tests/PandangLive.ts:118] PANDANG_TEST ignored_seat_cools age rule held on 374 frames (warm=37 cooling=124 faded=213) mismatch=none
+I 21:49:29.595 [Preview 1] [Assets/Scripts/PandangController.ts:180] PANDANG landed 0 t=23.91 frame_t=23.93 nods=2
+I 21:49:30.068 [Preview 1] [Assets/Tests/PandangLive.ts:118] PANDANG_TEST ignored_seat_cools WIN BACK on=22.390 landed=23.910 offset=1.520 (DWELL_S + [0, 0.020]) state=warm nodCount=2 model_nods=2 chimeCount=1
+I 21:49:30.069 [Preview 1] [Assets/Tests/PandangLive.ts:118] PANDANG_TEST ignored_seat_cools OK attempt=1 t_left=2.388 warm@7.587 cooling@8.560 faded@15.508 chime@15.013 | frames=476 dt_mean=0.050 dt_p50=0.022 dt_max=0.466 fps=19.918 order(ctrl_before_recorder/after)=476/0
+I 21:49:30.073 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:147] I [DefaultLeafScenarioManager] [ 26.390s]PASSED: ignored_seat_cools
+I 21:49:30.074 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:147] I [DefaultLeafScenarioManager] [ 26.390s][ignored_seat_cools] PASSED
+I 21:49:30.074 [LeafPlugin][PluginViewModel] ✅ Scenario ignored_seat_cools completed successfully.
+I 21:49:33.505 [Preview 1] [Assets/Scripts/PandangController.ts:81] PANDANG phase idle (ready)
+I 21:49:33.514 [Preview 1] [Assets/Scripts/PandangController.ts:222] PANDANG start pose eye=(0.00,0.00,0.00) yaw=0.00
+I 21:49:33.552 [LeafPlugin][PluginViewModel] Running scenario: seat_coverage_pass
+I 21:49:33.572 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:147] I [DefaultLeafScenarioManager] [  0.000s]RUNS: seat_coverage_pass with args: []
+I 21:49:33.967 [Preview 1] [Assets/Scripts/SeatArc.ts:91] PANDANG arc spawned seats=6 radius=250 yaw=0 bearings=-60,-36,-12,12,36,60
+I 21:49:33.973 [Preview 1] [Assets/Scripts/PandangController.ts:136] PANDANG phase running (Start)
+I 21:49:35.719 [Preview 1] [Assets/Scripts/PandangController.ts:180] PANDANG landed 0 t=1.75 frame_t=1.76 nods=1
+I 21:49:36.008 [Preview 1] [Assets/Tests/PandangLive.ts:118] PANDANG_TEST seat_coverage_pass look 1 seat=0 on=0.225 landed=1.748 off=2.050 dwell_offset=1.523
+I 21:49:37.604 [Preview 1] [Assets/Scripts/PandangController.ts:180] PANDANG landed 1 t=3.57 frame_t=3.64 nods=1
+I 21:49:38.028 [Preview 1] [Assets/Tests/PandangLive.ts:118] PANDANG_TEST seat_coverage_pass look 2 seat=1 on=2.050 landed=3.571 off=4.013 dwell_offset=1.521
+I 21:49:40.110 [Preview 1] [Assets/Scripts/PandangController.ts:180] PANDANG landed 2 t=6.02 frame_t=6.03 nods=1
+I 21:49:40.342 [Preview 1] [Assets/Tests/PandangLive.ts:118] PANDANG_TEST seat_coverage_pass look 3 seat=2 on=4.013 landed=6.019 off=6.369 dwell_offset=2.006
+I 21:49:42.220 [Preview 1] [Assets/Scripts/PandangController.ts:180] PANDANG landed 3 t=8.08 frame_t=8.25 nods=1
+I 21:49:42.628 [Preview 1] [Assets/Tests/PandangLive.ts:118] PANDANG_TEST seat_coverage_pass look 4 seat=3 on=6.369 landed=8.081 off=8.645 dwell_offset=1.712
+I 21:49:44.562 [Preview 1] [Assets/Scripts/PandangController.ts:180] PANDANG landed 4 t=10.54 frame_t=10.59 nods=1
+I 21:49:44.906 [Preview 1] [Assets/Tests/PandangLive.ts:118] PANDANG_TEST seat_coverage_pass look 5 seat=4 on=8.645 landed=10.537 off=10.921 dwell_offset=1.892
+I 21:49:46.710 [Preview 1] [Assets/Scripts/PandangController.ts:180] PANDANG landed 5 t=12.65 frame_t=12.75 nods=1
+I 21:49:47.353 [Preview 1] [Assets/Tests/PandangLive.ts:118] PANDANG_TEST seat_coverage_pass look 6 seat=5 on=10.921 landed=12.650 off=13.332 dwell_offset=1.730
+I 21:49:49.376 [Preview 1] [Assets/Scripts/PandangController.ts:180] PANDANG landed 0 t=15.36 frame_t=15.41 nods=2
+I 21:49:49.752 [Preview 1] [Assets/Tests/PandangLive.ts:118] PANDANG_TEST seat_coverage_pass look 7 seat=0 on=13.332 landed=15.356 off=15.752 dwell_offset=2.024
+I 21:49:51.512 [Preview 1] [Assets/Scripts/PandangController.ts:180] PANDANG landed 1 t=17.45 frame_t=17.55 nods=2
+I 21:49:51.845 [Preview 1] [Assets/Tests/PandangLive.ts:118] PANDANG_TEST seat_coverage_pass look 8 seat=1 on=15.752 landed=17.446 off=17.846 dwell_offset=1.693
+I 21:49:53.891 [Preview 1] [Assets/Scripts/PandangController.ts:180] PANDANG landed 2 t=19.70 frame_t=19.91 nods=2
+I 21:49:54.191 [Preview 1] [Assets/Tests/PandangLive.ts:118] PANDANG_TEST seat_coverage_pass look 9 seat=2 on=17.846 landed=19.696 off=20.215 dwell_offset=1.850
+I 21:49:56.045 [Preview 1] [Assets/Scripts/PandangController.ts:180] PANDANG landed 3 t=21.89 frame_t=22.03 nods=2
+I 21:49:56.395 [Preview 1] [Assets/Tests/PandangLive.ts:118] PANDANG_TEST seat_coverage_pass look 10 seat=3 on=20.215 landed=21.892 off=22.431 dwell_offset=1.676
+I 21:49:58.132 [Preview 1] [Assets/Scripts/PandangController.ts:180] PANDANG landed 4 t=24.00 frame_t=24.09 nods=2
+I 21:49:58.380 [Preview 1] [Assets/Tests/PandangLive.ts:118] PANDANG_TEST seat_coverage_pass look 11 seat=4 on=22.431 landed=23.995 off=24.419 dwell_offset=1.564
+I 21:50:00.133 [Preview 1] [Assets/Scripts/PandangController.ts:180] PANDANG landed 5 t=25.98 frame_t=26.17 nods=2
+I 21:50:00.695 [Preview 1] [Assets/Tests/PandangLive.ts:118] PANDANG_TEST seat_coverage_pass look 12 seat=5 on=24.419 landed=25.978 off=26.578 dwell_offset=1.560
+I 21:50:02.669 [Preview 1] [Assets/Scripts/PandangController.ts:180] PANDANG landed 0 t=28.42 frame_t=28.70 nods=3
+I 21:50:02.721 [Preview 1] [Assets/Tests/PandangLive.ts:118] PANDANG_TEST seat_coverage_pass look 13 seat=0 on=26.578 landed=28.422 off=28.759 dwell_offset=1.844
+I 21:50:04.827 [Preview 1] [Assets/Scripts/PandangController.ts:180] PANDANG landed 1 t=30.31 frame_t=30.71 nods=3
+I 21:50:05.664 [Preview 1] [Assets/Tests/PandangLive.ts:118] PANDANG_TEST seat_coverage_pass look 14 seat=1 on=28.759 landed=30.310 off=31.701 dwell_offset=1.551
+I 21:50:07.238 [Preview 1] [Assets/Scripts/PandangController.ts:180] PANDANG landed 2 t=33.27 frame_t=33.27 nods=3
+I 21:50:07.564 [Preview 1] [Assets/Tests/PandangLive.ts:118] PANDANG_TEST seat_coverage_pass look 15 seat=2 on=31.701 landed=33.270 off=33.603 dwell_offset=1.569
+I 21:50:09.303 [Preview 1] [Assets/Scripts/PandangController.ts:180] PANDANG landed 3 t=35.16 frame_t=35.30 nods=3
+I 21:50:09.518 [Preview 1] [Assets/Tests/PandangLive.ts:118] PANDANG_TEST seat_coverage_pass look 16 seat=3 on=33.603 landed=35.155 off=35.556 dwell_offset=1.553
+I 21:50:11.235 [Preview 1] [Assets/Scripts/PandangController.ts:180] PANDANG landed 4 t=37.12 frame_t=37.26 nods=3
+I 21:50:11.520 [Preview 1] [Assets/Tests/PandangLive.ts:118] PANDANG_TEST seat_coverage_pass look 17 seat=4 on=35.556 landed=37.122 off=37.515 dwell_offset=1.566
+I 21:50:13.341 [Preview 1] [Assets/Scripts/PandangController.ts:180] PANDANG landed 5 t=39.32 frame_t=39.35 nods=3
+I 21:50:13.584 [Preview 1] [Assets/Tests/PandangLive.ts:118] PANDANG_TEST seat_coverage_pass look 18 seat=5 on=37.515 landed=39.317 off=39.620 dwell_offset=1.802
+I 21:50:15.360 [Preview 1] [Assets/Scripts/PandangController.ts:180] PANDANG landed 0 t=41.19 frame_t=41.34 nods=4
+I 21:50:15.687 [Preview 1] [Assets/Tests/PandangLive.ts:118] PANDANG_TEST seat_coverage_pass look 19 seat=0 on=39.620 landed=41.192 off=41.679 dwell_offset=1.572
+I 21:50:17.680 [Preview 1] [Assets/Scripts/PandangController.ts:180] PANDANG landed 1 t=43.53 frame_t=43.62 nods=4
+I 21:50:17.838 [Preview 1] [Assets/Tests/PandangLive.ts:118] PANDANG_TEST seat_coverage_pass look 20 seat=1 on=41.679 landed=43.527 off=43.845 dwell_offset=1.848
+I 21:50:19.824 [Preview 1] [Assets/Scripts/PandangController.ts:180] PANDANG landed 2 t=45.54 frame_t=45.81 nods=4
+I 21:50:20.153 [Preview 1] [Assets/Tests/PandangLive.ts:118] PANDANG_TEST seat_coverage_pass look 21 seat=2 on=43.845 landed=45.535 off=46.171 dwell_offset=1.690
+I 21:50:22.293 [Preview 1] [Assets/Scripts/PandangController.ts:180] PANDANG landed 3 t=48.13 frame_t=48.32 nods=4
+I 21:50:22.560 [Preview 1] [Assets/Tests/PandangLive.ts:118] PANDANG_TEST seat_coverage_pass look 22 seat=3 on=46.171 landed=48.126 off=48.565 dwell_offset=1.955
+I 21:50:24.594 [Preview 1] [Assets/Scripts/PandangController.ts:180] PANDANG landed 4 t=50.49 frame_t=50.62 nods=4
+I 21:50:25.036 [Preview 1] [Assets/Tests/PandangLive.ts:118] PANDANG_TEST seat_coverage_pass look 23 seat=4 on=48.565 landed=50.493 off=51.054 dwell_offset=1.928
+I 21:50:27.080 [Preview 1] [Assets/Scripts/PandangController.ts:180] PANDANG landed 5 t=52.88 frame_t=53.12 nods=4
+I 21:50:27.204 [Preview 1] [Assets/Tests/PandangLive.ts:118] PANDANG_TEST seat_coverage_pass look 24 seat=5 on=51.054 landed=52.885 off=53.242 dwell_offset=1.831
+I 21:50:28.822 [Preview 1] [Assets/Scripts/PandangController.ts:180] PANDANG landed 0 t=54.80 frame_t=54.86 nods=5
+I 21:50:29.372 [Preview 1] [Assets/Tests/PandangLive.ts:118] PANDANG_TEST seat_coverage_pass look 25 seat=0 on=53.242 landed=54.802 off=55.411 dwell_offset=1.560
+I 21:50:31.059 [Preview 1] [Assets/Scripts/PandangController.ts:180] PANDANG landed 1 t=56.97 frame_t=57.06 nods=5
+I 21:50:31.868 [Preview 1] [Assets/Tests/PandangLive.ts:118] PANDANG_TEST seat_coverage_pass look 26 seat=1 on=55.411 landed=56.972 off=57.888 dwell_offset=1.561
+I 21:50:34.972 [Preview 1] [Assets/Scripts/PandangController.ts:180] PANDANG landed 2 t=60.50 frame_t=60.94 nods=5
+I 21:50:35.359 [Preview 1] [Assets/Tests/PandangLive.ts:118] PANDANG_TEST seat_coverage_pass look 27 seat=2 on=57.888 landed=60.496 off=61.390 dwell_offset=2.608
+I 21:50:37.103 [Preview 1] [Assets/Scripts/PandangController.ts:180] PANDANG landed 3 t=63.01 frame_t=63.14 nods=5
+I 21:50:37.812 [Preview 1] [Assets/Tests/PandangLive.ts:118] PANDANG_TEST seat_coverage_pass look 28 seat=3 on=61.390 landed=63.012 off=63.652 dwell_offset=1.622
+I 21:50:39.674 [Preview 1] [Assets/Scripts/PandangController.ts:180] PANDANG landed 4 t=65.53 frame_t=65.71 nods=5
+I 21:50:40.149 [Preview 1] [Assets/Tests/PandangLive.ts:118] PANDANG_TEST seat_coverage_pass look 29 seat=4 on=63.652 landed=65.532 off=66.145 dwell_offset=1.880
+I 21:50:41.875 [Preview 1] [Assets/Scripts/PandangController.ts:180] PANDANG landed 5 t=67.80 frame_t=67.90 nods=5
+I 21:50:42.347 [Preview 1] [Assets/Tests/PandangLive.ts:118] PANDANG_TEST seat_coverage_pass look 30 seat=5 on=66.145 landed=67.798 off=68.244 dwell_offset=1.652
+I 21:50:44.419 [Preview 1] [Assets/Scripts/PandangController.ts:180] PANDANG landed 0 t=70.15 frame_t=70.46 nods=6
+I 21:50:44.567 [Preview 1] [Assets/Tests/PandangLive.ts:118] PANDANG_TEST seat_coverage_pass look 31 seat=0 on=68.244 landed=70.149 off=70.581 dwell_offset=1.905
+I 21:50:46.368 [Preview 1] [Assets/Scripts/PandangController.ts:180] PANDANG landed 1 t=72.24 frame_t=72.34 nods=6
+I 21:50:46.590 [Preview 1] [Assets/Tests/PandangLive.ts:118] PANDANG_TEST seat_coverage_pass look 32 seat=1 on=70.581 landed=72.237 off=72.540 dwell_offset=1.656
+I 21:50:48.261 [Preview 1] [Assets/Scripts/PandangController.ts:180] PANDANG landed 2 t=74.24 frame_t=74.25 nods=6
+I 21:50:48.516 [Preview 1] [Assets/Tests/PandangLive.ts:118] PANDANG_TEST seat_coverage_pass look 33 seat=2 on=72.540 landed=74.236 off=74.553 dwell_offset=1.696
+I 21:50:50.254 [Preview 1] [Assets/Scripts/PandangController.ts:180] PANDANG landed 3 t=76.18 frame_t=76.27 nods=6
+I 21:50:50.464 [Preview 1] [Assets/Tests/PandangLive.ts:118] PANDANG_TEST seat_coverage_pass look 34 seat=3 on=74.553 landed=76.179 off=76.496 dwell_offset=1.625
+I 21:50:52.070 [Preview 1] [Assets/Scripts/PandangController.ts:180] PANDANG landed 4 t=78.08 frame_t=78.10 nods=6
+I 21:50:52.694 [Preview 1] [Assets/Tests/PandangLive.ts:118] PANDANG_TEST seat_coverage_pass look 35 seat=4 on=76.496 landed=78.075 off=78.598 dwell_offset=1.579
+I 21:50:54.700 [Preview 1] [Assets/Scripts/PandangController.ts:180] PANDANG landed 5 t=80.57 frame_t=80.73 nods=6
+I 21:50:54.934 [Preview 1] [Assets/Tests/PandangLive.ts:118] PANDANG_TEST seat_coverage_pass look 36 seat=5 on=78.598 landed=80.572 off=80.959 dwell_offset=1.973
+I 21:50:56.780 [Preview 1] [Assets/Scripts/PandangController.ts:180] PANDANG landed 0 t=82.77 frame_t=82.82 nods=7
+I 21:50:57.076 [Preview 1] [Assets/Tests/PandangLive.ts:118] PANDANG_TEST seat_coverage_pass look 37 seat=0 on=80.959 landed=82.773 off=83.103 dwell_offset=1.813
+I 21:50:58.887 [Preview 1] [Assets/Scripts/PandangController.ts:180] PANDANG landed 1 t=84.71 frame_t=84.87 nods=7
+I 21:50:59.063 [Preview 1] [Assets/Tests/PandangLive.ts:118] PANDANG_TEST seat_coverage_pass look 38 seat=1 on=83.103 landed=84.710 off=85.045 dwell_offset=1.607
+I 21:51:00.846 [Preview 1] [Assets/Scripts/PandangController.ts:180] PANDANG landed 2 t=86.79 frame_t=86.83 nods=7
+I 21:51:01.074 [Preview 1] [Assets/Tests/PandangLive.ts:118] PANDANG_TEST seat_coverage_pass look 39 seat=2 on=85.045 landed=86.792 off=87.112 dwell_offset=1.747
+I 21:51:02.720 [Preview 1] [Assets/Scripts/PandangController.ts:180] PANDANG landed 3 t=88.67 frame_t=88.76 nods=7
+I 21:51:03.215 [Preview 1] [Assets/Tests/PandangLive.ts:118] PANDANG_TEST seat_coverage_pass look 40 seat=3 on=87.112 landed=88.674 off=89.218 dwell_offset=1.562
+I 21:51:04.960 [Preview 1] [Assets/Scripts/PandangController.ts:180] PANDANG landed 4 t=90.90 frame_t=91.00 nods=7
+I 21:51:05.307 [Preview 1] [Assets/Tests/PandangLive.ts:118] PANDANG_TEST seat_coverage_pass look 41 seat=4 on=89.218 landed=90.905 off=91.346 dwell_offset=1.687
+I 21:51:06.837 [Preview 1] [Assets/Scripts/PandangController.ts:209] PANDANG applause count=1
+I 21:51:06.837 [Preview 1] [Assets/Scripts/PandangController.ts:156] PANDANG phase debrief (End) T=92.44 coverage=0.81 number=80% pass=true glow=0.86,0.85,0.82,0.80,0.77,0.75
+I 21:51:06.889 [Preview 1] [Assets/Tests/PandangLive.ts:118] PANDANG_TEST seat_coverage_pass looks=41 per_seat=7,7,7,7,7,6 end_pressed_from_t=91.346 T=92.445 | frames=638 dt_mean=0.145 dt_p50=0.079 dt_max=1.121 fps=6.918 order(ctrl_before_recorder/after)=638/0
+I 21:51:06.889 [Preview 1] [Assets/Tests/PandangLive.ts:118] PANDANG_TEST seat_coverage_pass DEBRIEF coverage=0.807 pass=true number=80% glow=0.857,0.847,0.818,0.796,0.771,0.751 applause=1 label=Rehearse again
+I 21:51:06.889 [Preview 1] [Assets/Tests/PandangLive.ts:118] PANDANG_TEST seat_coverage_pass seat 0 glow=0.857 displayed=0.857 cheerCount=1 pulseCount=0 visual=debrief
+I 21:51:06.889 [Preview 1] [Assets/Tests/PandangLive.ts:118] PANDANG_TEST seat_coverage_pass seat 1 glow=0.847 displayed=0.847 cheerCount=1 pulseCount=0 visual=debrief
+I 21:51:06.889 [Preview 1] [Assets/Tests/PandangLive.ts:118] PANDANG_TEST seat_coverage_pass seat 2 glow=0.818 displayed=0.818 cheerCount=1 pulseCount=0 visual=debrief
+I 21:51:06.889 [Preview 1] [Assets/Tests/PandangLive.ts:118] PANDANG_TEST seat_coverage_pass seat 3 glow=0.796 displayed=0.796 cheerCount=1 pulseCount=0 visual=debrief
+I 21:51:06.889 [Preview 1] [Assets/Tests/PandangLive.ts:118] PANDANG_TEST seat_coverage_pass seat 4 glow=0.771 displayed=0.771 cheerCount=1 pulseCount=0 visual=debrief
+I 21:51:06.889 [Preview 1] [Assets/Tests/PandangLive.ts:118] PANDANG_TEST seat_coverage_pass seat 5 glow=0.751 displayed=0.751 cheerCount=1 pulseCount=0 visual=debrief
+I 21:51:06.889 [Preview 1] [Assets/Tests/PandangLive.ts:118] PANDANG_TEST seat_coverage_pass OK coverage=0.807 number=80% T=92.445 looks=41
+I 21:51:06.892 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:147] I [DefaultLeafScenarioManager] [ 93.320s]PASSED: seat_coverage_pass
+I 21:51:06.892 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:147] I [DefaultLeafScenarioManager] [ 93.320s][seat_coverage_pass] PASSED
+I 21:51:06.892 [LeafPlugin][PluginViewModel] ✅ Scenario seat_coverage_pass completed successfully.
+I 21:56:03.522 [Preview 1] [Assets/Scripts/PandangController.ts:81] PANDANG phase idle (ready)
+I 21:56:03.557 [Preview 1] [Assets/Scripts/PandangController.ts:222] PANDANG start pose eye=(0.00,0.00,0.00) yaw=0.00
+I 21:56:04.046 [LeafPlugin][PluginViewModel] Running scenario: seat_coverage_fail_reset
+I 21:56:04.968 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:147] I [DefaultLeafScenarioManager] [  0.002s]RUNS: seat_coverage_fail_reset with args: []
+I 21:56:08.186 [Preview 1] [Assets/Scripts/SeatArc.ts:91] PANDANG arc spawned seats=6 radius=250 yaw=0 bearings=-60,-36,-12,12,36,60
+I 21:56:08.268 [Preview 1] [Assets/Scripts/PandangController.ts:136] PANDANG phase running (Start)
+I 21:56:10.860 [Preview 1] [Assets/Scripts/PandangController.ts:180] PANDANG landed 0 t=2.04 frame_t=2.05 nods=1
+I 21:56:11.553 [Preview 1] [Assets/Tests/PandangLive.ts:118] PANDANG_TEST seat_coverage_fail_reset look 1 seat=0 on=0.542 landed=2.042 off=3.341 dwell_offset=1.500
+I 21:56:13.470 [Preview 1] [Assets/Scripts/PandangController.ts:180] PANDANG landed 1 t=5.39 frame_t=5.43 nods=1
+I 21:56:13.734 [Preview 1] [Assets/Tests/PandangLive.ts:118] PANDANG_TEST seat_coverage_fail_reset look 2 seat=1 on=3.341 landed=5.391 off=5.691 dwell_offset=2.050
+I 21:56:15.417 [Preview 1] [Assets/Scripts/PandangController.ts:180] PANDANG landed 2 t=7.24 frame_t=7.37 nods=1
+I 21:56:15.608 [Preview 1] [Assets/Tests/PandangLive.ts:118] PANDANG_TEST seat_coverage_fail_reset look 3 seat=2 on=5.691 landed=7.242 off=7.566 dwell_offset=1.550
+I 21:56:17.211 [Preview 1] [Assets/Scripts/PandangController.ts:180] PANDANG landed 0 t=9.14 frame_t=9.15 nods=2
+I 21:56:17.636 [Preview 1] [Assets/Tests/PandangLive.ts:118] PANDANG_TEST seat_coverage_fail_reset look 4 seat=0 on=7.566 landed=9.141 off=9.593 dwell_offset=1.575
+I 21:56:19.211 [Preview 1] [Assets/Scripts/PandangController.ts:180] PANDANG landed 1 t=11.16 frame_t=11.17 nods=2
+I 21:56:20.347 [Preview 1] [Assets/Tests/PandangLive.ts:118] PANDANG_TEST seat_coverage_fail_reset look 5 seat=1 on=9.593 landed=11.165 off=12.283 dwell_offset=1.572
+I 21:56:22.089 [Preview 1] [Assets/Scripts/PandangController.ts:180] PANDANG landed 2 t=13.99 frame_t=14.04 nods=2
+I 21:56:22.394 [Preview 1] [Assets/Tests/PandangLive.ts:118] PANDANG_TEST seat_coverage_fail_reset look 6 seat=2 on=12.283 landed=13.986 off=14.342 dwell_offset=1.702
+I 21:56:23.075 [Preview 1] [Assets/Scripts/PandangController.ts:183] PANDANG faded 3 t=15.03 chimes=1
+I 21:56:23.075 [Preview 1] [Assets/Scripts/PandangController.ts:183] PANDANG faded 4 t=15.03 chimes=1
+I 21:56:23.075 [Preview 1] [Assets/Scripts/PandangController.ts:183] PANDANG faded 5 t=15.03 chimes=1
+I 21:56:23.077 [Preview 1] [Assets/Scripts/AudioCues.ts:80] PANDANG chime played seat=3 t=15.03 queued=2
+I 21:56:23.879 [Preview 1] [Assets/Scripts/AudioCues.ts:80] PANDANG chime played seat=4 t=15.84 queued=1
+I 21:56:23.999 [Preview 1] [Assets/Scripts/PandangController.ts:180] PANDANG landed 0 t=15.95 frame_t=15.96 nods=3
+I 21:56:24.321 [Preview 1] [Assets/Tests/PandangLive.ts:118] PANDANG_TEST seat_coverage_fail_reset look 7 seat=0 on=14.342 landed=15.955 off=16.282 dwell_offset=1.613
+I 21:56:24.688 [Preview 1] [Assets/Scripts/AudioCues.ts:80] PANDANG chime played seat=5 t=16.65 queued=0
+I 21:56:25.871 [Preview 1] [Assets/Scripts/PandangController.ts:180] PANDANG landed 1 t=17.80 frame_t=17.83 nods=3
+I 21:56:26.169 [Preview 1] [Assets/Tests/PandangLive.ts:118] PANDANG_TEST seat_coverage_fail_reset look 8 seat=1 on=16.282 landed=17.802 off=18.128 dwell_offset=1.520
+I 21:56:27.714 [Preview 1] [Assets/Scripts/PandangController.ts:180] PANDANG landed 2 t=19.65 frame_t=19.67 nods=3
+I 21:56:28.018 [Preview 1] [Assets/Tests/PandangLive.ts:118] PANDANG_TEST seat_coverage_fail_reset look 9 seat=2 on=18.128 landed=19.655 off=19.978 dwell_offset=1.527
+I 21:56:29.550 [Preview 1] [Assets/Scripts/PandangController.ts:180] PANDANG landed 0 t=21.50 frame_t=21.51 nods=4
+I 21:56:29.843 [Preview 1] [Assets/Tests/PandangLive.ts:118] PANDANG_TEST seat_coverage_fail_reset look 10 seat=0 on=19.978 landed=21.502 off=21.803 dwell_offset=1.524
+I 21:56:31.372 [Preview 1] [Assets/Scripts/PandangController.ts:180] PANDANG landed 1 t=23.33 frame_t=23.33 nods=4
+I 21:56:31.685 [Preview 1] [Assets/Tests/PandangLive.ts:118] PANDANG_TEST seat_coverage_fail_reset look 11 seat=1 on=21.803 landed=23.332 off=23.646 dwell_offset=1.529
+I 21:56:33.214 [Preview 1] [Assets/Scripts/PandangController.ts:180] PANDANG landed 2 t=25.17 frame_t=25.17 nods=4
+I 21:56:33.519 [Preview 1] [Assets/Tests/PandangLive.ts:118] PANDANG_TEST seat_coverage_fail_reset look 12 seat=2 on=23.646 landed=25.166 off=25.480 dwell_offset=1.520
+I 21:56:35.050 [Preview 1] [Assets/Scripts/PandangController.ts:180] PANDANG landed 0 t=27.01 frame_t=27.01 nods=5
+I 21:56:35.360 [Preview 1] [Assets/Tests/PandangLive.ts:118] PANDANG_TEST seat_coverage_fail_reset look 13 seat=0 on=25.480 landed=27.008 off=27.320 dwell_offset=1.528
+I 21:56:36.897 [Preview 1] [Assets/Scripts/PandangController.ts:180] PANDANG landed 1 t=28.84 frame_t=28.86 nods=5
+I 21:56:37.188 [Preview 1] [Assets/Tests/PandangLive.ts:118] PANDANG_TEST seat_coverage_fail_reset look 14 seat=1 on=27.320 landed=28.842 off=29.148 dwell_offset=1.522
+I 21:56:38.732 [Preview 1] [Assets/Scripts/PandangController.ts:180] PANDANG landed 2 t=30.68 frame_t=30.69 nods=5
+I 21:56:39.031 [Preview 1] [Assets/Tests/PandangLive.ts:118] PANDANG_TEST seat_coverage_fail_reset look 15 seat=2 on=29.148 landed=30.678 off=30.991 dwell_offset=1.530
+I 21:56:40.575 [Preview 1] [Assets/Scripts/PandangController.ts:180] PANDANG landed 0 t=32.51 frame_t=32.54 nods=6
+I 21:56:40.873 [Preview 1] [Assets/Tests/PandangLive.ts:118] PANDANG_TEST seat_coverage_fail_reset look 16 seat=0 on=30.991 landed=32.514 off=32.833 dwell_offset=1.523
+I 21:56:42.394 [Preview 1] [Assets/Scripts/PandangController.ts:180] PANDANG landed 1 t=34.35 frame_t=34.36 nods=6
+I 21:56:42.711 [Preview 1] [Assets/Tests/PandangLive.ts:118] PANDANG_TEST seat_coverage_fail_reset look 17 seat=1 on=32.833 landed=34.354 off=34.672 dwell_offset=1.521
+I 21:56:44.250 [Preview 1] [Assets/Scripts/PandangController.ts:180] PANDANG landed 2 t=36.19 frame_t=36.21 nods=6
+I 21:56:44.582 [Preview 1] [Assets/Tests/PandangLive.ts:118] PANDANG_TEST seat_coverage_fail_reset look 18 seat=2 on=34.672 landed=36.190 off=36.539 dwell_offset=1.518
+I 21:56:46.127 [Preview 1] [Assets/Scripts/PandangController.ts:180] PANDANG landed 0 t=38.07 frame_t=38.09 nods=7
+I 21:56:46.415 [Preview 1] [Assets/Tests/PandangLive.ts:118] PANDANG_TEST seat_coverage_fail_reset look 19 seat=0 on=36.539 landed=38.072 off=38.376 dwell_offset=1.533
+I 21:56:47.949 [Preview 1] [Assets/Scripts/PandangController.ts:180] PANDANG landed 1 t=39.90 frame_t=39.91 nods=7
+I 21:56:48.246 [Preview 1] [Assets/Tests/PandangLive.ts:118] PANDANG_TEST seat_coverage_fail_reset look 20 seat=1 on=38.376 landed=39.896 off=40.206 dwell_offset=1.520
+I 21:56:49.777 [Preview 1] [Assets/Scripts/PandangController.ts:180] PANDANG landed 2 t=41.73 frame_t=41.74 nods=7
+I 21:56:50.088 [Preview 1] [Assets/Tests/PandangLive.ts:118] PANDANG_TEST seat_coverage_fail_reset look 21 seat=2 on=40.206 landed=41.726 off=42.048 dwell_offset=1.520
+I 21:56:51.635 [Preview 1] [Assets/Scripts/PandangController.ts:180] PANDANG landed 0 t=43.58 frame_t=43.60 nods=8
+I 21:56:51.927 [Preview 1] [Assets/Tests/PandangLive.ts:118] PANDANG_TEST seat_coverage_fail_reset look 22 seat=0 on=42.048 landed=43.578 off=43.886 dwell_offset=1.530
+I 21:56:53.443 [Preview 1] [Assets/Scripts/PandangController.ts:180] PANDANG landed 1 t=45.40 frame_t=45.40 nods=8
+I 21:56:53.754 [Preview 1] [Assets/Tests/PandangLive.ts:118] PANDANG_TEST seat_coverage_fail_reset look 23 seat=1 on=43.886 landed=45.403 off=45.715 dwell_offset=1.517
+I 21:56:55.275 [Preview 1] [Assets/Scripts/PandangController.ts:180] PANDANG landed 2 t=47.23 frame_t=47.24 nods=8
+I 21:56:55.588 [Preview 1] [Assets/Tests/PandangLive.ts:118] PANDANG_TEST seat_coverage_fail_reset look 24 seat=2 on=45.715 landed=47.234 off=47.549 dwell_offset=1.520
+I 21:56:57.119 [Preview 1] [Assets/Scripts/PandangController.ts:180] PANDANG landed 0 t=49.07 frame_t=49.08 nods=9
+I 21:56:57.432 [Preview 1] [Assets/Tests/PandangLive.ts:118] PANDANG_TEST seat_coverage_fail_reset look 25 seat=0 on=47.549 landed=49.072 off=49.391 dwell_offset=1.523
+I 21:56:58.969 [Preview 1] [Assets/Scripts/PandangController.ts:180] PANDANG landed 1 t=50.91 frame_t=50.93 nods=9
+I 21:56:59.279 [Preview 1] [Assets/Tests/PandangLive.ts:118] PANDANG_TEST seat_coverage_fail_reset look 26 seat=1 on=49.391 landed=50.911 off=51.239 dwell_offset=1.520
+I 21:57:00.820 [Preview 1] [Assets/Scripts/PandangController.ts:180] PANDANG landed 2 t=52.76 frame_t=52.78 nods=9
+I 21:57:01.117 [Preview 1] [Assets/Tests/PandangLive.ts:118] PANDANG_TEST seat_coverage_fail_reset look 27 seat=2 on=51.239 landed=52.760 off=53.076 dwell_offset=1.520
+I 21:57:02.653 [Preview 1] [Assets/Scripts/PandangController.ts:180] PANDANG landed 0 t=54.60 frame_t=54.61 nods=10
+I 21:57:02.963 [Preview 1] [Assets/Tests/PandangLive.ts:118] PANDANG_TEST seat_coverage_fail_reset look 28 seat=0 on=53.076 landed=54.604 off=54.923 dwell_offset=1.528
+I 21:57:04.504 [Preview 1] [Assets/Scripts/PandangController.ts:180] PANDANG landed 1 t=56.44 frame_t=56.46 nods=10
+I 21:57:04.802 [Preview 1] [Assets/Tests/PandangLive.ts:118] PANDANG_TEST seat_coverage_fail_reset look 29 seat=1 on=54.923 landed=56.445 off=56.763 dwell_offset=1.522
+I 21:57:06.326 [Preview 1] [Assets/Scripts/PandangController.ts:180] PANDANG landed 2 t=58.28 frame_t=58.29 nods=10
+I 21:57:06.633 [Preview 1] [Assets/Tests/PandangLive.ts:118] PANDANG_TEST seat_coverage_fail_reset look 30 seat=2 on=56.763 landed=58.284 off=58.592 dwell_offset=1.521
+I 21:57:08.154 [Preview 1] [Assets/Scripts/PandangController.ts:180] PANDANG landed 0 t=60.11 frame_t=60.11 nods=11
+I 21:57:08.462 [Preview 1] [Assets/Tests/PandangLive.ts:118] PANDANG_TEST seat_coverage_fail_reset look 31 seat=0 on=58.592 landed=60.113 off=60.422 dwell_offset=1.521
+I 21:57:08.636 [Preview 1] [Assets/Scripts/PandangController.ts:156] PANDANG phase debrief (End) T=60.59 coverage=0.46 number=45% pass=false glow=0.97,0.91,0.88,0.00,0.00,0.00
+I 21:57:08.692 [Preview 1] [Assets/Tests/PandangLive.ts:118] PANDANG_TEST seat_coverage_fail_reset kept=0,1,2 ignored=3,4,5 looks=31 T=60.593 | frames=1959 dt_mean=0.031 dt_p50=0.023 dt_max=1.304 fps=32.623 order(ctrl_before_recorder/after)=1959/0
+I 21:57:08.693 [Preview 1] [Assets/Tests/PandangLive.ts:118] PANDANG_TEST seat_coverage_fail_reset DEBRIEF coverage=0.460 pass=false number=45% glow=0.966,0.911,0.880,0.000,0.000,0.000 dim=false,false,false,true,true,true applause=0
+I 21:57:08.693 [Preview 1] [Assets/Tests/PandangLive.ts:118] PANDANG_TEST seat_coverage_fail_reset ignored seat 3 glow=0.000 pulseCount=1 nodCount=0
+I 21:57:08.693 [Preview 1] [Assets/Tests/PandangLive.ts:118] PANDANG_TEST seat_coverage_fail_reset ignored seat 4 glow=0.000 pulseCount=1 nodCount=0
+I 21:57:08.693 [Preview 1] [Assets/Tests/PandangLive.ts:118] PANDANG_TEST seat_coverage_fail_reset ignored seat 5 glow=0.000 pulseCount=1 nodCount=0
+I 21:57:08.693 [Preview 1] [Assets/Tests/PandangLive.ts:118] PANDANG_TEST seat_coverage_fail_reset kept seat 0 glow=0.966 pulseCount=0 nodCount=11
+I 21:57:08.693 [Preview 1] [Assets/Tests/PandangLive.ts:118] PANDANG_TEST seat_coverage_fail_reset kept seat 1 glow=0.911 pulseCount=0 nodCount=10
+I 21:57:08.694 [Preview 1] [Assets/Tests/PandangLive.ts:118] PANDANG_TEST seat_coverage_fail_reset kept seat 2 glow=0.880 pulseCount=0 nodCount=10
+I 21:57:08.815 [Preview 1] [Assets/Scripts/PandangController.ts:136] PANDANG phase running (Rehearse again)
+I 21:57:08.867 [Preview 1] [Assets/Tests/PandangLive.ts:118] PANDANG_TEST seat_coverage_fail_reset RESET displayed/model glow=0.000/0.000,0.000/0.000,0.000/0.000,0.000/0.000,0.000/0.000,0.000/0.000 states=waiting,waiting,waiting,waiting,waiting,waiting label=End phase=running run_t=0.051
+I 21:57:08.868 [Preview 1] [Assets/Tests/PandangLive.ts:118] PANDANG_TEST seat_coverage_fail_reset OK coverage=0.460 number=45% T=60.593 looks=31
+I 21:57:08.874 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:147] I [DefaultLeafScenarioManager] [ 63.913s]PASSED: seat_coverage_fail_reset
+I 21:57:08.874 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:147] I [DefaultLeafScenarioManager] [ 63.913s][seat_coverage_fail_reset] PASSED
+I 21:57:08.875 [LeafPlugin][PluginViewModel] ✅ Scenario seat_coverage_fail_reset completed successfully.
+I 21:57:21.196 [Preview 1] [Assets/Scripts/PandangController.ts:81] PANDANG phase idle (ready)
+I 21:57:21.205 [Preview 1] [Assets/Scripts/PandangController.ts:222] PANDANG start pose eye=(0.00,0.00,0.00) yaw=0.00
+I 21:57:21.256 [LeafPlugin][PluginViewModel] Running scenario: probe_viewrig_gaze
+I 21:57:21.281 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:147] I [DefaultLeafScenarioManager] [  0.000s]RUNS: probe_viewrig_gaze with args: []
+I 21:57:21.776 [Preview 1] [Assets/Tests/ViewRigGazeProbeScenario.ts:49] PANDANG_TEST probe_viewrig_gaze RESULT viewrig_turn_deg=30 viewDir_moved_deg=29.15 viewDir_yaw_delta_deg=30.00 turned=true
+I 21:57:21.778 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:147] I [DefaultLeafScenarioManager] [  0.499s]PASSED: probe_viewrig_gaze
+I 21:57:21.778 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:147] I [DefaultLeafScenarioManager] [  0.499s][probe_viewrig_gaze] PASSED
+I 21:57:21.778 [LeafPlugin][PluginViewModel] ✅ Scenario probe_viewrig_gaze completed successfully.
+I 21:57:22.382 [Preview 1] [Assets/Scripts/PandangController.ts:81] PANDANG phase idle (ready)
+I 21:57:22.391 [Preview 1] [Assets/Scripts/PandangController.ts:222] PANDANG start pose eye=(0.00,0.00,0.00) yaw=0.00
+I 21:57:22.434 [LeafPlugin][PluginViewModel] Running scenario: probe_ik_head
+I 21:57:22.453 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:147] I [DefaultLeafScenarioManager] [  0.000s]RUNS: probe_ik_head with args: []
+I 21:57:25.698 [Preview 1] [Assets/Scripts/SeatArc.ts:91] PANDANG arc spawned seats=6 radius=250 yaw=0 bearings=-60,-36,-12,12,36,60
+I 21:57:25.732 [Preview 1] [Assets/Scripts/PandangController.ts:136] PANDANG phase running (Start)
+I 21:57:26.076 [Preview 1] [Assets/Tests/IKHeadProbeScenario.ts:63] PANDANG_TEST probe_ik_head RESULT avatar_ready=true head_max_turn_deg=8.31 phase=running trigger_error=none
+I 21:57:26.102 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:147] I [DefaultLeafScenarioManager] [  3.648s]PASSED: probe_ik_head
+I 21:57:26.102 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:147] I [DefaultLeafScenarioManager] [  3.649s][probe_ik_head] PASSED
+I 21:57:26.103 [LeafPlugin][PluginViewModel] ✅ Scenario probe_ik_head completed successfully.

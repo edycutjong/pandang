@@ -190,7 +190,7 @@ Verdict (turn 09 run): 12 PASSED, 0 FAILED (seat_coverage_pass passed on its re-
 # RIM_INNER_CM 25.5 -> 23, RIM_TRACK_ALPHA 0.18 -> 0.3. Preview 1, Lens Studio 5.25.0, working tree on top of 3916462 + uncommitted
 # turn-10 edits, same Lens Studio session as turns 08-09, no relaunch. The 12 check scenarios ran one at a time (RUNS/PASSED never
 # interleave); capture_broll (a capture, not a check) not run. Test edits this turn: none (no test asserts a changed constant).
-# Two full runs this turn, both 12 PASSED / 0 FAILED: run A (04:32:08-04:36:58) and run B (04:39:22-04:43:24). Run A's first 8 scenarios ran
+# Two full runs this turn, both 12 PASSED / 0 FAILED — run A (04:32:08-04:36:58) and run B (04:39:22-04:43:24). Run A's first 8 scenarios ran
 # before a comment-only edit to two PandangConfig.ts comments (RIM_INNER_CM, RIM_CENTER_Y_CM; the auto-recompile came 22 s after
 # seat_coverage_fail_reset passed), its last 4 after; one more comment-only edit (FacetMesh.ts header) followed. Run B ran on the final
 # tree (md5 of Assets/Scripts/*.ts identical before its first and after its last scenario) and is the run quoted below. Run A: pass

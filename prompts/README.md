@@ -16,7 +16,10 @@ to build this Lens. They are published so you can see how CLAD was used without 
 | 09 | [polish: legible button, solid waiting](09-polish-legible-button-solid-waiting.md) | `ls-clad:live-lens-tester` | second round of design notes | `evidence/leaf-2026-11-29-p4.log` | `7cae754` |
 | 10 | [polish: one clean silhouette](10-polish-one-clean-silhouette.md) | `ls-clad:live-lens-tester` | third round of design notes | `evidence/leaf-2026-11-29-p4.log` | `6d5ade1` |
 
-"Committed in" is the commit that landed the turn's result; some of those commits also carry small direct edits by
-Claude Code, the agent driving CLAD. The prompt text is as sent, with one change: absolute paths on the build machine are replaced by `<repo root>` or by a
+"Committed in" is the commit that landed the turn's result; some of those commits also carry small direct edits made
+with Claude Code outside CLAD. For 08–10 the code landed there and the LEAF log in the evidence commit right after each
+(60cbc6f, 3916462, 322c593). Prompt 08 came from CLAD's lens-evaluation
+([`../evidence/lens-evaluation-2026-11-29.md`](../evidence/lens-evaluation-2026-11-29.md)); 09 and 10 from design reviews of
+the preview stills after each turn. The prompt text is as sent, with one change: absolute paths on the build machine are replaced by `<repo root>` or by a
 plain description of a folder outside the repo. The first line of each file (turn number, date, CLAD agent) is a note
 added when the prompt was saved.

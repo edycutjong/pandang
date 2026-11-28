@@ -3,8 +3,9 @@
 Produced by CLAD's `ls-clad:lens-evaluation` skill at level **high**, on the build at commit `edcaea9`, in the Lens Studio
 5.25 preview. The skill gathers evidence from the running Lens (captures, LEAF runs, code) and scores it with **five AI
 judge personas** (critic, optimist, pedant, free_spirit, scientist); they are model personas inside the skill, not people.
-Its visual-quality findings became the design notes for CLAD prompts 08–10 (`prompts/08-*.md` … `prompts/10-*.md`);
-LEAF results after each of those turns are in `evidence/leaf-2026-11-29-p4.log`. The build was not re-scored after the
+Its visual-quality findings became the design notes for CLAD prompt 08 (`prompts/08-*.md`); prompts 09 and 10 followed
+from design reviews of the preview stills after each turn. LEAF results after each of those turns are in
+`evidence/leaf-2026-11-29-p4.log`. The build was not re-scored after the
 polish. Below, unedited, is the panel summary file (`summary.md`) from that run; "ghost costumes" refers to the translucent
 figures of that build:
 

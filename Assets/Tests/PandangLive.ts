@@ -3,7 +3,9 @@
 // probe_viewrig_gaze), presses MainButton through a LEAF DefaultLeafInteractor, and records every frame on the
 // Lens run clock: frame times, landings (the model's landing time, captured on the step that landed) and probes
 // ("first sample at or after a run-clock target"). Every timing is the run clock (ctrl.runSeconds() / model ages),
-// never wall time or frame counts, because the preview runs at 0.3-1.3 fps with multi-second stalls.
+// never wall time or frame counts, because preview frame rate varies run to run and single frames can stall for
+// seconds (measured by this recorder: dt_p50 0.021-0.148 s, 5-44 fps, dt_max up to 1.78 s;
+// evidence/leaf-2026-11-28-p1b-r2.log + leaf-2026-11-28-p1c-r2.log).
 // The recorder runs once per frame, before or after the controller's own update: both orders are handled (a value
 // read before the controller stepped is the previous step's, and is judged against the model clock of that step).
 

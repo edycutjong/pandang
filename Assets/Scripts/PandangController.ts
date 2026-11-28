@@ -156,10 +156,6 @@ export class PandangController extends BaseScriptComponent {
       return
     }
     const seats: SceneObject[] = []
-    if (this.seatArc.count() !== SEATS) {
-      print(LOG_TAG + " start refused: the arc built " + this.seatArc.count() + " of " + SEATS + " listeners")
-      return
-    }
     for (let i = 0; i < this.seatArc.count(); i++) seats.push(this.seatArc.seat(i))
     this.cues.attach(seats, this.seatArc.getSceneObject()) // sources once; counters and queue reset every run
     this.debrief.hide()

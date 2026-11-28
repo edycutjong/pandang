@@ -41,14 +41,15 @@ export class SeatArc extends BaseScriptComponent {
     return this.spawned
   }
 
-  /** Place the arc at the start pose (position + horizontal yaw) and build seats + listeners once. */
+  /** Place the arc at the start pose (position + horizontal yaw) and build seats + listeners once.
+   *  Transactional: `spawned` latches only when all SEATS seats and listeners exist; a failed build destroys what it
+   *  made and leaves the arc unspawned, so the next Start is a clean retry (the controller refuses Start meanwhile). */
   spawn(startPos: vec3, startYawRad: number): void {
     if (this.spawned) return
     if (!this.unlitMaterial) {
       print(LOG_TAG + " SeatArc: unlitMaterial not wired, cannot build listeners")
       return
     }
-    this.spawned = true
     this.origin = startPos
     this.yawRad = startYawRad
     const tr = this.sceneObject.getTransform()
@@ -58,35 +59,51 @@ export class SeatArc extends BaseScriptComponent {
 
     this.bearings = bearingsDeg()
     const seatTop = seatTopBelowEyeCm()
-    for (let i = 0; i < SEATS; i++) {
-      const b = this.bearings[i] * RAD
-      const local = new vec3(Math.sin(b) * ARC_RADIUS_CM, seatTop, -Math.cos(b) * ARC_RADIUS_CM)
-      const facing = quat.angleAxis(-b, vec3.up()) // +Z of the seat / listener faces the start position
+    const created: SceneObject[] = []
+    try {
+      for (let i = 0; i < SEATS; i++) {
+        const b = this.bearings[i] * RAD
+        const local = new vec3(Math.sin(b) * ARC_RADIUS_CM, seatTop, -Math.cos(b) * ARC_RADIUS_CM)
+        const facing = quat.angleAxis(-b, vec3.up()) // +Z of the seat / listener faces the start position
 
-      const seat = global.scene.createSceneObject("Seat_" + i)
-      seat.setParent(this.sceneObject)
-      seat.getTransform().setLocalPosition(local)
-      seat.getTransform().setLocalRotation(facing)
-      const seatMats: Material[] = []
-      for (const p of buildSeat()) {
-        const m = makeUnlitMaterial(this.unlitMaterial, true)
-        seatMats[p.bucket] = m
-        const o = global.scene.createSceneObject("Seat_" + i + "_Shade" + p.bucket)
-        o.setParent(seat)
-        const v = o.createComponent("Component.RenderMeshVisual") as RenderMeshVisual
-        v.mesh = p.mesh
-        v.mainMaterial = m
+        const seat = global.scene.createSceneObject("Seat_" + i)
+        created.push(seat)
+        seat.setParent(this.sceneObject)
+        seat.getTransform().setLocalPosition(local)
+        seat.getTransform().setLocalRotation(facing)
+        const seatMats: Material[] = []
+        for (const p of buildSeat()) {
+          const m = makeUnlitMaterial(this.unlitMaterial, true)
+          seatMats[p.bucket] = m
+          const o = global.scene.createSceneObject("Seat_" + i + "_Shade" + p.bucket)
+          o.setParent(seat)
+          const v = o.createComponent("Component.RenderMeshVisual") as RenderMeshVisual
+          v.mesh = p.mesh
+          v.mainMaterial = m
+        }
+        this.seats.push(seat)
+
+        const lo = global.scene.createSceneObject("Listener_" + i)
+        created.push(lo)
+        lo.setParent(this.sceneObject)
+        lo.getTransform().setLocalPosition(local)
+        lo.getTransform().setLocalRotation(facing)
+        const view = lo.createComponent(ListenerView.getTypeName()) as ListenerView
+        view.build(i, this.unlitMaterial, seatMats)
+        this.listeners.push(view)
       }
-      this.seats.push(seat)
-
-      const lo = global.scene.createSceneObject("Listener_" + i)
-      lo.setParent(this.sceneObject)
-      lo.getTransform().setLocalPosition(local)
-      lo.getTransform().setLocalRotation(facing)
-      const view = lo.createComponent(ListenerView.getTypeName()) as ListenerView
-      view.build(i, this.unlitMaterial, seatMats)
-      this.listeners.push(view)
+    } catch (e) {
+      print(LOG_TAG + " SeatArc: spawn failed at seat " + this.seats.length + " (" + e + "); nothing kept, Start can retry")
     }
+    if (this.seats.length !== SEATS || this.listeners.length !== SEATS) {
+      const built = this.listeners.length
+      for (const o of created) o.destroy()
+      this.seats = []
+      this.listeners = []
+      print(LOG_TAG + " SeatArc: arc not spawned (built " + built + " of " + SEATS + " listeners)")
+      return
+    }
+    this.spawned = true
     const yawDeg = Math.round(startYawRad / RAD * 10) / 10
     print(LOG_TAG + " arc spawned seats=" + SEATS + " radius=" + ARC_RADIUS_CM + " yaw=" + yawDeg + " bearings=" + this.bearings.join(","))
   }

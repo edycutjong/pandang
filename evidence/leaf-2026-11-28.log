@@ -1,0 +1,49 @@
+# LEAF run evidence | 2026-11-28 21:06-21:08 local (UTC+7) | Lens Studio 5.25.0 (5.25.0.26111423) | LEAF 4.0.0 (Leaf.lspkg) + InteractionKit 4.0.0 | target: preview (Preview 1 panel, device SPECS 27, Interactive)
+# Source: Lens Studio log, lines filtered to the Lens-side DefaultLeafScenarioManager RUNS/PASSED/FAILED lines, the LeafPlugin run/result lines and the PANDANG / PANDANG_TEST prints.
+# Each run was started serially with the run_leaf_scenario MCP tool (onDevice=false); its result JSON follows each block.
+
+## run: start_spawns_arc (done criterion 1)
+I 21:06:55.474 [Preview 1] [Assets/Scripts/PandangController.ts:79] PANDANG phase idle (ready)
+I 21:06:55.512 [Preview 1] [Assets/Scripts/PandangController.ts:202] PANDANG start pose eye=(0.00,0.00,0.00) yaw=0.00
+I 21:06:55.798 [LeafPlugin][PluginViewModel] Running scenario: start_spawns_arc
+I 21:06:56.420 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:147] I [DefaultLeafScenarioManager] [  0.001s]RUNS: start_spawns_arc with args: []
+I 21:06:59.918 [Preview 1] [Assets/Scripts/SeatArc.ts:91] PANDANG arc spawned seats=6 radius=250 yaw=0 bearings=-60,-36,-12,12,36,60
+I 21:06:59.919 [Preview 1] [Assets/Scripts/PandangController.ts:127] PANDANG phase running (Start)
+I 21:07:00.389 [Preview 1] [Assets/Tests/StartSpawnsArcScenario.ts:81] PANDANG_TEST start_spawns_arc start pose eye=(0.00,0.00,0.00) yaw=0.00 button_err_cm=0.00
+I 21:07:00.394 [Preview 1] [Assets/Tests/StartSpawnsArcScenario.ts:96] PANDANG_TEST start_spawns_arc listener 0 bearing=-60.00 want=-60.00 dist_cm=250.00 want=250
+I 21:07:00.399 [Preview 1] [Assets/Tests/StartSpawnsArcScenario.ts:96] PANDANG_TEST start_spawns_arc listener 1 bearing=-36.00 want=-36.00 dist_cm=250.00 want=250
+I 21:07:00.403 [Preview 1] [Assets/Tests/StartSpawnsArcScenario.ts:96] PANDANG_TEST start_spawns_arc listener 2 bearing=-12.00 want=-12.00 dist_cm=250.00 want=250
+I 21:07:00.408 [Preview 1] [Assets/Tests/StartSpawnsArcScenario.ts:96] PANDANG_TEST start_spawns_arc listener 3 bearing=12.00 want=12.00 dist_cm=250.00 want=250
+I 21:07:00.410 [Preview 1] [Assets/Tests/StartSpawnsArcScenario.ts:96] PANDANG_TEST start_spawns_arc listener 4 bearing=36.00 want=36.00 dist_cm=250.00 want=250
+I 21:07:00.411 [Preview 1] [Assets/Tests/StartSpawnsArcScenario.ts:96] PANDANG_TEST start_spawns_arc listener 5 bearing=60.00 want=60.00 dist_cm=250.00 want=250
+I 21:07:00.413 [Preview 1] [Assets/Tests/StartSpawnsArcScenario.ts:107] PANDANG_TEST start_spawns_arc spread=120.00 want=120
+I 21:07:00.413 [Preview 1] [Assets/Tests/StartSpawnsArcScenario.ts:113] PANDANG_TEST start_spawns_arc OK seats=6 label=End phase=running
+I 21:07:00.417 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:147] I [DefaultLeafScenarioManager] [  4.003s]PASSED: start_spawns_arc
+I 21:07:00.417 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:147] I [DefaultLeafScenarioManager] [  4.003s][start_spawns_arc] PASSED
+I 21:07:00.418 [LeafPlugin][PluginViewModel] ✅ Scenario start_spawns_arc completed successfully.
+run_leaf_scenario result: {"scenarioId":"start_spawns_arc","status":"succeeded","target":"preview"}
+
+## run: probe_viewrig_gaze (does rotating ViewRig turn GazeSource.viewDir()?)
+I 21:07:16.380 [Preview 1] [Assets/Scripts/PandangController.ts:79] PANDANG phase idle (ready)
+I 21:07:16.512 [Preview 1] [Assets/Scripts/PandangController.ts:202] PANDANG start pose eye=(0.00,0.00,0.00) yaw=0.00
+I 21:07:16.883 [LeafPlugin][PluginViewModel] Running scenario: probe_viewrig_gaze
+I 21:07:17.789 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:147] I [DefaultLeafScenarioManager] [  0.001s]RUNS: probe_viewrig_gaze with args: []
+I 21:07:22.288 [Preview 1] [Assets/Tests/ViewRigGazeProbeScenario.ts:49] PANDANG_TEST probe_viewrig_gaze RESULT viewrig_turn_deg=30 viewDir_moved_deg=29.33 viewDir_yaw_delta_deg=30.00 turned=true
+I 21:07:22.335 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:147] I [DefaultLeafScenarioManager] [  4.553s]PASSED: probe_viewrig_gaze
+I 21:07:22.335 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:147] I [DefaultLeafScenarioManager] [  4.553s][probe_viewrig_gaze] PASSED
+I 21:07:22.349 [LeafPlugin][PluginViewModel] ✅ Scenario probe_viewrig_gaze completed successfully.
+run_leaf_scenario result: {"scenarioId":"probe_viewrig_gaze","status":"succeeded","target":"preview"}
+
+## run: probe_ik_head (does IKBodyInteractor turn the head / camera?)
+I 21:07:37.174 [Preview 1] [Assets/Scripts/PandangController.ts:79] PANDANG phase idle (ready)
+I 21:07:37.223 [Preview 1] [Assets/Scripts/PandangController.ts:202] PANDANG start pose eye=(0.00,0.00,0.00) yaw=0.00
+I 21:07:37.349 [LeafPlugin][PluginViewModel] Running scenario: probe_ik_head
+I 21:07:37.473 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:147] I [DefaultLeafScenarioManager] [  0.000s]RUNS: probe_ik_head with args: []
+I 21:07:56.506 [Preview 1] [Packages/Leaf.lspkg/Interactors/interactor/ik/visualizer/bitmoji/BitmojiCharacter.lsc/BitmojiCharacter.ts:131] BitmojiCharacter: failed to download remote idle animation
+I 21:07:58.949 [Preview 1] [Assets/Scripts/SeatArc.ts:91] PANDANG arc spawned seats=6 radius=250 yaw=0 bearings=-60,-36,-12,12,36,60
+I 21:07:58.951 [Preview 1] [Assets/Scripts/PandangController.ts:127] PANDANG phase running (Start)
+I 21:07:59.198 [Preview 1] [Assets/Tests/IKHeadProbeScenario.ts:63] PANDANG_TEST probe_ik_head RESULT avatar_ready=true head_max_turn_deg=9.80 phase=running trigger_error=none
+I 21:07:59.225 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:147] I [DefaultLeafScenarioManager] [ 21.754s]PASSED: probe_ik_head
+I 21:07:59.226 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:147] I [DefaultLeafScenarioManager] [ 21.755s][probe_ik_head] PASSED
+I 21:07:59.231 [LeafPlugin][PluginViewModel] ✅ Scenario probe_ik_head completed successfully.
+run_leaf_scenario result: {"scenarioId":"probe_ik_head","status":"succeeded","target":"preview"}

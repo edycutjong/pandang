@@ -1,0 +1,117 @@
+# LEAF capture runs capture_take1 + capture_take2 (Assets/Tests/DemoTake1Scenario.ts, DemoTake2Scenario.ts, DemoRig.ts),
+# recorded for the demo video. Preview 1 (SPECS 27, Interactive, Evening Room), Lens Studio 5.25.0, 2026-11-29 local time
+# (WIB), run with __leaf__log_level=WARN. NOT done-criterion checks: the view is driven by the scenario script with eased
+# head turns (ViewRig rotation -> Camera -> GazeSource -> AimResolver -> AttentionModel; no test-aim override), and the
+# video labels every run "view driven by a script". Both runs: status succeeded (their asserts passed).
+# Recording: ScreenCaptureKit window capture of the Preview render rect (1578x1964 px) + per-app audio of Lens Studio,
+# lined up by host-clock PTS (take 1: audio starts 0.036 s after video frame 0; take 2: 0.031 s). Kitchen tools.
+# One line per lens print, Lens Studio worker prefix trimmed.
+#
+# ---- take 1 (uncut Start -> End, meant to fail): first attempt at 05:53 discarded (the 1 s glance landed after its
+# ---- check because the aim also crossed the figure during both glides; GLANCE_S cut to 0.6 s and the check moved after
+# ---- the next look). This is the second attempt, used in the video.
+05:57:30.671 PANDANG_DEMO1 mark ready t=-1.000 wall=0.273 coverage=0.000
+05:57:32.297 PANDANG arc spawned seats=6 radius=250 yaw=0 bearings=-60,-36,-12,12,36,60
+05:57:32.298 PANDANG arc reveal centre-outward delays_s=0.24,0.12,0.00,0.00,0.12,0.24 each=0.35 done_by_s=0.59
+05:57:32.304 PANDANG phase running (Start)
+05:57:32.362 PANDANG_DEMO1 mark started t=0.087 wall=1.966 coverage=0.000
+05:57:33.958 PANDANG_DEMO1 mark glance_on t=1.683 wall=3.562 coverage=0.000 seat=2
+05:57:34.558 PANDANG_DEMO1 mark glance_off t=2.284 wall=4.162 coverage=0.000 seat=2
+05:57:36.775 PANDANG landed 5 t=4.49 frame_t=4.50 nods=1
+05:57:37.785 PANDANG_DEMO1 mark landed t=5.511 wall=7.389 coverage=0.031 seat=5 at=4.487
+05:57:40.019 PANDANG landed 2 t=7.73 frame_t=7.74 nods=1
+05:57:40.940 PANDANG_DEMO1 mark landed t=8.666 wall=10.544 coverage=0.098 seat=2 at=7.730 hold=0.919
+05:57:42.784 PANDANG landed 1 t=10.50 frame_t=10.51 nods=1
+05:57:43.775 PANDANG_DEMO1 mark landed t=11.501 wall=13.380 coverage=0.171 seat=1 at=10.498 hold=0.996
+05:57:45.633 PANDANG landed 0 t=13.35 frame_t=13.36 nods=1
+05:57:46.754 PANDANG_DEMO1 mark landed t=14.480 wall=16.358 coverage=0.251 seat=0 at=13.347 hold=1.115
+05:57:47.281 PANDANG faded 3 t=15.01 chimes=1
+05:57:47.282 PANDANG faded 4 t=15.01 chimes=1
+05:57:47.282 PANDANG chime played seat=3 t=15.01 queued=1
+05:57:48.088 PANDANG chime played seat=4 t=15.81 queued=0
+05:57:48.624 PANDANG landed 1 t=16.34 frame_t=16.35 nods=2
+05:57:49.951 PANDANG_DEMO1 mark landed t=17.677 wall=19.555 coverage=0.316 seat=1 at=16.342 hold=1.328
+05:57:51.797 PANDANG landed 2 t=19.51 frame_t=19.52 nods=2
+05:57:51.822 PANDANG_DEMO1 mark rest t=19.546 wall=21.425 coverage=0.335 seat=2 at=19.508 chime_pred=20.661
+05:57:53.055 PANDANG faded 5 t=20.78 chimes=1
+05:57:53.056 PANDANG chime played seat=5 t=20.78 queued=0
+05:57:53.056 PANDANG_DEMO1 mark chimed t=20.781 wall=22.660 coverage=0.346 seat=5 chimes=1 c3=1 c4=1
+05:57:54.057 PANDANG_DEMO1 mark winback_turn t=21.783 wall=23.661 coverage=0.353
+05:57:56.885 PANDANG landed 5 t=24.61 frame_t=24.61 nods=2
+05:57:59.887 PANDANG_DEMO1 mark winback t=27.613 wall=29.491 coverage=0.390 seat=5 at=24.611 chimes=1
+05:58:00.785 PANDANG_DEMO1 mark home t=28.511 wall=30.389 coverage=0.394
+05:58:00.909 PANDANG phase debrief (End) T=28.63 coverage=0.39 number=39% pass=false glow=0.45,0.62,0.71,0.00,0.00,0.59
+05:58:00.965 PANDANG_DEMO1 mark debrief t=-1.000 wall=30.568 coverage=0.394 coverage=0.394 pass=false number=39% glow=0.448,0.615,0.713,0.000,0.000,0.587 chimes=0,0,0,1,1,1 T=28.633
+05:58:04.989 PANDANG_DEMO1 mark overview t=-1.000 wall=34.593 coverage=0.394 step_back_cm=400
+05:58:10.014 PANDANG_DEMO1 mark done t=-1.000 wall=39.615 coverage=0.394 frames=1225 dt_mean=0.023 dt_p50=0.022 dt_max=0.081 fps=42.914 order(ctrl_before_recorder/after)=1225/0
+#
+# ---- take 2 (round-robin pass take, used in the video)
+05:59:39.445 PANDANG_DEMO2 mark ready t=-1.000 wall=0.266 coverage=0.000
+05:59:41.143 PANDANG arc spawned seats=6 radius=250 yaw=0 bearings=-60,-36,-12,12,36,60
+05:59:41.144 PANDANG arc reveal centre-outward delays_s=0.24,0.12,0.00,0.00,0.12,0.24 each=0.35 done_by_s=0.59
+05:59:41.151 PANDANG phase running (Start)
+05:59:41.222 PANDANG_DEMO2 mark started t=0.105 wall=2.045 coverage=0.000
+05:59:43.048 PANDANG landed 0 t=1.92 frame_t=1.93 nods=1
+05:59:43.310 PANDANG_DEMO2 mark landed t=2.195 wall=4.135 coverage=0.021 seat=0 at=1.923 look=1
+05:59:45.004 PANDANG landed 1 t=3.87 frame_t=3.89 nods=1
+05:59:45.249 PANDANG_DEMO2 mark landed t=4.134 wall=6.074 coverage=0.100 seat=1 at=3.871 look=2
+05:59:46.931 PANDANG landed 2 t=5.81 frame_t=5.82 nods=1
+05:59:47.183 PANDANG_DEMO2 mark landed t=6.068 wall=8.008 coverage=0.181 seat=2 at=5.814 look=3
+05:59:48.859 PANDANG landed 3 t=7.74 frame_t=7.74 nods=1
+05:59:49.105 PANDANG_DEMO2 mark landed t=7.990 wall=9.929 coverage=0.263 seat=3 at=7.739 look=4
+05:59:50.796 PANDANG landed 4 t=9.67 frame_t=9.68 nods=1
+05:59:51.040 PANDANG_DEMO2 mark landed t=9.925 wall=11.864 coverage=0.346 seat=4 at=9.670 look=5
+05:59:52.722 PANDANG landed 5 t=11.60 frame_t=11.61 nods=1
+05:59:52.963 PANDANG_DEMO2 mark landed t=11.848 wall=13.788 coverage=0.426 seat=5 at=11.596 look=6
+05:59:55.004 PANDANG landed 0 t=13.87 frame_t=13.89 nods=2
+05:59:56.928 PANDANG landed 1 t=15.81 frame_t=15.81 nods=2
+05:59:58.891 PANDANG landed 2 t=17.76 frame_t=17.78 nods=2
+06:00:00.836 PANDANG landed 3 t=19.70 frame_t=19.72 nods=2
+06:00:02.764 PANDANG landed 4 t=21.64 frame_t=21.65 nods=2
+06:00:04.702 PANDANG landed 5 t=23.57 frame_t=23.59 nods=2
+06:00:04.949 PANDANG_DEMO2 mark landed t=23.834 wall=25.774 coverage=0.677 seat=5 at=23.568 look=12
+06:00:06.979 PANDANG landed 0 t=25.86 frame_t=25.86 nods=3
+06:00:08.938 PANDANG landed 1 t=27.81 frame_t=27.82 nods=3
+06:00:10.870 PANDANG landed 2 t=29.75 frame_t=29.76 nods=3
+06:00:12.786 PANDANG landed 3 t=31.67 frame_t=31.67 nods=3
+06:00:14.740 PANDANG landed 4 t=33.62 frame_t=33.62 nods=3
+06:00:16.673 PANDANG landed 5 t=35.55 frame_t=35.56 nods=3
+06:00:16.932 PANDANG_DEMO2 mark landed t=35.817 wall=37.756 coverage=0.759 seat=5 at=35.547 look=18
+06:00:18.957 PANDANG landed 0 t=37.84 frame_t=37.84 nods=4
+06:00:20.893 PANDANG landed 1 t=39.76 frame_t=39.78 nods=4
+06:00:22.833 PANDANG landed 2 t=41.70 frame_t=41.72 nods=4
+06:00:24.790 PANDANG landed 3 t=43.67 frame_t=43.67 nods=4
+06:00:26.743 PANDANG landed 4 t=45.63 frame_t=45.63 nods=4
+06:00:28.678 PANDANG landed 5 t=47.56 frame_t=47.56 nods=4
+06:00:28.928 PANDANG_DEMO2 mark landed t=47.812 wall=49.752 coverage=0.800 seat=5 at=47.560 look=24
+06:00:30.966 PANDANG landed 0 t=49.85 frame_t=49.85 nods=5
+06:00:32.897 PANDANG landed 1 t=51.78 frame_t=51.78 nods=5
+06:00:34.832 PANDANG landed 2 t=53.70 frame_t=53.72 nods=5
+06:00:36.772 PANDANG landed 3 t=55.65 frame_t=55.66 nods=5
+06:00:38.703 PANDANG landed 4 t=57.59 frame_t=57.59 nods=5
+06:00:40.656 PANDANG landed 5 t=59.53 frame_t=59.54 nods=5
+06:00:40.903 PANDANG_DEMO2 mark landed t=59.788 wall=61.728 coverage=0.825 seat=5 at=59.530 look=30
+06:00:42.969 PANDANG landed 0 t=61.83 frame_t=61.85 nods=6
+06:00:44.897 PANDANG landed 1 t=63.77 frame_t=63.78 nods=6
+06:00:46.821 PANDANG landed 2 t=65.70 frame_t=65.71 nods=6
+06:00:48.792 PANDANG landed 3 t=67.67 frame_t=67.68 nods=6
+06:00:50.719 PANDANG landed 4 t=69.60 frame_t=69.60 nods=6
+06:00:52.661 PANDANG landed 5 t=71.53 frame_t=71.55 nods=6
+06:00:52.903 PANDANG_DEMO2 mark landed t=71.787 wall=73.727 coverage=0.841 seat=5 at=71.530 look=36
+06:00:54.960 PANDANG landed 0 t=73.83 frame_t=73.84 nods=7
+06:00:56.900 PANDANG landed 1 t=75.78 frame_t=75.78 nods=7
+06:00:58.855 PANDANG landed 2 t=77.72 frame_t=77.74 nods=7
+06:01:00.772 PANDANG landed 3 t=79.64 frame_t=79.66 nods=7
+06:01:02.694 PANDANG landed 4 t=81.57 frame_t=81.58 nods=7
+06:01:04.630 PANDANG landed 5 t=83.50 frame_t=83.51 nods=7
+06:01:04.875 PANDANG_DEMO2 mark landed t=83.760 wall=85.700 coverage=0.853 seat=5 at=83.502 look=42
+06:01:06.923 PANDANG landed 0 t=85.81 frame_t=85.81 nods=8
+06:01:08.883 PANDANG landed 1 t=87.75 frame_t=87.77 nods=8
+06:01:10.819 PANDANG landed 2 t=89.69 frame_t=89.70 nods=8
+06:01:11.090 PANDANG_DEMO2 mark rr_end t=89.973 wall=91.913 coverage=0.858 looks=45 chimes=0,0,0,0,0,0
+06:01:11.343 PANDANG_DEMO2 mark home t=90.227 wall=92.167 coverage=0.858
+06:01:11.494 PANDANG applause count=1
+06:01:11.494 PANDANG phase debrief (End) T=90.34 coverage=0.86 number=85% pass=true glow=0.91,0.89,0.86,0.85,0.83,0.81
+06:01:11.543 PANDANG_DEMO2 mark debrief t=-1.000 wall=92.367 coverage=0.858 coverage=0.858 pass=true number=85% glow=0.907,0.886,0.864,0.849,0.832,0.812 chimes=0,0,0,0,0,0 applause=1 T=90.336
+06:01:19.549 PANDANG_DEMO2 mark overview t=-1.000 wall=100.373 coverage=0.858 step_back_cm=400
+06:01:24.556 PANDANG_DEMO2 mark done t=-1.000 wall=105.374 coverage=0.858 frames=4032 dt_mean=0.022 dt_p50=0.021 dt_max=0.060 fps=44.685 order(ctrl_before_recorder/after)=4032/0

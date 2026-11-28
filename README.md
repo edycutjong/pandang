@@ -117,7 +117,7 @@ tests/node/run-pure.sh                 # the 21 + 17 pure checks, no Lens Studio
 tests/reference/check-fixtures.sh      # the Python reference model regenerates the LEAF fixtures byte for byte
 ```
 
-LEAF scenarios run from the LEAF panel in Lens Studio (`Assets/Tests/LeafIndex.ts` registers 13: the 12 above plus `capture_broll`, a screen-recording helper, not a check). There is no hosted CI.
+LEAF scenarios run from the LEAF panel in Lens Studio (`Assets/Tests/LeafIndex.ts` registers 15: the 12 above plus three screen-recording helpers, not checks: `capture_broll` for the GIF and `capture_take1` / `capture_take2` for the demo video, which drive the view by script; their runs are logged in `evidence/broll-capture-2026-11-29.log` and `evidence/demo-takes-2026-11-29.log`). There is no hosted CI.
 
 ## 📁 Project Structure
 

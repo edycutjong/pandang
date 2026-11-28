@@ -77,6 +77,11 @@ export class DebriefUI extends BaseScriptComponent {
     return this.glows[i] !== undefined ? this.glows[i] : 0
   }
 
+  /** The Text component that draws the number (null if CoverageNumber has none). */
+  numberTextComponent(): Text | null {
+    return this.coverageText || null
+  }
+
   /** The text currently on the number ("" while hidden). */
   numberText(): string {
     return this.shown && this.coverageText ? this.coverageText.text : ""

@@ -114,6 +114,11 @@ export class AudioCues {
     return this.queue.length
   }
 
+  /** A copy of the chime queue, head first (seat indices waiting to be heard). */
+  queued(): number[] {
+    return this.queue.slice()
+  }
+
   private makeSource(parent: SceneObject | null, name: string, track: AudioTrackAsset | null, vol: number, spatial: boolean): AudioComponent | null {
     if (!parent) return null
     const o = global.scene.createSceneObject(name)

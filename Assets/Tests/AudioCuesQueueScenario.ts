@@ -67,7 +67,7 @@ export class AudioCuesQueueScenario extends Scenario {
     await live.freshRun()
     const m = live.model()
     const audio = live.ctrl.audio()
-    const queueOf = (): number[] => ((audio as any).queue as number[]).slice()
+    const queueOf = (): number[] => audio.queued()
     const others: number[] = []
     for (let i = 0; i < SEATS; i++) if (i !== EARLY) others.push(i)
     const burst = others // seats that fade together (never contacted)

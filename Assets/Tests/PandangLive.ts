@@ -142,14 +142,14 @@ export class Live {
       () => {
         this.ctrl = ctrlObj.getComponent(PandangController.getTypeName()) as PandangController
         this.gaze = rig.getComponent(GazeSource.getTypeName()) as GazeSource
-        return !!this.ctrl && !!this.gaze && (this.ctrl as any).ready === true && (this.ctrl as any).startPos !== null
+        return !!this.ctrl && !!this.gaze && this.ctrl.isReady() && this.ctrl.startPose() !== null
       },
       WAIT_MS,
       () => "PandangController not ready"
     )
-    this.arc = (this.ctrl as any).seatArc as SeatArc
-    this.debrief = (this.ctrl as any).debrief as DebriefUI
-    this.buttonUI = (this.ctrl as any).button as MainButtonUI
+    this.arc = this.ctrl.arcView()
+    this.debrief = this.ctrl.debriefView()
+    this.buttonUI = this.ctrl.buttonView()
     this.label = findSceneObjectByName("MainButtonLabel").getComponent("Component.Text") as Text
     expect(this.gaze.isTestAim(), "no test aim override (the real camera drives the gaze)").toBe(false)
     this.rigTr = rig.getTransform()
@@ -278,7 +278,7 @@ export class Live {
 
   /** Turn to an empty direction (EMPTY_PITCH_DEG above the start heading) and check nobody is aimed. */
   turnEmpty(): number {
-    const yaw = (this.ctrl as any).startYaw as number
+    const yaw = this.ctrl.startPose().yawRad
     const p = EMPTY_PITCH_DEG * RAD
     const dir = quat.angleAxis(yaw, vec3.up()).multiplyVec3(new vec3(0, Math.sin(p), -Math.cos(p)))
     const tOff = this.turnToDir(dir)

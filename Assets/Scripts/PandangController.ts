@@ -105,6 +105,30 @@ export class PandangController extends BaseScriptComponent {
     return this.lastResult
   }
 
+  // ---- read-only seams (tests and tools read state through these, never through private fields) ----
+
+  /** True once every reference resolved and the button is wired. */
+  isReady(): boolean {
+    return this.ready
+  }
+
+  /** The start pose the button and the arc are fixed to (captured on the first frame), or null before it. */
+  startPose(): {pos: vec3; yawRad: number} | null {
+    return this.startPos ? {pos: this.startPos, yawRad: this.startYaw} : null
+  }
+
+  arcView(): SeatArc {
+    return this.seatArc
+  }
+
+  debriefView(): DebriefUI {
+    return this.debrief
+  }
+
+  buttonView(): MainButtonUI {
+    return this.button
+  }
+
   /** The one button: Start (idle) / End (running) / Rehearse again (debrief). */
   onPress(): void {
     if (!this.ready) return
@@ -121,6 +145,10 @@ export class PandangController extends BaseScriptComponent {
       return
     }
     const seats: SceneObject[] = []
+    if (this.seatArc.count() !== SEATS) {
+      print(LOG_TAG + " start refused: the arc built " + this.seatArc.count() + " of " + SEATS + " listeners")
+      return
+    }
     for (let i = 0; i < this.seatArc.count(); i++) seats.push(this.seatArc.seat(i))
     this.cues.attach(seats, this.seatArc.getSceneObject()) // sources once; counters and queue reset every run
     this.debrief.hide()
@@ -240,7 +268,7 @@ export class PandangController extends BaseScriptComponent {
     )
   }
 
-  private discover<T>(name: string, type: any): T {
+  private discover<T>(name: string, type: any): T | null {
     const n = global.scene.getRootObjectsCount()
     for (let i = 0; i < n; i++) {
       const hit = this.findByName(global.scene.getRootObject(i), name)

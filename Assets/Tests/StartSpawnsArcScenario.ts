@@ -41,7 +41,7 @@ export class StartSpawnsArcScenario extends Scenario {
     await waitUntil(
       () => {
         ctrl = ctrlObj.getComponent(PandangController.getTypeName()) as PandangController
-        return !!ctrl && (ctrl as any).ready === true && (ctrl as any).startPos !== null
+        return !!ctrl && ctrl.isReady() && ctrl.startPose() !== null
       },
       WAIT_MS,
       () => "PandangController not ready / start pose not captured"
@@ -72,8 +72,8 @@ export class StartSpawnsArcScenario extends Scenario {
     expect(ctrl.phase(), "phase after Start").toBe("running")
 
     // ---- the start pose: the controller's own, cross-checked against the world-locked button ----
-    const origin = (ctrl as any).startPos as vec3
-    const yaw = (ctrl as any).startYaw as number
+    const origin = ctrl.startPose().pos
+    const yaw = ctrl.startPose().yawRad
     const btnTr = findSceneObjectByName("MainButton").getTransform()
     const fwd = quat.angleAxis(yaw, vec3.up()).multiplyVec3(new vec3(0, 0, -1))
     const btnExpected = origin.add(fwd.uniformScale(BUTTON_DIST_CM)).add(new vec3(0, -BUTTON_DROP_CM, 0))

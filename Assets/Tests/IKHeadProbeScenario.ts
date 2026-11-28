@@ -33,7 +33,7 @@ export class IKHeadProbeScenario extends Scenario {
       ctrl = ctrlObj.getComponent(PandangController.getTypeName()) as PandangController
       gaze = rig.getComponent(GazeSource.getTypeName()) as GazeSource
       button = findInteractableByName("MainButton", undefined, true)
-      return !!ctrl && !!gaze && !!button && (ctrl as any).ready === true && (ctrl as any).startPos !== null
+      return !!ctrl && !!gaze && !!button && ctrl.isReady() && ctrl.startPose() !== null
     }, WAIT_MS, () => "Lens not ready")
 
     const ik: IKBodyInteractor = createIKInteractor()

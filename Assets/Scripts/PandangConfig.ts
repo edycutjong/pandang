@@ -58,7 +58,7 @@ export const WARM_BODY = "#FFD7A8" // warm body
 export const BEFORE = "#BFD0F2" // cooled / faded
 export const SEAT = "#A8998A" // darker than the listener ink so the figure separates from its cushion (rubric P1d, F2); still >= #8C7F74
 export const WAITING_OPACITY = 0.6
-export const SEAT_OPACITY = 0.7
+export const SEAT_OPACITY = 0.55 // was 0.7; lower so the figure stands off its cushion (rubric P1d round 3)
 export const SHADES = [0.88, 0.94, 1.0] // facet shade buckets so the facets read on an unlit material
 
 // ---- aim rim (halo around the head, fills with dwell) ----

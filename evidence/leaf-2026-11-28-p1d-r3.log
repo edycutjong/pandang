@@ -1,0 +1,29 @@
+# LEAF run after the seat opacity change (SEAT #A8998A, SEAT_OPACITY 0.55, End dim 0.5), preview, Lens Studio 5.25.0, on top of 33b1065
+# extracted from the Lens Studio log. seat_coverage_pass coverage varies with preview frame rate (here 0.750: a screenshot was taken mid-run; earlier run 0.869) - quote with its log, never as a constant
+[  0.365s]PASSED: start_spawns_arc
+✅ Scenario start_spawns_arc completed successfully.
+[  1.150s]PASSED: model_reference
+✅ Scenario model_reference completed successfully.
+[  0.492s]PASSED: aim_resolver_gaps
+✅ Scenario aim_resolver_gaps completed successfully.
+[  5.536s]PASSED: dwell_lands
+✅ Scenario dwell_lands completed successfully.
+[ 25.455s]PASSED: ignored_seat_cools
+✅ Scenario ignored_seat_cools completed successfully.
+[ 20.170s]PASSED: audio_cues_queue
+✅ Scenario audio_cues_queue completed successfully.
+[  0.434s]PASSED: probe_viewrig_gaze
+✅ Scenario probe_viewrig_gaze completed successfully.
+[  3.178s]PASSED: probe_ik_head
+✅ Scenario probe_ik_head completed successfully.
+[  1.331s]PASSED: number_on_arc_centre
+✅ Scenario number_on_arc_centre completed successfully.
+[  2.323s]PASSED: probe_number_size
+✅ Scenario probe_number_size completed successfully.
+PANDANG_TEST seat_coverage_fail_reset OK coverage=0.470 number=47% T=61.622 looks=33
+[ 62.132s]PASSED: seat_coverage_fail_reset
+✅ Scenario seat_coverage_fail_reset completed successfully.
+PANDANG_TEST seat_coverage_pass OK coverage=0.750 number=75% T=91.063 looks=41
+[ 91.449s]PASSED: seat_coverage_pass
+✅ Scenario seat_coverage_pass completed successfully.
+Verdict: 12 PASSED, 0 FAILED

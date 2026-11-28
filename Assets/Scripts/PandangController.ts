@@ -5,14 +5,15 @@
 // Inputs (optional, discovered by name if not wired): gaze (ViewRig), seatArc (SeatArc), button (MainButton),
 // debrief (CoverageNumber).
 // Must not: draw anything itself or hold attention rules (AttentionModel owns them).
-// Hooks for later turns: onChime(i) (spatial chime), onPass() (applause).
+// Sound: AudioCues (spatial chime per seat through a FIFO, applause on a pass); readable via audio() for LEAF.
 
 import {AttentionModel, DebriefResult} from "./AttentionModel"
+import {AudioCues} from "./AudioCues"
 import {resolveAim} from "./AimResolver"
 import {DebriefUI} from "./DebriefUI"
 import {GazeSource} from "./GazeSource"
 import {MainButtonUI} from "./MainButtonUI"
-import {ANIM_DT_MAX_S, BUTTON_DIST_CM, BUTTON_DROP_CM, LABELS, LOG_TAG, SEATS} from "./PandangConfig"
+import {ANIM_DT_MAX_S, BUTTON_DIST_CM, BUTTON_DROP_CM, CHEER_STAGGER_S, LABELS, LOG_TAG, SEATS} from "./PandangConfig"
 import {SeatArc} from "./SeatArc"
 
 export type Phase = "idle" | "running" | "debrief"
@@ -45,6 +46,7 @@ export class PandangController extends BaseScriptComponent {
   @ui.group_end
 
   private model = new AttentionModel(SEATS)
+  private cues = new AudioCues()
   private _phase: Phase = "idle"
   private runStart = 0
   private lastRunT = 0
@@ -94,6 +96,10 @@ export class PandangController extends BaseScriptComponent {
     return this.model
   }
 
+  audio(): AudioCues {
+    return this.cues
+  }
+
   lastDebrief(): DebriefResult | null {
     return this.lastResult
   }
@@ -109,6 +115,9 @@ export class PandangController extends BaseScriptComponent {
     const again = this._phase === "debrief"
     this.capturePose()
     this.seatArc.spawn(this.startPos, this.startYaw)
+    const seats: SceneObject[] = []
+    for (let i = 0; i < this.seatArc.count(); i++) seats.push(this.seatArc.seat(i))
+    this.cues.attach(seats, this.seatArc.getSceneObject()) // sources once; counters and queue reset every run
     this.debrief.hide()
     for (let i = 0; i < this.seatArc.count(); i++) {
       const v = this.seatArc.listener(i)
@@ -141,6 +150,7 @@ export class PandangController extends BaseScriptComponent {
       if (!res.pass && res.dim[i]) v.pulseOnce()
     }
     if (res.pass) this.onPass()
+    else this.cues.endRun()
     this.button.setLabel(LABELS.again)
     this.button.setDimmed(false)
     print(
@@ -173,6 +183,7 @@ export class PandangController extends BaseScriptComponent {
       print(LOG_TAG + " faded " + i + " t=" + r2(t) + " chimes=" + this.model.chimes(i))
       this.onChime(i)
     }
+    this.cues.update(t)
     const animDt = Math.min(ANIM_DT_MAX_S, Math.max(0, getDeltaTime()))
     const target = this.model.dwellTarget()
     for (let i = 0; i < this.seatArc.count(); i++) {
@@ -183,11 +194,20 @@ export class PandangController extends BaseScriptComponent {
     }
   }
 
-  /** Hook: a listener entered faded (one spatial chime from its seat, added in a later turn). */
-  protected onChime(_i: number): void {}
+  /** A listener entered faded: one spatial chime from its seat (queued, so a whole side fading is a soft run). */
+  protected onChime(i: number): void {
+    this.cues.chime(i)
+  }
 
-  /** Hook: coverage passed (applause, added in a later turn). */
-  protected onPass(): void {}
+  /** Coverage passed: the audience applauds once and every listener cheers, seat by seat. */
+  protected onPass(): void {
+    this.cues.applause()
+    for (let i = 0; i < this.seatArc.count(); i++) {
+      const v = this.seatArc.listener(i)
+      if (v) v.cheer(i * CHEER_STAGGER_S)
+    }
+    print(LOG_TAG + " applause count=" + this.cues.applauseCount)
+  }
 
   private capturePose(): void {
     if (this.startPos) return

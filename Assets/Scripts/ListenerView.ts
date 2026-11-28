@@ -23,6 +23,10 @@ import {
   NOD_DOWN_S,
   NOD_UP_S,
   PULSE_PEAK_OPACITY,
+  CHEER_BOBS,
+  CHEER_DEG,
+  CHEER_LIFT_CM,
+  CHEER_S,
   PULSE_S,
   PULSE_SCALE,
   RIM_CENTER_Y_CM,
@@ -73,6 +77,7 @@ export class ListenerView extends BaseScriptComponent {
   opacity = WAITING_OPACITY
   nodCount = 0
   pulseCount = 0
+  cheerCount = 0
   index = -1
 
   private built = false
@@ -95,6 +100,8 @@ export class ListenerView extends BaseScriptComponent {
   private warmBlend = 0 // 0 = never-contacted look, 1 = contacted look (blooms over BLOOM_S)
   private nodT = -1 // seconds since the nod started, -1 = idle
   private pulseT = -1
+  private cheerT = 0 // seconds into the cheer (negative = staggered delay)
+  private cheering = false
   private debriefGlow = -1 // >= 0 while showing the debrief glow
 
   /** Build the meshes under this SceneObject (Listener_i). Idempotent. */
@@ -144,6 +151,10 @@ export class ListenerView extends BaseScriptComponent {
     this.debriefGlow = -1
     this.nodT = -1
     this.pulseT = -1
+    this.cheering = false
+    this.nodCount = 0
+    this.pulseCount = 0
+    this.cheerCount = 0
     this.aimed = false
     this.aimProgress = 0
     this.visualState = "waiting"
@@ -213,6 +224,13 @@ export class ListenerView extends BaseScriptComponent {
     this.pulseT = 0
   }
 
+  /** Applause (passed debrief): CHEER_BOBS quick head bobs with a small lift, starting after delayS (staggered seats). */
+  cheer(delayS: number): void {
+    this.cheerCount++
+    this.cheerT = -Math.max(0, delayS)
+    this.cheering = true
+  }
+
   // ---------------- internals ----------------
 
   private animate(dt: number): void {
@@ -229,8 +247,21 @@ export class ListenerView extends BaseScriptComponent {
       else if (this.nodT < NOD_DOWN_S + NOD_UP_S) nod = NOD_DEG * (1 - easeInOut((this.nodT - NOD_DOWN_S) / NOD_UP_S))
       else this.nodT = -1
     }
+    // cheer: CHEER_BOBS quick bobs over CHEER_S, enveloped so it starts and ends at rest
+    let cheerLift = 0
+    if (this.cheering) {
+      this.cheerT += dt
+      if (this.cheerT >= CHEER_S) this.cheering = false
+      else if (this.cheerT > 0) {
+        const p = this.cheerT / CHEER_S
+        const env = Math.sin(p * Math.PI)
+        const bob = Math.abs(Math.sin(p * Math.PI * CHEER_BOBS))
+        nod += CHEER_DEG * bob * env
+        cheerLift = CHEER_LIFT_CM * bob * env
+      }
+    }
     const ht = this.headPivot.getTransform()
-    ht.setLocalPosition(new vec3(0, NECK_Y_CM + this.lift, 0))
+    ht.setLocalPosition(new vec3(0, NECK_Y_CM + this.lift + cheerLift, 0))
     ht.setLocalRotation(quat.angleAxis(nod * RAD, vec3.right()))
     // pulse
     if (this.pulseT >= 0) {

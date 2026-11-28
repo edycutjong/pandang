@@ -95,6 +95,11 @@ export class SeatArc extends BaseScriptComponent {
     return this.listeners.length
   }
 
+  /** The cushion seat SceneObject of listener i (the chime plays from here). */
+  seat(i: number): SceneObject | null {
+    return i >= 0 && i < this.seats.length ? this.seats[i] : null
+  }
+
   listener(i: number): ListenerView | null {
     return this.listeners[i] || null
   }

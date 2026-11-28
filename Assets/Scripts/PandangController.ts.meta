@@ -55,6 +55,6 @@
     - '// @ui {"widget":"group_start", "label":"References"}'
     - '// @input AssignableType_1 gaze {"hint":"GazeSource on ViewRig (found by name if empty)"}'
     - '// @input AssignableType_2 seatArc {"hint":"SeatArc on SeatArc (found by name if empty)"}'
-    - '// @input AssignableType_3 button {"hint":"MainButtonView on MainButton (found by name if empty)"}'
-    - '// @input AssignableType_4 debrief {"hint":"DebriefView on CoverageNumber (found by name if empty)"}'
+    - '// @input AssignableType_3 button {"hint":"MainButtonUI on MainButton (found by name if empty)"}'
+    - '// @input AssignableType_4 debrief {"hint":"DebriefUI on CoverageNumber (found by name if empty)"}'
     - '// @ui {"widget":"group_end"}'

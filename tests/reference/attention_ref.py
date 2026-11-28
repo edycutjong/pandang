@@ -105,7 +105,7 @@ def build_live():
 # Natural-pace sweeps. NOT LEAF fixtures (the 15 SCENARIOS above stay the fixture set); printed with --pace.
 # They show what the brief's numbers do to an even presenter. "look" = hold per listener; each turn to the next adds 0.4 s.
 PACE = {f"P_round_robin_{look}s_{T}s": (sweep(RR, look, 0.4, float(T)), float(T))
-        for look in (1.8, 2.0, 2.5, 3.0, 4.0) for T in (45, 60, 90)}
+        for look in (1.6, 1.8, 2.0, 2.5, 3.0, 4.0) for T in (30, 45, 60, 90, 120, 180)}
 
 def apply_overrides(argv):
     """--n N --cool S --fade S: rerun every table under a candidate change to the brief's numbers (what-if only)."""
@@ -138,7 +138,7 @@ if __name__ == "__main__":
     apply_overrides(sys.argv)
     if "--pace" in sys.argv:
         PACE = {f"P_round_robin_{look}s_{T}s": (sweep(RR, look, 0.4, float(T)), float(T))
-                for look in (1.8, 2.0, 2.5, 3.0, 4.0) for T in (45, 60, 90)}
+                for look in (1.6, 1.8, 2.0, 2.5, 3.0, 4.0) for T in (30, 45, 60, 90, 120, 180)}
         PACE.update({f"P_ignore_half_{look}s_{T}s": (sweep(LEFT, look, 0.4, float(T)), float(T))
                      for look in (1.8, 3.0) for T in (45, 60)})
         PACE["P_stare_one_60s"] = ([(0.5, 60.0, N // 2 - 1)], 60.0)

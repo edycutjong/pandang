@@ -11,6 +11,7 @@ import {
   BUTTON_DROP_CM,
   BUTTON_H_CM,
   BUTTON_W_CM,
+  CONE_DEG,
   EYE_HEIGHT_CM,
   FIGURE_CM,
   SEATS,
@@ -164,8 +165,9 @@ export function aimResolverRows(): CheckRow[] {
   ]
   rows.push({
     name: "gap width",
-    ok: Math.abs(gap * 2 - 2 * 10 - 4) < 1e-6 || SEATS !== 6,
-    detail: "bearing spacing " + (gap * 2).toFixed(1) + " deg, cones 10 deg, gap " + (gap * 2 - 20).toFixed(1) + " deg"
+    // neighbouring aim cones never overlap (with the brief's 6 seats over 120 deg and a 10 deg cone: a 4.0 deg gap)
+    ok: gap * 2 - 2 * CONE_DEG > 1e-6,
+    detail: "bearing spacing " + (gap * 2).toFixed(1) + " deg, cones " + CONE_DEG + " deg, gap " + (gap * 2 - 2 * CONE_DEG).toFixed(1) + " deg"
   })
   for (const [name, yaw, pitch, want] of cases) {
     const got = resolveAim(EYE, viewDir(yaw, pitch), figs, btn)

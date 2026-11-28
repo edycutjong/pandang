@@ -1,0 +1,31 @@
+# LEAF run, P1d rubric fix (seat #A8998A, End dim 0.5), preview, Lens Studio 5.25.0, base HEAD 6c1a7d7 + uncommitted PandangConfig.ts change
+# extracted from the Lens Studio log; the last 2 seat_coverage_pass lines are a second run (screenshot capture)
+✅ Scenario start_spawns_arc completed successfully.
+[  4.091s]PASSED: model_reference
+✅ Scenario model_reference completed successfully.
+[  0.233s]PASSED: aim_resolver_gaps
+✅ Scenario aim_resolver_gaps completed successfully.
+[  6.030s]PASSED: dwell_lands
+✅ Scenario dwell_lands completed successfully.
+[ 28.705s]PASSED: ignored_seat_cools
+✅ Scenario ignored_seat_cools completed successfully.
+[ 20.174s]PASSED: audio_cues_queue
+✅ Scenario audio_cues_queue completed successfully.
+PANDANG_TEST seat_coverage_pass OK coverage=0.869 number=86% T=91.837 looks=46
+[ 92.437s]PASSED: seat_coverage_pass
+✅ Scenario seat_coverage_pass completed successfully.
+PANDANG_TEST seat_coverage_fail_reset OK coverage=0.467 number=46% T=61.175 looks=32
+[ 62.651s]PASSED: seat_coverage_fail_reset
+✅ Scenario seat_coverage_fail_reset completed successfully.
+[  0.474s]PASSED: probe_viewrig_gaze
+✅ Scenario probe_viewrig_gaze completed successfully.
+[  6.976s]PASSED: probe_ik_head
+✅ Scenario probe_ik_head completed successfully.
+[  4.986s]PASSED: number_on_arc_centre
+✅ Scenario number_on_arc_centre completed successfully.
+[  2.046s]PASSED: probe_number_size
+✅ Scenario probe_number_size completed successfully.
+PANDANG_TEST seat_coverage_pass OK coverage=0.842 number=84% T=90.471 looks=46
+[ 92.228s]PASSED: seat_coverage_pass
+✅ Scenario seat_coverage_pass completed successfully.
+Verdict: 12 PASSED, 0 FAILED (12 distinct scenarios in the list above)

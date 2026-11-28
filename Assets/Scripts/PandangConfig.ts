@@ -33,7 +33,7 @@ export const BUTTON_RIM_CM = 1
 export const BUTTON_CORNER_CM = 2
 export const BUTTON_PLATE_ALPHA = 0.15 // idle plate opacity
 export const BUTTON_PLATE_AIMED_ALPHA = 0.3 // plate opacity while hovered / aimed
-export const BUTTON_DIMMED = 0.35 // whole-button opacity during a run
+export const BUTTON_DIMMED = 0.5 // whole-button opacity during a run (rubric P1d, F3: 0.35 left the End glyph hard to read)
 export const BUTTON_PRESS_S = 0.25 // press highlight duration
 export const BUTTON_PRESS_SCALE = 0.96
 export const LABEL_BOX_W_CM = 26
@@ -56,7 +56,7 @@ export const INK = "#F7EDE0" // waiting listener, button
 export const AFTER = "#FFB861" // warm glow core / head, pass number
 export const WARM_BODY = "#FFD7A8" // warm body
 export const BEFORE = "#BFD0F2" // cooled / faded
-export const SEAT = "#D9C7B5"
+export const SEAT = "#A8998A" // darker than the listener ink so the figure separates from its cushion (rubric P1d, F2); still >= #8C7F74
 export const WAITING_OPACITY = 0.6
 export const SEAT_OPACITY = 0.7
 export const SHADES = [0.88, 0.94, 1.0] // facet shade buckets so the facets read on an unlit material

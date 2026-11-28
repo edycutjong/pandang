@@ -164,6 +164,15 @@ export function prism(fm: FlatMesh, a: vec3, b: vec3, w0: number, h0: number, w1
 
 const UP = new vec3(0, 1, 0)
 const FWD = new vec3(0, 0, 1)
+const TORSO_SIDES = 6
+const TORSO_DEPTH_K = 0.68 // torso cross-section depth / width
+const NECK_TOP_Y_CM = FIGURE_CM - HEAD_D_CM + 0.4
+const NECK_BASE_R_CM = 6.8
+
+/** Where the neck meets the shoulder slope, above the seat top (unscaled by breathing). */
+export const NECK_BASE_Y_CM = NECK_TOP_Y_CM - 3
+/** The neck base ring's nearest distance to the body axis: the flat chest face of the six-sided lathe (r sin 60 x depth). */
+export const NECK_BASE_MIN_R_CM = NECK_BASE_R_CM * Math.sin(Math.PI / 3) * TORSO_DEPTH_K
 
 /**
  * Upper body: a six-sided torso (hips 30 cm, waist, chest, shoulders, neck) with a flat chest face toward the user,
@@ -172,7 +181,7 @@ const FWD = new vec3(0, 0, 1)
  */
 export function buildBody(shoulderK: number = 1): FacetPart[] {
   const fm = new FlatMesh()
-  const neckTop = FIGURE_CM - HEAD_D_CM + 0.4
+  const neckTop = NECK_TOP_Y_CM
   const shoulderY = 41
   const sx = (y: number): number => {
     if (y <= 12) return 1
@@ -180,7 +189,7 @@ export function buildBody(shoulderK: number = 1): FacetPart[] {
     if (y <= 48) return shoulderK
     return 1
   }
-  lathe(fm, [[15, 0.3], [14.2, 12], [16.6, 30], [18, shoulderY], [14, 47.5], [6.8, neckTop - 3], [5.6, neckTop]], 6, 0, sx, 0.68, 0)
+  lathe(fm, [[15, 0.3], [14.2, 12], [16.6, 30], [18, shoulderY], [14, 47.5], [NECK_BASE_R_CM, NECK_BASE_Y_CM], [5.6, neckTop]], TORSO_SIDES, 0, sx, TORSO_DEPTH_K, 0)
   for (const s of [-1, 1]) {
     // upper arm: top buried in the shoulder, elbow at the waist beside the torso (it meets the lap's forearm)
     prism(fm, new vec3(s * (18 * shoulderK - 0.5), shoulderY, -0.5), new vec3(s * 17.8, 15.5, 5.5), 4.4, 4.8, 3.8, 4.2, FWD)

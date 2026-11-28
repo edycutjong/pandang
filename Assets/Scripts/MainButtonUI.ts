@@ -1,7 +1,8 @@
 // MainButtonUI: the one button (Start -> End -> Rehearse again) on the authored `MainButton` object.
 // Owns: the UIKit Button (with its InteractionKit Interactable + collider) on MainButton, the light plate
 // (UIKit RoundedRectangle on the authored MainButtonPlate child, linen at 15 % with a 1 cm linen rim),
-// the Lexend Bold label on MainButtonLabel, hover / press feedback and dimming by opacity.
+// the Lexend Bold label on MainButtonLabel, hover / press feedback and dimming by opacity (during a run the plate drops to
+// BUTTON_DIMMED, the label and rim only to BUTTON_LABEL_RIM_DIMMED, so "End" stays legible without pulling the eyes).
 // Public: setLabel(s), setDimmed(b), label(), onPress (event), confirmPress(), placeAt(pos, rot), buttonRect().
 // The press flash is NOT fired by the trigger: the controller calls confirmPress() only when a press changed the phase,
 // so an ignored press (double-click guard, refused Start) never gets a confirmation.
@@ -16,6 +17,7 @@ import {
   BUTTON_CORNER_CM,
   BUTTON_DIMMED,
   BUTTON_H_CM,
+  BUTTON_LABEL_RIM_DIMMED,
   BUTTON_PLATE_AIMED_ALPHA,
   BUTTON_PLATE_ALPHA,
   BUTTON_PRESS_S,
@@ -127,7 +129,7 @@ export class MainButtonUI extends BaseScriptComponent {
     return this.labelText ? this.labelText.text : this.current
   }
 
-  /** Dimmed during a run (opacity only, never a darker colour); still pressable. */
+  /** Dimmed during a run (opacity only, never a darker colour: plate x BUTTON_DIMMED, label + rim x BUTTON_LABEL_RIM_DIMMED); still pressable. */
   setDimmed(b: boolean): void {
     this.dimmed = b
     this.applyLook()
@@ -176,17 +178,18 @@ export class MainButtonUI extends BaseScriptComponent {
   }
 
   private applyLook(): void {
-    const k = this.dimmed ? BUTTON_DIMMED : 1
+    const plateK = this.dimmed ? BUTTON_DIMMED : 1 // the plate dims fully during a run
+    const lineK = this.dimmed ? BUTTON_LABEL_RIM_DIMMED : 1 // label + rim dim less, so the word and the edge still read
     const ink = rgb(INK)
     const pressing = this.pressT >= 0
     if (this.plate) {
-      const plateA = (this.hovered ? BUTTON_PLATE_AIMED_ALPHA : BUTTON_PLATE_ALPHA) * k
+      const plateA = (this.hovered ? BUTTON_PLATE_AIMED_ALPHA : BUTTON_PLATE_ALPHA) * plateK
       this.plate.backgroundColor = new vec4(ink[0], ink[1], ink[2], plateA)
-      this.plate.borderColor = new vec4(ink[0], ink[1], ink[2], k)
+      this.plate.borderColor = new vec4(ink[0], ink[1], ink[2], lineK)
     }
     if (this.labelText) {
       const c = pressing ? rgb(WARM_BODY) : ink // WARM_BODY reads on the plate; amber was hard to read (P4)
-      this.labelText.textFill.color = new vec4(c[0], c[1], c[2], k)
+      this.labelText.textFill.color = new vec4(c[0], c[1], c[2], lineK)
     }
     const s = pressing ? BUTTON_PRESS_SCALE : 1
     if (this.plateHost) this.plateHost.getTransform().setLocalScale(new vec3(s, s, 1))

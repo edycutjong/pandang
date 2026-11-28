@@ -4,8 +4,8 @@
 // left (the model's last contact with listener 0): "warm" at COOL_START_S - 0.5, "cooling" at COOL_START_S + 0.5,
 // "faded" at FADE_END_S + 0.5; exactly one chime (audio().chimeCount[0] === 1, still 1 at 20 s) and a seat-0 entry
 // in playLog; then a 2.0 s look wins it back ("warm", 2 nods). Also: a never-contacted listener at 11 s after Start
-// is "cooling", its opacity is the waiting->faded ramp at 11 s +/- 0.07 (0.54-0.68 with WAITING_OPACITY 0.85; the window
-// was 0.40-0.55 around 0.47 with the old 0.6), and its colour is the pale never-contacted mix (WAITING_INK -> BEFORE),
+// is "cooling", its opacity is the waiting->faded ramp at 11 s +/- 0.07 (0.60-0.74 with WAITING_OPACITY 0.95; 0.54-0.68
+// with 0.85; the window was 0.40-0.55 around 0.47 with the old 0.6), and its colour is the pale never-contacted mix (WAITING_INK -> BEFORE),
 // not amber.
 // States are sampled by the per-frame recorder on the model clock of the step that rendered them; every frame of the
 // ignored stretch is also checked against the age rule. A stall that jumps past a window restarts the run (logged).

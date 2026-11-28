@@ -1,8 +1,10 @@
 // ListenerView: the look of one seated listener (Listener_i), created at runtime by SeatArc.
 // Owns: the faceted figure (ListenerUpper_i lean/turn pivot -> ListenerBody_i torso + upper arms (breathes),
 // ListenerHead_i (nod / look-away pivot), ListenerGlow_i chest gem; ListenerLap_i thighs, shins, feet, forearms, hands),
-// the aim rim + contact burst ring, colour + opacity per state for every part and for its seat, head lift, nod (with an
-// upper-body lean), idle breathing, the ignored slump (posture), the first-Start reveal, debrief glow, dim-seat pulse.
+// the aim rim + contact burst ring, colour + opacity per state for every part and for its seat (the seat's opacity and
+// colour follow the listener's fade: SEAT -> SEAT_COLD), head lift, nod (with an upper-body lean), idle breathing, the ignored
+// slump (posture), the head-clearance lift (a tilted head never sinks into the torso), the first-Start reveal, debrief glow,
+// dim-seat pulse.
 // Inputs: build(index, unlitMaterial, seatMaterials, seatObject) once, then render(...) every frame from the controller.
 // Readable for tests: aimProgress, visualState, opacity, nodCount, pulseCount, cheerCount (reset every run).
 // Must not: decide attention state (AttentionModel owns it), read the camera, or move the aim target (aim targets come
@@ -24,6 +26,7 @@ import {
   GLOW_RADIUS_CM,
   GLOW_Y_CM,
   GLOW_Z_CM,
+  HEAD_CLEAR_CM,
   HEAD_D_CM,
   HEAD_LIFT_CM,
   HEAD_LIFT_S,
@@ -53,6 +56,7 @@ import {
   RIM_SEGMENTS,
   RIM_TRACK_ALPHA,
   SEAT,
+  SEAT_COLD,
   SEAT_FADED_OPACITY,
   SEAT_OPACITY,
   SHADES,
@@ -65,7 +69,7 @@ import {
   rgb,
   seatVariation
 } from "./PandangConfig"
-import {FacetPart, Ring, buildBody, buildGlowCore, buildHead, buildLap} from "./FacetMesh"
+import {FacetPart, NECK_BASE_MIN_R_CM, NECK_BASE_Y_CM, Ring, buildBody, buildGlowCore, buildHead, buildLap} from "./FacetMesh"
 import {ListenerState} from "./AttentionModel"
 
 export type VisualState = ListenerState | "debrief"
@@ -84,6 +88,7 @@ const BEFORE_RGB = rgb(BEFORE)
 const WARM_BODY_RGB = rgb(WARM_BODY)
 const AFTER_RGB = rgb(AFTER)
 const SEAT_RGB = rgb(SEAT)
+const SEAT_COLD_RGB = rgb(SEAT_COLD)
 
 function mix(a: number[], b: number[], t: number): number[] {
   return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t]
@@ -137,6 +142,7 @@ export class ListenerView extends BaseScriptComponent {
 
   // per-seat build variation (deterministic)
   private neckY = NECK_Y_CM
+  private headR = HEAD_D_CM / 2
   private postureYawDeg = 0
   private awaySide = 1 // -1 = the outside of the arc is to the listener's local -X (left half of the arc)
 
@@ -149,7 +155,7 @@ export class ListenerView extends BaseScriptComponent {
   private cheerT = 0 // seconds into the cheer (negative = staggered delay)
   private cheering = false
   private debriefGlow = -1 // >= 0 while showing the debrief glow
-  private fadeAmt = 0 // 0..1 how far this listener has faded (drives the seat opacity, breathing amplitude, slump)
+  private fadeAmt = 0 // 0..1 how far this listener has faded (drives the seat opacity + colour, breathing amplitude, slump)
   private slump = 0 // 0..1 posture (follows slumpTarget; eases back over STRAIGHTEN_S)
   private slumpTarget = 0
   private straightenT = -1
@@ -170,6 +176,7 @@ export class ListenerView extends BaseScriptComponent {
     const vary = seatVariation(index)
     this.postureYawDeg = vary.yawDeg
     this.neckY = NECK_Y_CM + HEAD_D_CM * (1 - vary.head) // a larger head sits lower: the head top stays at the same height
+    this.headR = (HEAD_D_CM * vary.head) / 2
     const b = bearingsDeg()[index]
     this.awaySide = b < 0 ? -1 : 1
 
@@ -234,7 +241,7 @@ export class ListenerView extends BaseScriptComponent {
     this.burstT = -1
     if (this.burstObj) this.burstObj.enabled = false
     this.applyFigure(WAITING_INK_RGB, WAITING_INK_RGB, WAITING_OPACITY, false, 0)
-    this.applySeat(SEAT_RGB, this.seatOpacity())
+    this.applySeat(this.seatColour(), this.seatOpacity())
     this.applyScale(1)
   }
 
@@ -249,7 +256,7 @@ export class ListenerView extends BaseScriptComponent {
     this.revealA = 0
     this.revealS = REVEAL_FROM_SCALE
     this.applyFigure(WAITING_INK_RGB, WAITING_INK_RGB, WAITING_OPACITY, false, 0)
-    this.applySeat(SEAT_RGB, this.seatOpacity())
+    this.applySeat(this.seatColour(), this.seatOpacity())
     this.applyScale(1)
   }
 
@@ -275,7 +282,7 @@ export class ListenerView extends BaseScriptComponent {
     this.warmBlend = contacted ? Math.min(1, this.warmBlend + Math.max(0, dtS) / BLOOM_S) : 0
     const fc = 1 - clamp01(warmth) // contacted cooling fraction (warmth is linear in age)
 
-    // never-contacted palette: oat (WAITING_INK) 85 % -> before 30 %, never amber
+    // never-contacted palette: oat (WAITING_INK) 95 % -> before 30 %, never amber
     const waitCol = mix(WAITING_INK_RGB, BEFORE_RGB, fadeNever)
     const waitA = WAITING_OPACITY + (FADED_OPACITY - WAITING_OPACITY) * fadeNever
     // contacted palette: warm body / amber head -> before, opacity 100 % -> 30 %
@@ -290,7 +297,7 @@ export class ListenerView extends BaseScriptComponent {
     this.fadeAmt = fadeNever + (fc - fadeNever) * b
     this.slumpTarget = this.fadeAmt // ignored -> slumps; won back -> straightens (eased in animate)
     this.applyFigure(body, head, a, contacted, b)
-    this.applySeat(SEAT_RGB, this.seatOpacity())
+    this.applySeat(this.seatColour(), this.seatOpacity())
     this.visualState = state
   }
 
@@ -315,7 +322,7 @@ export class ListenerView extends BaseScriptComponent {
     this.fadeAmt = 1 - gg
     const a = GLOW_MIN_OPACITY + (1 - GLOW_MIN_OPACITY) * gg
     this.applyFigure(mix(BEFORE_RGB, WARM_BODY_RGB, gg), mix(BEFORE_RGB, AFTER_RGB, gg), a, true, gg)
-    this.applySeat(SEAT_RGB, this.seatOpacity())
+    this.applySeat(this.seatColour(), this.seatOpacity())
     this.setAim(null)
   }
 
@@ -405,13 +412,13 @@ export class ListenerView extends BaseScriptComponent {
     this.glowObj.getTransform().setLocalPosition(new vec3(0, GLOW_Y_CM * breath, GLOW_Z_CM))
     // head: rides the breath; looks away (outside of the arc) and down while ignored; nods / cheers on top
     const ht = this.headPivot.getTransform()
-    ht.setLocalPosition(new vec3(0, this.neckY + HEAD_CENTRE_Y_CM * (breath - 1) + this.lift + cheerLift, 0))
     const yaw = this.awaySide * LOOK_AWAY_DEG * this.slump
     const pitch = LOOK_DOWN_DEG * this.slump + NOD_DEG * nodK + cheerPitch
     const roll = -this.awaySide * LOOK_AWAY_ROLL_DEG * this.slump // about local +Z: the head top tips toward the outside
-    ht.setLocalRotation(
-      quat.angleAxis(yaw * RAD, vec3.up()).multiply(quat.angleAxis(pitch * RAD, vec3.right())).multiply(quat.angleAxis(roll * RAD, vec3.forward()))
-    )
+    const q = quat.angleAxis(yaw * RAD, vec3.up()).multiply(quat.angleAxis(pitch * RAD, vec3.right())).multiply(quat.angleAxis(roll * RAD, vec3.forward()))
+    const pivotY = this.neckY + HEAD_CENTRE_Y_CM * (breath - 1) + this.lift + cheerLift
+    ht.setLocalPosition(new vec3(0, pivotY + this.headClearLift(q, pivotY, breath), 0))
+    ht.setLocalRotation(q)
 
     // contact burst: the full ring scales out and fades
     if (this.burstT >= 0) {
@@ -435,7 +442,7 @@ export class ListenerView extends BaseScriptComponent {
       if (p >= 1) {
         this.pulseT = -1
         if (this.debriefGlow >= 0) this.showGlow(this.debriefGlow)
-        this.applySeat(SEAT_RGB, this.seatOpacity())
+        this.applySeat(this.seatColour(), this.seatOpacity())
       } else {
         const w = Math.sin(p * Math.PI) // 0 -> 1 -> 0
         pulseS = 1 + (PULSE_SCALE - 1) * w
@@ -447,10 +454,30 @@ export class ListenerView extends BaseScriptComponent {
           if (this.headMats[i]) this.setColor(this.headMats[i], col.map((c) => c * SHADES[i]), a)
         }
         const seatA = this.seatOpacity()
-        this.applySeat(mix(SEAT_RGB, BEFORE_RGB, w), seatA + (PULSE_PEAK_OPACITY - seatA) * w)
+        this.applySeat(mix(this.seatColour(), BEFORE_RGB, w), seatA + (PULSE_PEAK_OPACITY - seatA) * w)
       }
     }
     this.applyScale(pulseS)
+  }
+
+  /**
+   * Head-clearance lift (cm): the head pivots at its bottom, so a tilt swings the sphere's underside down toward the
+   * shoulder slope. Lift the pivot just enough that the sphere (radius headR, centre pivot + headR * up) stays HEAD_CLEAR_CM
+   * above the neck base ring (height NECK_BASE_Y_CM * breath, every point at least NECK_BASE_MIN_R_CM from the axis).
+   * Zero when upright; the neck itself sits inside the head by design. Cosmetic: the aim target never moves.
+   */
+  private headClearLift(q: quat, pivotY: number, breath: number): number {
+    const r = this.headR
+    const up = q.multiplyVec3(vec3.up())
+    const h = r * Math.sqrt(up.x * up.x + up.z * up.z) // horizontal offset of the head centre from the body axis
+    const dh = Math.max(0, NECK_BASE_MIN_R_CM - h) // nearest horizontal distance from the centre to the ring (conservative)
+    const need = NECK_BASE_Y_CM * breath + Math.sqrt(Math.max(0, r * r - dh * dh)) + HEAD_CLEAR_CM
+    return Math.max(0, need - (pivotY + r * up.y))
+  }
+
+  /** Seat colour: SEAT -> SEAT_COLD by the listener's fade (recovers on win back; Rehearse again resets fadeAmt to 0). */
+  private seatColour(): number[] {
+    return mix(SEAT_RGB, SEAT_COLD_RGB, clamp01(this.fadeAmt))
   }
 
   /** Seat opacity: follows the listener's fade (SEAT_OPACITY -> SEAT_FADED_OPACITY), times the reveal. */

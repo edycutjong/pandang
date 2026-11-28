@@ -33,13 +33,14 @@ export const BUTTON_RIM_CM = 1
 export const BUTTON_CORNER_CM = 2
 export const BUTTON_PLATE_ALPHA = 0.15 // idle plate opacity
 export const BUTTON_PLATE_AIMED_ALPHA = 0.3 // plate opacity while hovered / aimed
-export const BUTTON_DIMMED = 0.5 // whole-button opacity during a run (rubric P1d, F3: 0.35 left the End glyph hard to read)
+export const BUTTON_DIMMED = 0.5 // plate opacity multiplier during a run (rubric P1d, F3: 0.35 left the End glyph hard to read)
+export const BUTTON_LABEL_RIM_DIMMED = 0.7 // label + rim opacity during a run: "End" reads on the dark room while the plate stays at BUTTON_DIMMED (P4 r2)
 export const BUTTON_PRESS_S = 0.25 // press highlight duration
 export const MIN_PHASE_S = 1.0 // a press this soon after Start / End / Rehearse again is ignored (a double click never ends a run at 0%)
 export const BUTTON_PRESS_SCALE = 0.96
 export const LABEL_BOX_W_CM = 26
 export const LABEL_BOX_H_CM = 11
-export const LABEL_EM_CM = 4 // label em height at 1 m
+export const LABEL_EM_CM = 5 // label em height at 1 m (was 4; "Rehearse again" still fits the 26 cm label box on the 30 cm plate, measured turn 09)
 export const LABELS = {start: "Start", end: "End", again: "Rehearse again"}
 
 // ---- the coverage number ----
@@ -54,15 +55,16 @@ export const NUMBER_TEXT_SIZE = 100 // the number is drawn at this size and scal
 
 // ---- palette (the display is additive: black is transparent; every base colour >= #8C7F74) ----
 export const INK = "#F7EDE0" // button face + label, aim rim
-export const WAITING_INK = "#EBD9C4" // oat: a waiting listener reads warm and solid, not ghostly (was INK at 60 %)
+export const WAITING_INK = "#E9D3B8" // warmer oat: a waiting listener reads warm and solid, not ghostly (was #EBD9C4; INK at 60 % before P4)
 export const AFTER = "#FFB861" // warm glow core / head, pass number
 export const WARM_BODY = "#FFD7A8" // warm body
 export const BEFORE = "#BFD0F2" // cooled / faded
 export const SEAT = "#A8998A" // darker than the listener ink so the figure separates from its cushion (rubric P1d, F2); still >= #8C7F74
-export const WAITING_OPACITY = 0.85 // waiting listener: dense enough that the room does not show through (was 0.6)
+export const SEAT_COLD = "#A9B3C9" // cold blue-grey: the seat lerps SEAT -> SEAT_COLD by its listener's fade (every channel >= SEAT, so never darker)
+export const WAITING_OPACITY = 0.95 // waiting listener: solid, the room does not show through (was 0.85; 0.6 before P4)
 export const SEAT_OPACITY = 0.55 // was 0.7; lower so the figure stands off its cushion (rubric P1d round 3)
 export const SEAT_FADED_OPACITY = 0.3 // the seat fades with its listener (same fade amount), so a faded figure is never dimmer than its cushion
-export const SHADES = [0.84, 0.92, 1.0] // facet shade buckets so the facets read on an unlit material (darkest SEAT facet = #8D8174, still >= #8C7F74)
+export const SHADES = [0.84, 0.92, 1.0] // facet shade buckets so the facets read on an unlit material (darkest SEAT facet = #8D8174, still >= #8C7F74; darkest SEAT_COLD facet = #8E96A9)
 
 // ---- aim rim (halo around the head, fills with dwell) ----
 export const RIM_OUTER_CM = 30
@@ -82,10 +84,11 @@ export const NOD_DOWN_S = 0.22 // nod: down
 export const NOD_UP_S = 0.38 // nod: back up, ease-out-back
 export const NOD_OVERSHOOT = 1.3 // ease-out-back constant on the way up: ~6 % past upright, then settles
 export const STRAIGHTEN_S = 0.4 // a slumped listener won back straightens over this, then nods
-export const SLUMP_DEG = 8 // ignored: torso leans forward up to this as warmth drops (COOL_START_S -> FADE_END_S)
+export const SLUMP_DEG = 12 // ignored: torso leans forward up to this as warmth drops (COOL_START_S -> FADE_END_S) (was 8: read upright from the front)
 export const LOOK_AWAY_DEG = 15 // ignored: head turns away from the user, toward the outside of the arc
-export const LOOK_DOWN_DEG = 6 // ignored: head drops this much
-export const LOOK_AWAY_ROLL_DEG = 7 // ignored: head also tilts toward the outside, because a 15 deg turn of a faceless head does not read from the front (P4 addition beyond the design note; 0 = the note alone)
+export const LOOK_DOWN_DEG = 12 // ignored: head drops this much (was 6)
+export const LOOK_AWAY_ROLL_DEG = 12 // ignored: head also tilts toward the outside, because a 15 deg turn of a faceless head does not read from the front (was 7)
+export const HEAD_CLEAR_CM = 0.3 // the tilted head (look-down, roll, nod, cheer) is lifted just enough to keep this gap above the shoulder slope: it never sinks into the torso
 export const BREATH_AMP = 0.012 // idle breathing: torso Y-scale 1 + amp * sin(2 pi t / period + seat * phase); head rides it (~0.8 cm)
 export const BREATH_PERIOD_S = 3.6
 export const BREATH_PHASE_RAD = 1.1 // per-seat phase step, so the audience never breathes in unison

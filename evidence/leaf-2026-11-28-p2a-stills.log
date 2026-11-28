@@ -1,0 +1,119 @@
+# LEAF seat_coverage_pass run used for the P2a gallery stills, preview (Preview 1, Interactive, Evening Room), Lens Studio 5.25.0, HEAD 542db2d.
+# Frames captured with the Lens Studio MCP panel screenshot during and after this run; the gaze is the scenario turning the camera's ViewRig (no test-aim override; PandangLive.ts asserts it off), not a human head.
+# Extracted from the Lens Studio log (23:51:28-23:53:00 local, from the RUNS line of the run that produced the stills; an earlier cancelled attempt is excluded): one line per lens print, Lens Studio worker prefix trimmed. Live coverage varies run to run - quote it with this log.
+# Capture poses (MCP MovePreviewCamera, Preview 1): start pose (0, -17.4, 0) rotation (346.5, 0, 0); debrief overview at (0, -17.4, 430) = the preview camera stepped straight back 4.3 m (430 cm); (0, -17.4, 756) = 7.56 m left the Evening Room shell (magenta void) and was discarded.
+I 23:51:28.590 [ScenarioManager] [  0.001s]RUNS: seat_coverage_pass with args: []
+I 23:51:28.590 [ScenarioManager] [  0.001s]Running with runner config: {"__leaf__log_level":"INFO","__leaf__timeout_secs":"600","__leaf__diagnostic_policy":"fallback","__leaf__diagnostic_report_duration_ms":"-1","__leaf__disable_user_input":"true"}
+I 23:51:29.032 [Assets/Scripts/SeatArc.ts:108] PANDANG arc spawned seats=6 radius=250 yaw=0 bearings=-60,-36,-12,12,36,60
+I 23:51:29.038 [Assets/Scripts/PandangController.ts:178] PANDANG phase running (Start)
+I 23:51:30.771 [Assets/Scripts/PandangController.ts:225] PANDANG landed 0 t=1.74 frame_t=1.75 nods=1
+I 23:51:31.080 [Assets/Tests/PandangLive.ts:120] PANDANG_TEST seat_coverage_pass look 1 seat=0 on=0.207 landed=1.742 off=2.059 dwell_offset=1.535
+I 23:51:32.614 [Assets/Scripts/PandangController.ts:225] PANDANG landed 1 t=3.58 frame_t=3.59 nods=1
+I 23:51:32.926 [Assets/Tests/PandangLive.ts:120] PANDANG_TEST seat_coverage_pass look 2 seat=1 on=2.059 landed=3.585 off=3.905 dwell_offset=1.526
+I 23:51:34.479 [Assets/Scripts/PandangController.ts:225] PANDANG landed 2 t=5.45 frame_t=5.46 nods=1
+I 23:51:34.772 [Assets/Tests/PandangLive.ts:120] PANDANG_TEST seat_coverage_pass look 3 seat=2 on=3.905 landed=5.448 off=5.751 dwell_offset=1.543
+I 23:51:36.307 [Assets/Scripts/PandangController.ts:225] PANDANG landed 3 t=7.27 frame_t=7.29 nods=1
+I 23:51:36.598 [Assets/Tests/PandangLive.ts:120] PANDANG_TEST seat_coverage_pass look 4 seat=3 on=5.751 landed=7.270 off=7.577 dwell_offset=1.519
+I 23:51:38.145 [Assets/Scripts/PandangController.ts:225] PANDANG landed 4 t=9.12 frame_t=9.12 nods=1
+I 23:51:38.449 [Assets/Tests/PandangLive.ts:120] PANDANG_TEST seat_coverage_pass look 5 seat=4 on=7.577 landed=9.116 off=9.428 dwell_offset=1.540
+I 23:51:39.979 [Assets/Scripts/PandangController.ts:225] PANDANG landed 5 t=10.96 frame_t=10.96 nods=1
+I 23:51:40.277 [Assets/Tests/PandangLive.ts:120] PANDANG_TEST seat_coverage_pass look 6 seat=5 on=9.428 landed=10.955 off=11.256 dwell_offset=1.527
+I 23:51:41.793 [Assets/Scripts/PandangController.ts:225] PANDANG landed 0 t=12.77 frame_t=12.77 nods=2
+I 23:51:42.113 [Assets/Tests/PandangLive.ts:120] PANDANG_TEST seat_coverage_pass look 7 seat=0 on=11.256 landed=12.772 off=13.092 dwell_offset=1.516
+I 23:51:43.650 [Assets/Scripts/PandangController.ts:225] PANDANG landed 1 t=14.62 frame_t=14.63 nods=2
+I 23:51:43.965 [Assets/Tests/PandangLive.ts:120] PANDANG_TEST seat_coverage_pass look 8 seat=1 on=13.092 landed=14.623 off=14.944 dwell_offset=1.531
+I 23:51:45.503 [Assets/Scripts/PandangController.ts:225] PANDANG landed 2 t=16.46 frame_t=16.48 nods=2
+I 23:51:45.787 [Assets/Tests/PandangLive.ts:120] PANDANG_TEST seat_coverage_pass look 9 seat=2 on=14.944 landed=16.463 off=16.766 dwell_offset=1.519
+I 23:51:47.324 [Assets/Scripts/PandangController.ts:225] PANDANG landed 3 t=18.30 frame_t=18.30 nods=2
+I 23:51:47.639 [Assets/Tests/PandangLive.ts:120] PANDANG_TEST seat_coverage_pass look 10 seat=3 on=16.766 landed=18.300 off=18.618 dwell_offset=1.534
+I 23:51:49.181 [Assets/Scripts/PandangController.ts:225] PANDANG landed 4 t=20.14 frame_t=20.16 nods=2
+I 23:51:49.482 [Assets/Tests/PandangLive.ts:120] PANDANG_TEST seat_coverage_pass look 11 seat=4 on=18.618 landed=20.135 off=20.461 dwell_offset=1.517
+I 23:51:51.038 [Assets/Scripts/PandangController.ts:225] PANDANG landed 5 t=21.98 frame_t=22.02 nods=2
+I 23:51:51.318 [Assets/Tests/PandangLive.ts:120] PANDANG_TEST seat_coverage_pass look 12 seat=5 on=20.461 landed=21.984 off=22.297 dwell_offset=1.524
+I 23:51:52.864 [Assets/Scripts/PandangController.ts:225] PANDANG landed 0 t=23.82 frame_t=23.84 nods=3
+I 23:51:53.153 [Assets/Tests/PandangLive.ts:120] PANDANG_TEST seat_coverage_pass look 13 seat=0 on=22.297 landed=23.819 off=24.132 dwell_offset=1.523
+I 23:51:54.704 [Assets/Scripts/PandangController.ts:225] PANDANG landed 1 t=25.67 frame_t=25.68 nods=3
+I 23:51:54.994 [Assets/Tests/PandangLive.ts:120] PANDANG_TEST seat_coverage_pass look 14 seat=1 on=24.132 landed=25.667 off=25.973 dwell_offset=1.534
+I 23:51:56.542 [Assets/Scripts/PandangController.ts:225] PANDANG landed 2 t=27.51 frame_t=27.52 nods=3
+I 23:51:56.864 [Assets/Tests/PandangLive.ts:120] PANDANG_TEST seat_coverage_pass look 15 seat=2 on=25.973 landed=27.508 off=27.843 dwell_offset=1.535
+I 23:51:58.394 [Assets/Scripts/PandangController.ts:225] PANDANG landed 3 t=29.37 frame_t=29.37 nods=3
+I 23:51:58.699 [Assets/Tests/PandangLive.ts:120] PANDANG_TEST seat_coverage_pass look 16 seat=3 on=27.843 landed=29.368 off=29.678 dwell_offset=1.525
+I 23:52:00.233 [Assets/Scripts/PandangController.ts:225] PANDANG landed 4 t=31.20 frame_t=31.21 nods=3
+I 23:52:00.541 [Assets/Tests/PandangLive.ts:120] PANDANG_TEST seat_coverage_pass look 17 seat=4 on=29.678 landed=31.201 off=31.519 dwell_offset=1.523
+I 23:52:02.072 [Assets/Scripts/PandangController.ts:225] PANDANG landed 5 t=33.04 frame_t=33.05 nods=3
+I 23:52:02.378 [Assets/Tests/PandangLive.ts:120] PANDANG_TEST seat_coverage_pass look 18 seat=5 on=31.519 landed=33.038 off=33.356 dwell_offset=1.519
+I 23:52:03.959 [Assets/Scripts/PandangController.ts:225] PANDANG landed 0 t=34.89 frame_t=34.94 nods=4
+I 23:52:04.237 [Assets/Tests/PandangLive.ts:120] PANDANG_TEST seat_coverage_pass look 19 seat=0 on=33.356 landed=34.891 off=35.216 dwell_offset=1.534
+I 23:52:05.779 [Assets/Scripts/PandangController.ts:225] PANDANG landed 1 t=36.74 frame_t=36.76 nods=4
+I 23:52:06.071 [Assets/Tests/PandangLive.ts:120] PANDANG_TEST seat_coverage_pass look 20 seat=1 on=35.216 landed=36.736 off=37.050 dwell_offset=1.520
+I 23:52:07.600 [Assets/Scripts/PandangController.ts:225] PANDANG landed 2 t=38.58 frame_t=38.58 nods=4
+I 23:52:07.907 [Assets/Tests/PandangLive.ts:120] PANDANG_TEST seat_coverage_pass look 21 seat=2 on=37.050 landed=38.578 off=38.886 dwell_offset=1.528
+I 23:52:09.450 [Assets/Scripts/PandangController.ts:225] PANDANG landed 3 t=40.43 frame_t=40.43 nods=4
+I 23:52:09.769 [Assets/Tests/PandangLive.ts:120] PANDANG_TEST seat_coverage_pass look 22 seat=3 on=38.886 landed=40.426 off=40.748 dwell_offset=1.540
+I 23:52:11.319 [Assets/Scripts/PandangController.ts:225] PANDANG landed 4 t=42.29 frame_t=42.30 nods=4
+I 23:52:11.635 [Assets/Tests/PandangLive.ts:120] PANDANG_TEST seat_coverage_pass look 23 seat=4 on=40.748 landed=42.287 off=42.614 dwell_offset=1.539
+I 23:52:13.176 [Assets/Scripts/PandangController.ts:225] PANDANG landed 5 t=44.13 frame_t=44.15 nods=4
+I 23:52:13.458 [Assets/Tests/PandangLive.ts:120] PANDANG_TEST seat_coverage_pass look 24 seat=5 on=42.614 landed=44.130 off=44.437 dwell_offset=1.516
+I 23:52:14.985 [Assets/Scripts/PandangController.ts:225] PANDANG landed 0 t=45.95 frame_t=45.96 nods=5
+I 23:52:15.304 [Assets/Tests/PandangLive.ts:120] PANDANG_TEST seat_coverage_pass look 25 seat=0 on=44.437 landed=45.951 off=46.283 dwell_offset=1.514
+I 23:52:16.826 [Assets/Scripts/PandangController.ts:225] PANDANG landed 1 t=47.80 frame_t=47.80 nods=5
+I 23:52:17.125 [Assets/Tests/PandangLive.ts:120] PANDANG_TEST seat_coverage_pass look 26 seat=1 on=46.283 landed=47.799 off=48.104 dwell_offset=1.517
+I 23:52:18.657 [Assets/Scripts/PandangController.ts:225] PANDANG landed 2 t=49.63 frame_t=49.64 nods=5
+I 23:52:18.970 [Assets/Tests/PandangLive.ts:120] PANDANG_TEST seat_coverage_pass look 27 seat=2 on=48.104 landed=49.627 off=49.949 dwell_offset=1.523
+I 23:52:20.506 [Assets/Scripts/PandangController.ts:225] PANDANG landed 3 t=51.46 frame_t=51.48 nods=5
+I 23:52:20.792 [Assets/Tests/PandangLive.ts:120] PANDANG_TEST seat_coverage_pass look 28 seat=3 on=49.949 landed=51.463 off=51.771 dwell_offset=1.514
+I 23:52:22.330 [Assets/Scripts/PandangController.ts:225] PANDANG landed 4 t=53.31 frame_t=53.31 nods=5
+I 23:52:22.645 [Assets/Tests/PandangLive.ts:120] PANDANG_TEST seat_coverage_pass look 29 seat=4 on=51.771 landed=53.308 off=53.624 dwell_offset=1.537
+I 23:52:24.165 [Assets/Scripts/PandangController.ts:225] PANDANG landed 5 t=55.14 frame_t=55.14 nods=5
+I 23:52:24.478 [Assets/Tests/PandangLive.ts:120] PANDANG_TEST seat_coverage_pass look 30 seat=5 on=53.624 landed=55.143 off=55.456 dwell_offset=1.519
+I 23:52:26.016 [Assets/Scripts/PandangController.ts:225] PANDANG landed 0 t=56.98 frame_t=56.99 nods=6
+I 23:52:26.306 [Assets/Tests/PandangLive.ts:120] PANDANG_TEST seat_coverage_pass look 31 seat=0 on=55.456 landed=56.975 off=57.284 dwell_offset=1.519
+I 23:52:27.844 [Assets/Scripts/PandangController.ts:225] PANDANG landed 1 t=58.80 frame_t=58.82 nods=6
+I 23:52:28.130 [Assets/Tests/PandangLive.ts:120] PANDANG_TEST seat_coverage_pass look 32 seat=1 on=57.284 landed=58.803 off=59.109 dwell_offset=1.519
+I 23:52:29.673 [Assets/Scripts/PandangController.ts:225] PANDANG landed 2 t=60.64 frame_t=60.65 nods=6
+I 23:52:29.975 [Assets/Tests/PandangLive.ts:120] PANDANG_TEST seat_coverage_pass look 33 seat=2 on=59.109 landed=60.639 off=60.954 dwell_offset=1.530
+I 23:52:31.505 [Assets/Scripts/PandangController.ts:225] PANDANG landed 3 t=62.47 frame_t=62.48 nods=6
+I 23:52:31.815 [Assets/Tests/PandangLive.ts:120] PANDANG_TEST seat_coverage_pass look 34 seat=3 on=60.954 landed=62.471 off=62.794 dwell_offset=1.517
+I 23:52:33.336 [Assets/Scripts/PandangController.ts:225] PANDANG landed 4 t=64.31 frame_t=64.31 nods=6
+I 23:52:33.977 [Assets/Tests/PandangLive.ts:120] PANDANG_TEST seat_coverage_pass look 35 seat=4 on=62.794 landed=64.307 off=64.956 dwell_offset=1.513
+I 23:52:35.521 [Assets/Scripts/PandangController.ts:225] PANDANG landed 5 t=66.49 frame_t=66.50 nods=6
+I 23:52:35.824 [Assets/Tests/PandangLive.ts:120] PANDANG_TEST seat_coverage_pass look 36 seat=5 on=64.956 landed=66.492 off=66.802 dwell_offset=1.537
+I 23:52:37.376 [Assets/Scripts/PandangController.ts:225] PANDANG landed 0 t=68.33 frame_t=68.36 nods=7
+I 23:52:37.656 [Assets/Tests/PandangLive.ts:120] PANDANG_TEST seat_coverage_pass look 37 seat=0 on=66.802 landed=68.333 off=68.635 dwell_offset=1.531
+I 23:52:39.184 [Assets/Scripts/PandangController.ts:225] PANDANG landed 1 t=70.16 frame_t=70.16 nods=7
+I 23:52:39.492 [Assets/Tests/PandangLive.ts:120] PANDANG_TEST seat_coverage_pass look 38 seat=1 on=68.635 landed=70.160 off=70.470 dwell_offset=1.525
+I 23:52:41.054 [Assets/Scripts/PandangController.ts:225] PANDANG landed 2 t=72.01 frame_t=72.03 nods=7
+I 23:52:41.333 [Assets/Tests/PandangLive.ts:120] PANDANG_TEST seat_coverage_pass look 39 seat=2 on=70.470 landed=72.012 off=72.312 dwell_offset=1.541
+I 23:52:42.861 [Assets/Scripts/PandangController.ts:225] PANDANG landed 3 t=73.83 frame_t=73.84 nods=7
+I 23:52:43.174 [Assets/Tests/PandangLive.ts:120] PANDANG_TEST seat_coverage_pass look 40 seat=3 on=72.312 landed=73.833 off=74.153 dwell_offset=1.521
+I 23:52:44.728 [Assets/Scripts/PandangController.ts:225] PANDANG landed 4 t=75.68 frame_t=75.71 nods=7
+I 23:52:45.025 [Assets/Tests/PandangLive.ts:120] PANDANG_TEST seat_coverage_pass look 41 seat=4 on=74.153 landed=75.684 off=76.003 dwell_offset=1.532
+I 23:52:46.560 [Assets/Scripts/PandangController.ts:225] PANDANG landed 5 t=77.52 frame_t=77.54 nods=7
+I 23:52:46.873 [Assets/Tests/PandangLive.ts:120] PANDANG_TEST seat_coverage_pass look 42 seat=5 on=76.003 landed=77.524 off=77.852 dwell_offset=1.521
+I 23:52:48.392 [Assets/Scripts/PandangController.ts:225] PANDANG landed 0 t=79.37 frame_t=79.37 nods=8
+I 23:52:48.714 [Assets/Tests/PandangLive.ts:120] PANDANG_TEST seat_coverage_pass look 43 seat=0 on=77.852 landed=79.371 off=79.693 dwell_offset=1.519
+I 23:52:50.267 [Assets/Scripts/PandangController.ts:225] PANDANG landed 1 t=81.22 frame_t=81.25 nods=8
+I 23:52:50.569 [Assets/Tests/PandangLive.ts:120] PANDANG_TEST seat_coverage_pass look 44 seat=1 on=79.693 landed=81.225 off=81.547 dwell_offset=1.532
+I 23:52:52.096 [Assets/Scripts/PandangController.ts:225] PANDANG landed 2 t=83.07 frame_t=83.08 nods=8
+I 23:52:52.419 [Assets/Tests/PandangLive.ts:120] PANDANG_TEST seat_coverage_pass look 45 seat=2 on=81.547 landed=83.068 off=83.398 dwell_offset=1.520
+I 23:52:53.960 [Assets/Scripts/PandangController.ts:225] PANDANG landed 3 t=84.91 frame_t=84.94 nods=8
+I 23:52:54.257 [Assets/Tests/PandangLive.ts:120] PANDANG_TEST seat_coverage_pass look 46 seat=3 on=83.398 landed=84.913 off=85.236 dwell_offset=1.515
+I 23:52:55.880 [Assets/Scripts/PandangController.ts:225] PANDANG landed 4 t=86.76 frame_t=86.86 nods=8
+I 23:52:56.107 [Assets/Tests/PandangLive.ts:120] PANDANG_TEST seat_coverage_pass look 47 seat=4 on=85.236 landed=86.760 off=87.086 dwell_offset=1.524
+I 23:52:57.637 [Assets/Scripts/PandangController.ts:225] PANDANG landed 5 t=88.61 frame_t=88.62 nods=8
+I 23:52:57.942 [Assets/Tests/PandangLive.ts:120] PANDANG_TEST seat_coverage_pass look 48 seat=5 on=87.086 landed=88.614 off=88.920 dwell_offset=1.528
+I 23:52:59.494 [Assets/Scripts/PandangController.ts:225] PANDANG landed 0 t=90.44 frame_t=90.47 nods=9
+I 23:52:59.774 [Assets/Tests/PandangLive.ts:120] PANDANG_TEST seat_coverage_pass look 49 seat=0 on=88.920 landed=90.439 off=90.753 dwell_offset=1.519
+I 23:52:59.963 [Assets/Scripts/PandangController.ts:254] PANDANG applause count=1
+I 23:52:59.963 [Assets/Scripts/PandangController.ts:200] PANDANG phase debrief (End) T=90.90 coverage=0.89 number=88% pass=true glow=0.93,0.92,0.90,0.88,0.86,0.84
+I 23:53:00.017 [Assets/Tests/PandangLive.ts:120] PANDANG_TEST seat_coverage_pass looks=49 per_seat=9,8,8,8,8,8 end_pressed_from_t=90.753 T=90.902 | frames=3754 dt_mean=0.024 dt_p50=0.022 dt_max=0.379 fps=41.339 order(ctrl_before_recorder/after)=3754/0
+I 23:53:00.017 [Assets/Tests/PandangLive.ts:120] PANDANG_TEST seat_coverage_pass DEBRIEF coverage=0.887 pass=true number=88% glow=0.933,0.917,0.898,0.878,0.859,0.837 applause=1 skipped=0 label=Rehearse again
+I 23:53:00.017 [Assets/Tests/PandangLive.ts:120] PANDANG_TEST seat_coverage_pass seat 0 glow=0.933 displayed=0.933 cheerCount=1 pulseCount=0 visual=debrief
+I 23:53:00.017 [Assets/Tests/PandangLive.ts:120] PANDANG_TEST seat_coverage_pass seat 1 glow=0.917 displayed=0.917 cheerCount=1 pulseCount=0 visual=debrief
+I 23:53:00.017 [Assets/Tests/PandangLive.ts:120] PANDANG_TEST seat_coverage_pass seat 2 glow=0.898 displayed=0.898 cheerCount=1 pulseCount=0 visual=debrief
+I 23:53:00.017 [Assets/Tests/PandangLive.ts:120] PANDANG_TEST seat_coverage_pass seat 3 glow=0.878 displayed=0.878 cheerCount=1 pulseCount=0 visual=debrief
+I 23:53:00.017 [Assets/Tests/PandangLive.ts:120] PANDANG_TEST seat_coverage_pass seat 4 glow=0.859 displayed=0.859 cheerCount=1 pulseCount=0 visual=debrief
+I 23:53:00.017 [Assets/Tests/PandangLive.ts:120] PANDANG_TEST seat_coverage_pass seat 5 glow=0.837 displayed=0.837 cheerCount=1 pulseCount=0 visual=debrief
+I 23:53:00.017 [Assets/Tests/PandangLive.ts:120] PANDANG_TEST seat_coverage_pass OK coverage=0.887 number=88% T=90.902 looks=49
+I 23:53:00.020 [ScenarioManager] [ 91.431s]PASSED: seat_coverage_pass
+I 23:53:00.020 [ScenarioManager] [ 91.431s][seat_coverage_pass] PASSED

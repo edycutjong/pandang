@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Pandang — a held look lands contact with a listener in an arc of seats. Look at someone for a second and a half. They light up and nod.">
+<!-- STORYBOARD (dur 6s — must equal this file's single master dur)
+  0-10%   steady state: velvet plate, three listeners waiting in linen (poster: all visible)
+  10-35%  trigger:      the sightline wedge rises from the speaker to the centre listener; the dwell ring draws for 1.5 s   data-story="beat-2"
+  35-45%  mechanism:    Look at someone for a second and a half. They light up and nod.   data-story="beat-3"
+  45-88%  resolution:   the centre stays warm (residue); the two unlooked listeners cool to pale blue   data-story="beat-4"
+  88-100% breathe + seam fade: everyone returns to waiting by 96%
+-->
+  <style>@media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+    .breath { animation: breath 6s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+    @keyframes breath { 0%, 40% { opacity: 0.0; } 60% { opacity: .55; } 80% { opacity: .3; } 92%, 100% { opacity: 0.0; } }
+  </style>
+  <defs>
+    <radialGradient id="bloomA" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#FFB861" stop-opacity=".55"/><stop offset="60%" stop-color="#FFB861" stop-opacity=".12"/><stop offset="100%" stop-color="#FFB861" stop-opacity="0"/></radialGradient>
+    <linearGradient id="sight" x1="0" y1="1" x2="0" y2="0"><stop offset="0%" stop-color="#FFB861" stop-opacity="0"/><stop offset="100%" stop-color="#FFB861" stop-opacity=".42"/></linearGradient>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="18"/></filter>
+  </defs>
+  <rect x="16" y="16" width="480" height="480" rx="108" fill="#1C1310"/>
+  <rect x="17" y="17" width="478" height="478" rx="107" fill="none" stroke="#4A3A31" stroke-width="2"/>
+  <polygon points="256,500 214,196 298,196" fill="url(#sight)" opacity="0" data-story="beat-2"><animate attributeName="opacity" dur="6s" repeatCount="indefinite" keyTimes="0;0.08;0.12;0.86;0.94;1" values="0;0;1;1;0;0" calcMode="linear"/></polygon>
+  <g transform="translate(46 196) scale(1.22)">
+    
+    <circle cx="50" cy="92" r="70" fill="url(#bloomA)" opacity="0" data-story="beat-4"><animate attributeName="opacity" dur="6s" repeatCount="indefinite" keyTimes="0;0.45;0.6;0.88;0.96;1" values="0;0;0;0;0;0" calcMode="linear"/></circle>
+    <g color="#F7EDE0" opacity="0.8"><animate attributeName="color" dur="6s" repeatCount="indefinite" keyTimes="0;0.45;0.6;0.88;0.96;1" values="#F7EDE0;#F7EDE0;#BFD0F2;#BFD0F2;#F7EDE0;#F7EDE0" calcMode="linear"/><animate attributeName="opacity" dur="6s" repeatCount="indefinite" keyTimes="0;0.45;0.6;0.88;0.96;1" values="0.8;0.8;0.62;0.62;0.8;0.8" calcMode="linear"/>
+      <polygon points="29,60 71,60 89,148 11,148" fill="currentColor"/><polygon points="29,60 43,60 37,148 11,148" fill="#1C1310" opacity=".26"/><polygon points="57,60 71,60 89,148 65,148" fill="#1C1310" opacity=".1"/><g color="#F7EDE0"><animate attributeName="color" dur="6s" repeatCount="indefinite" keyTimes="0;0.45;0.6;0.88;0.96;1" values="#F7EDE0;#F7EDE0;#BFD0F2;#BFD0F2;#F7EDE0;#F7EDE0" calcMode="linear"/><polygon points="40.4,10.9 59.6,10.9 73.1,24.4 73.1,43.6 59.6,57.1 40.4,57.1 26.9,43.6 26.9,24.4" fill="currentColor"/><polygon points="50,34 26.9,43.6 26.9,24.4" fill="#1C1310" opacity=".28"/><polygon points="50,34 40.4,57.1 26.9,43.6" fill="#1C1310" opacity=".2"/><polygon points="50,34 59.6,57.1 40.4,57.1" fill="#1C1310" opacity=".12"/><polygon points="50,34 73.1,43.6 59.6,57.1" fill="#1C1310" opacity=".06"/><polygon points="50,34 26.9,24.4 40.4,10.9" fill="#FFFFFF" opacity=".18"/><polygon points="50,34 40.4,10.9 59.6,10.9" fill="#FFFFFF" opacity=".08"/></g>
+      <polygon points="50,89 57.8,93.5 57.8,102.5 50,107 42.2,102.5 42.2,93.5" fill="#FFB861" opacity=".55"><animate attributeName="opacity" dur="6s" repeatCount="indefinite" keyTimes="0;0.45;0.6;0.88;0.96;1" values="0.55;0.55;0.25;0.25;0.55;0.55" calcMode="linear"/></polygon>
+    </g>
+    
+  </g>
+  <g transform="translate(344 196) scale(1.22)">
+    
+    <circle cx="50" cy="92" r="70" fill="url(#bloomA)" opacity="0" data-story="beat-4"><animate attributeName="opacity" dur="6s" repeatCount="indefinite" keyTimes="0;0.45;0.6;0.88;0.96;1" values="0;0;0;0;0;0" calcMode="linear"/></circle>
+    <g color="#F7EDE0" opacity="0.8"><animate attributeName="color" dur="6s" repeatCount="indefinite" keyTimes="0;0.45;0.6;0.88;0.96;1" values="#F7EDE0;#F7EDE0;#BFD0F2;#BFD0F2;#F7EDE0;#F7EDE0" calcMode="linear"/><animate attributeName="opacity" dur="6s" repeatCount="indefinite" keyTimes="0;0.45;0.6;0.88;0.96;1" values="0.8;0.8;0.62;0.62;0.8;0.8" calcMode="linear"/>
+      <polygon points="29,60 71,60 89,148 11,148" fill="currentColor"/><polygon points="29,60 43,60 37,148 11,148" fill="#1C1310" opacity=".26"/><polygon points="57,60 71,60 89,148 65,148" fill="#1C1310" opacity=".1"/><g color="#F7EDE0"><animate attributeName="color" dur="6s" repeatCount="indefinite" keyTimes="0;0.45;0.6;0.88;0.96;1" values="#F7EDE0;#F7EDE0;#BFD0F2;#BFD0F2;#F7EDE0;#F7EDE0" calcMode="linear"/><polygon points="40.4,10.9 59.6,10.9 73.1,24.4 73.1,43.6 59.6,57.1 40.4,57.1 26.9,43.6 26.9,24.4" fill="currentColor"/><polygon points="50,34 26.9,43.6 26.9,24.4" fill="#1C1310" opacity=".28"/><polygon points="50,34 40.4,57.1 26.9,43.6" fill="#1C1310" opacity=".2"/><polygon points="50,34 59.6,57.1 40.4,57.1" fill="#1C1310" opacity=".12"/><polygon points="50,34 73.1,43.6 59.6,57.1" fill="#1C1310" opacity=".06"/><polygon points="50,34 26.9,24.4 40.4,10.9" fill="#FFFFFF" opacity=".18"/><polygon points="50,34 40.4,10.9 59.6,10.9" fill="#FFFFFF" opacity=".08"/></g>
+      <polygon points="50,89 57.8,93.5 57.8,102.5 50,107 42.2,102.5 42.2,93.5" fill="#FFB861" opacity=".55"><animate attributeName="opacity" dur="6s" repeatCount="indefinite" keyTimes="0;0.45;0.6;0.88;0.96;1" values="0.55;0.55;0.25;0.25;0.55;0.55" calcMode="linear"/></polygon>
+    </g>
+    
+  </g>
+  <g transform="translate(176 104) scale(1.6)">
+    
+    <circle cx="50" cy="92" r="70" fill="url(#bloomA)" opacity="0" data-story="beat-3"><animate attributeName="opacity" dur="6s" repeatCount="indefinite" keyTimes="0;0.35;0.38;0.88;0.96;1" values="0;0;0.95;0.95;0;0" calcMode="linear"/></circle>
+    <g color="#F7EDE0" opacity="0.8"><animate attributeName="color" dur="6s" repeatCount="indefinite" keyTimes="0;0.35;0.38;0.88;0.96;1" values="#F7EDE0;#F7EDE0;#FBD3A0;#FBD3A0;#F7EDE0;#F7EDE0" calcMode="linear"/><animate attributeName="opacity" dur="6s" repeatCount="indefinite" keyTimes="0;0.35;0.38;0.88;0.96;1" values="0.8;0.8;1;1;0.8;0.8" calcMode="linear"/>
+      <polygon points="29,60 71,60 89,148 11,148" fill="currentColor"/><polygon points="29,60 43,60 37,148 11,148" fill="#1C1310" opacity=".26"/><polygon points="57,60 71,60 89,148 65,148" fill="#1C1310" opacity=".1"/><g color="#F7EDE0"><animate attributeName="color" dur="6s" repeatCount="indefinite" keyTimes="0;0.35;0.38;0.88;0.96;1" values="#F7EDE0;#F7EDE0;#FFB861;#FFB861;#F7EDE0;#F7EDE0" calcMode="linear"/><animateTransform attributeName="transform" type="translate" dur="6s" repeatCount="indefinite" keyTimes="0;0.35;0.368;0.39;1" values="0 0;0 0;0 6;0 0;0 0" calcMode="linear" additive="sum"/><polygon points="40.4,10.9 59.6,10.9 73.1,24.4 73.1,43.6 59.6,57.1 40.4,57.1 26.9,43.6 26.9,24.4" fill="currentColor"/><polygon points="50,34 26.9,43.6 26.9,24.4" fill="#1C1310" opacity=".28"/><polygon points="50,34 40.4,57.1 26.9,43.6" fill="#1C1310" opacity=".2"/><polygon points="50,34 59.6,57.1 40.4,57.1" fill="#1C1310" opacity=".12"/><polygon points="50,34 73.1,43.6 59.6,57.1" fill="#1C1310" opacity=".06"/><polygon points="50,34 26.9,24.4 40.4,10.9" fill="#FFFFFF" opacity=".18"/><polygon points="50,34 40.4,10.9 59.6,10.9" fill="#FFFFFF" opacity=".08"/></g>
+      <polygon points="50,89 57.8,93.5 57.8,102.5 50,107 42.2,102.5 42.2,93.5" fill="#FFB861" opacity=".55"><animate attributeName="opacity" dur="6s" repeatCount="indefinite" keyTimes="0;0.35;0.38;0.88;0.96;1" values="0.55;0.55;1;1;0.55;0.55" calcMode="linear"/></polygon>
+    </g>
+    <circle cx="50" cy="34" r="36" fill="none" stroke="#F7EDE0" stroke-width="5" stroke-linecap="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100" transform="rotate(-90 50 34)" opacity="0" data-story="beat-2"><animate attributeName="stroke-dashoffset" dur="6s" repeatCount="indefinite" keyTimes="0;0.1;0.35;0.38;0.381;1" values="100;100;0;0;100;100" calcMode="linear"/><animate attributeName="opacity" dur="6s" repeatCount="indefinite" keyTimes="0;0.095;0.1;0.35;0.38;1" values="0;0;0.9;1;0;0" calcMode="linear"/></circle>
+  </g>
+  <circle class="breath" cx="256" cy="196" r="70" fill="#FFB861" opacity="0" filter="url(#soft)" data-story="beat-4"/>
+</svg>

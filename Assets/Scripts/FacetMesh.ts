@@ -3,7 +3,8 @@
 // so each bucket gets its own colour multiplier and the facets read), lathe, icosphere, chamfered prism, ring.
 // Adapted from the P0c scratch prototype (style A: icosphere head, six-sided torso), seated in P4: a torso with
 // shoulders and upper arms, and a lap (thighs, shins, feet, forearms resting on the thighs, hands near the knees).
-// Listener triangle budget (counted from the builders): torso 84 + upper arms 56 + lap 280 + head 80 + gem 20 = 520.
+// Listener triangle budget (counted from the builders): torso 84 + upper arms 56 + lap 280 + head 80 + gem 20 = 520, plus the
+// depth pre-pass copies of torso + arms, lap and head (one merged mesh per part, 500) = 1020 per listener (the gem draws only in the debrief).
 // Must not: create scene objects or materials.
 
 import {FIGURE_CM, HEAD_D_CM, SEAT_BEVEL_CM, SEAT_D_CM, SEAT_H_CM, SEAT_W_CM} from "./PandangConfig"
@@ -11,6 +12,12 @@ import {FIGURE_CM, HEAD_D_CM, SEAT_BEVEL_CM, SEAT_D_CM, SEAT_H_CM, SEAT_W_CM} fr
 export interface FacetPart {
   mesh: RenderMesh
   bucket: number // 0..2 -> SHADES[bucket]
+}
+
+/** A figure part: its shade-bucket meshes plus one merged mesh of every triangle for the depth pre-pass. */
+export interface FacetBuild {
+  parts: FacetPart[]
+  depth: RenderMesh | null
 }
 
 function newBuilder(): MeshBuilder {
@@ -27,10 +34,13 @@ export class FlatMesh {
   private bs: MeshBuilder[] = []
   private ns: number[] = [0, 0, 0]
   private single: boolean
+  private depthB: MeshBuilder | null = null // every triangle, same vertices and winding (depth pre-pass)
+  private depthN = 0
 
-  constructor(single: boolean = false) {
+  constructor(single: boolean = false, withDepth: boolean = false) {
     this.single = single
     for (let k = 0; k < 3; k++) this.bs.push(newBuilder())
+    if (withDepth) this.depthB = newBuilder()
   }
 
   /** One triangle, wound outward relative to `inside`, assigned to a shade bucket by a fixed model-space light. */
@@ -49,13 +59,20 @@ export class FlatMesh {
     const lam = Math.max(0, nrm.x * -0.3 + nrm.y * 0.8 + nrm.z * 0.52) / 0.98
     const k = this.single ? 2 : Math.min(2, Math.floor(lam * 3))
     const n = this.ns[k]
-    this.bs[k].appendVerticesInterleaved([
+    const verts = [
       a.x, a.y, a.z, nrm.x, nrm.y, nrm.z,
       b.x, b.y, b.z, nrm.x, nrm.y, nrm.z,
       c.x, c.y, c.z, nrm.x, nrm.y, nrm.z
-    ])
+    ]
+    this.bs[k].appendVerticesInterleaved(verts)
     this.bs[k].appendIndices([n, n + 1, n + 2])
     this.ns[k] += 3
+    if (this.depthB) {
+      // identical positions + winding: the coloured pass lands on exactly the depth this copy wrote (LessEqual passes)
+      this.depthB.appendVerticesInterleaved(verts)
+      this.depthB.appendIndices([this.depthN, this.depthN + 1, this.depthN + 2])
+      this.depthN += 3
+    }
   }
 
   quad(a: vec3, b: vec3, c: vec3, d: vec3, inside: vec3): void {
@@ -73,6 +90,17 @@ export class FlatMesh {
       out.push({mesh: m, bucket: k})
     }
     return out
+  }
+
+  /** Shade parts plus the merged depth mesh (null unless built withDepth). */
+  build(): FacetBuild {
+    const parts = this.parts()
+    let depth: RenderMesh | null = null
+    if (this.depthB && this.depthN > 0) {
+      depth = this.depthB.getMesh()
+      this.depthB.updateMesh()
+    }
+    return {parts: parts, depth: depth}
   }
 }
 
@@ -179,8 +207,8 @@ export const NECK_BASE_MIN_R_CM = NECK_BASE_R_CM * Math.sin(Math.PI / 3) * TORSO
  * plus two upper arms hanging from the shoulders to the elbows. shoulderK widens the chest and shoulders only (the hips
  * stay in the lap; the neck stays put). The ListenerView leans and breathes this part about its origin.
  */
-export function buildBody(shoulderK: number = 1): FacetPart[] {
-  const fm = new FlatMesh()
+export function buildBody(shoulderK: number = 1): FacetBuild {
+  const fm = new FlatMesh(false, true)
   const neckTop = NECK_TOP_Y_CM
   const shoulderY = 41
   const sx = (y: number): number => {
@@ -194,15 +222,15 @@ export function buildBody(shoulderK: number = 1): FacetPart[] {
     // upper arm: top buried in the shoulder, elbow at the waist beside the torso (it meets the lap's forearm)
     prism(fm, new vec3(s * (18 * shoulderK - 0.5), shoulderY, -0.5), new vec3(s * 17.8, 15.5, 5.5), 4.4, 4.8, 3.8, 4.2, FWD)
   }
-  return fm.parts()
+  return fm.build()
 }
 
 /**
  * Seated lap (static): thighs from the hips forward to the seat's front edge, shins from the knees down to the floor,
  * feet on the floor, forearms resting on the thighs, hands near the knees. Coloured exactly like the body.
  */
-export function buildLap(): FacetPart[] {
-  const fm = new FlatMesh()
+export function buildLap(): FacetBuild {
+  const fm = new FlatMesh(false, true)
   const floorY = -SEAT_H_CM
   const kneeZ = SEAT_D_CM / 2 + 1.5 // the knee sits just past the seat's front edge
   for (const s of [-1, 1]) {
@@ -217,15 +245,15 @@ export function buildLap(): FacetPart[] {
     // hand: wrist -> fingertips, resting near the knee
     prism(fm, new vec3(s * 10.5, 15.2, 21), new vec3(s * 9.3, 13.4, kneeZ + 3), 3.8, 1.9, 3.4, 1.4, UP)
   }
-  return fm.parts()
+  return fm.build()
 }
 
 /** Icosphere head of diameter HEAD_D * headK; its origin is the neck pivot (the head centre sits one radius above it). */
-export function buildHead(headK: number = 1): FacetPart[] {
-  const fm = new FlatMesh()
+export function buildHead(headK: number = 1): FacetBuild {
+  const fm = new FlatMesh(false, true)
   const r = (HEAD_D_CM * headK) / 2
   icosphere(fm, r, 1, r, 0)
-  return fm.parts()
+  return fm.build()
 }
 
 /** Glow core: a small faceted gem centred at its origin. */

@@ -3,8 +3,10 @@
 // ListenerHead_i (nod / look-away pivot), ListenerGlow_i chest gem; ListenerLap_i thighs, shins, feet, forearms, hands),
 // the aim rim + contact burst ring, colour + opacity per state for every part and for its seat (the seat's opacity and
 // colour follow the listener's fade: SEAT -> SEAT_COLD), head lift, nod (with an upper-body lean), idle breathing, the ignored
-// slump (posture), the head-clearance lift (a tilted head never sinks into the torso), the first-Start reveal, debrief glow,
-// dim-seat pulse.
+// slump (posture: lean, head turned away, pitched down and sunk into the shoulders), the head-clearance lift (an upright listener's
+// tilted head stays above the shoulder slope; it gives way to the sink as the slump grows), the first-Start reveal, debrief glow,
+// dim-seat pulse, and the draw order: a depth-only pre-pass of the figure (torso + arms, lap, head) before its coloured parts, so a
+// translucent listener blends only its front-most surface (one silhouette, no inner seams), then the chest gem, then the aim rim.
 // Inputs: build(index, unlitMaterial, seatMaterials, seatObject) once, then render(...) every frame from the controller.
 // Readable for tests: aimProgress, visualState, opacity, nodCount, pulseCount, cheerCount (reset every run).
 // Must not: decide attention state (AttentionModel owns it), read the camera, or move the aim target (aim targets come
@@ -30,6 +32,7 @@ import {
   HEAD_D_CM,
   HEAD_LIFT_CM,
   HEAD_LIFT_S,
+  HEAD_SINK_CM,
   INK,
   LOOK_AWAY_DEG,
   LOOK_AWAY_ROLL_DEG,
@@ -49,6 +52,10 @@ import {
   PULSE_SCALE,
   REVEAL_FROM_SCALE,
   REVEAL_S,
+  RO_FIGURE,
+  RO_FIGURE_DEPTH,
+  RO_GEM,
+  RO_RIM,
   RIM_CENTER_Y_CM,
   RIM_FORWARD_CM,
   RIM_INNER_CM,
@@ -69,7 +76,7 @@ import {
   rgb,
   seatVariation
 } from "./PandangConfig"
-import {FacetPart, NECK_BASE_MIN_R_CM, NECK_BASE_Y_CM, Ring, buildBody, buildGlowCore, buildHead, buildLap} from "./FacetMesh"
+import {FacetBuild, FacetPart, NECK_BASE_MIN_R_CM, NECK_BASE_Y_CM, Ring, buildBody, buildGlowCore, buildHead, buildLap} from "./FacetMesh"
 import {ListenerState} from "./AttentionModel"
 
 export type VisualState = ListenerState | "debrief"
@@ -136,6 +143,7 @@ export class ListenerView extends BaseScriptComponent {
   private headMats: Material[] = []
   private glowMats: Material[] = []
   private seatMats: Material[] = []
+  private depthMat: Material // depth-only pre-pass (colour writes off), shared by the torso, lap and head copies
   private rimTrackMat: Material
   private rimFillMat: Material
   private burstMat: Material
@@ -180,19 +188,21 @@ export class ListenerView extends BaseScriptComponent {
     const b = bearingsDeg()[index]
     this.awaySide = b < 0 ? -1 : 1
 
+    this.depthMat = makeDepthOnlyMaterial(unlit)
     this.upperObj = this.child("ListenerUpper_" + index, this.sceneObject)
     this.bodyObj = this.child("ListenerBody_" + index, this.upperObj)
-    this.bodyMats = this.addParts(this.bodyObj, buildBody(vary.shoulder), unlit, true, [])
+    this.bodyMats = this.addFigurePart(this.bodyObj, buildBody(vary.shoulder), unlit, [])
     this.lapObj = this.child("ListenerLap_" + index, this.sceneObject)
-    this.bodyMats = this.addParts(this.lapObj, buildLap(), unlit, true, this.bodyMats)
+    this.bodyMats = this.addFigurePart(this.lapObj, buildLap(), unlit, this.bodyMats)
 
     this.headPivot = this.child("ListenerHead_" + index, this.upperObj)
     this.headPivot.getTransform().setLocalPosition(new vec3(0, this.neckY, 0))
-    this.headMats = this.addParts(this.headPivot, buildHead(vary.head), unlit, true, [])
+    this.headMats = this.addFigurePart(this.headPivot, buildHead(vary.head), unlit, [])
 
+    // the gem is not in the pre-pass: it draws after the figure, depth-tested against the chest, so it sits on the chest
     this.glowObj = this.child("ListenerGlow_" + index, this.upperObj)
     this.glowObj.getTransform().setLocalPosition(new vec3(0, GLOW_Y_CM, GLOW_Z_CM))
-    this.glowMats = this.addParts(this.glowObj, buildGlowCore(GLOW_RADIUS_CM), unlit, true, [])
+    this.glowMats = this.addParts(this.glowObj, buildGlowCore(GLOW_RADIUS_CM), unlit, [], RO_GEM)
     this.glowObj.enabled = false
 
     const rimRoot = this.child("ListenerRim_" + index, this.sceneObject)
@@ -203,17 +213,20 @@ export class ListenerView extends BaseScriptComponent {
     this.rimTrackMat = this.makeMat(unlit, false)
     this.rimFillMat = this.makeMat(unlit, false)
     this.burstMat = this.makeMat(unlit, false)
+    // the rim is an overlay: depth test off (drawn after the figure, RO_RIM), so it stays fully visible even where a slumped,
+    // pitched head pokes in front of the rim plane
+    for (const m of [this.rimTrackMat, this.rimFillMat, this.burstMat]) m.mainPass.depthTest = false
     this.setColor(this.rimTrackMat, INK_RGB, RIM_TRACK_ALPHA)
     this.setColor(this.rimFillMat, INK_RGB, 1)
     this.setColor(this.burstMat, INK_RGB, 0)
     this.rimTrackObj = this.child("RimTrack", rimRoot)
-    this.addVisual(this.rimTrackObj, track.mesh(), this.rimTrackMat)
+    this.addVisual(this.rimTrackObj, track.mesh(), this.rimTrackMat, RO_RIM)
     this.rimFillObj = this.child("RimFill", rimRoot)
     this.rimFillObj.getTransform().setLocalPosition(new vec3(0, 0, 0.5))
-    this.addVisual(this.rimFillObj, this.rimFill.mesh(), this.rimFillMat)
+    this.addVisual(this.rimFillObj, this.rimFill.mesh(), this.rimFillMat, RO_RIM + 1)
     this.burstObj = this.child("RimBurst", rimRoot)
     this.burstObj.getTransform().setLocalPosition(new vec3(0, 0, 1))
-    this.addVisual(this.burstObj, burst.mesh(), this.burstMat)
+    this.addVisual(this.burstObj, burst.mesh(), this.burstMat, RO_RIM + 2)
     this.rimFill.setFraction(0)
     this.rimTrackObj.enabled = false
     this.rimFillObj.enabled = false
@@ -410,14 +423,17 @@ export class ListenerView extends BaseScriptComponent {
     this.upperObj.getTransform().setLocalRotation(quat.angleAxis(this.postureYawDeg * RAD, vec3.up()).multiply(quat.angleAxis(lean * RAD, vec3.right())))
     this.bodyObj.getTransform().setLocalScale(new vec3(1, breath, 1))
     this.glowObj.getTransform().setLocalPosition(new vec3(0, GLOW_Y_CM * breath, GLOW_Z_CM))
-    // head: rides the breath; looks away (outside of the arc) and down while ignored; nods / cheers on top
+    // head: rides the breath; looks away (outside of the arc), down, and sinks into the shoulders while ignored; nods / cheers on top
     const ht = this.headPivot.getTransform()
     const yaw = this.awaySide * LOOK_AWAY_DEG * this.slump
     const pitch = LOOK_DOWN_DEG * this.slump + NOD_DEG * nodK + cheerPitch
     const roll = -this.awaySide * LOOK_AWAY_ROLL_DEG * this.slump // about local +Z: the head top tips toward the outside
     const q = quat.angleAxis(yaw * RAD, vec3.up()).multiply(quat.angleAxis(pitch * RAD, vec3.right())).multiply(quat.angleAxis(roll * RAD, vec3.forward()))
     const pivotY = this.neckY + HEAD_CENTRE_Y_CM * (breath - 1) + this.lift + cheerLift
-    ht.setLocalPosition(new vec3(0, pivotY + this.headClearLift(q, pivotY, breath), 0))
+    // the clearance lift gives way to the sink as the slump grows (both follow the eased slump, so the head never pops):
+    // upright = lifted clear of the shoulders; full fade = sunk HEAD_SINK_CM, its inside hidden by the depth pre-pass
+    const sl = clamp01(this.slump)
+    ht.setLocalPosition(new vec3(0, pivotY + this.headClearLift(q, pivotY, breath) * (1 - sl) - HEAD_SINK_CM * sl, 0))
     ht.setLocalRotation(q)
 
     // contact burst: the full ring scales out and fades
@@ -517,20 +533,33 @@ export class ListenerView extends BaseScriptComponent {
     return o
   }
 
-  /** One visual per shade bucket under parent; reuses mats[bucket] when given (shared state colour), else makes one. */
-  private addParts(parent: SceneObject, parts: FacetPart[], unlit: Material, depthWrite: boolean, mats: Material[]): Material[] {
+  /** One visual per shade bucket under parent (draw order `order`); reuses mats[bucket] when given (shared state colour), else makes one. */
+  private addParts(parent: SceneObject, parts: FacetPart[], unlit: Material, mats: Material[], order: number): Material[] {
     const out = mats.slice()
     for (const p of parts) {
-      if (!out[p.bucket]) out[p.bucket] = this.makeMat(unlit, depthWrite)
-      this.addVisual(this.child(parent.name + "_Shade" + p.bucket, parent), p.mesh, out[p.bucket])
+      if (!out[p.bucket]) out[p.bucket] = this.makeMat(unlit, true)
+      this.addVisual(this.child(parent.name + "_Shade" + p.bucket, parent), p.mesh, out[p.bucket], order)
     }
     return out
   }
 
-  private addVisual(o: SceneObject, mesh: RenderMesh, m: Material): void {
+  /**
+   * A figure part (torso + arms, lap, head): its coloured shade visuals at RO_FIGURE plus one depth-only copy of the whole part
+   * (`<parent>_Depth`, same transform) at RO_FIGURE_DEPTH, which draws first. The coloured pass then passes the LessEqual depth
+   * test only on the front-most surface of the figure, so inner faces (head base in the neck, thigh joints, forearms over the
+   * lap) are never blended on top of the outer ones.
+   */
+  private addFigurePart(parent: SceneObject, part: FacetBuild, unlit: Material, mats: Material[]): Material[] {
+    const out = this.addParts(parent, part.parts, unlit, mats, RO_FIGURE)
+    if (part.depth) this.addVisual(this.child(parent.name + "_Depth", parent), part.depth, this.depthMat, RO_FIGURE_DEPTH)
+    return out
+  }
+
+  private addVisual(o: SceneObject, mesh: RenderMesh, m: Material, order: number): void {
     const v = o.createComponent("Component.RenderMeshVisual") as RenderMeshVisual
     v.mesh = mesh
     v.mainMaterial = m
+    v.setRenderOrder(order)
   }
 
   private makeMat(base: Material, depthWrite: boolean): Material {
@@ -548,5 +577,22 @@ export function makeUnlitMaterial(base: Material, depthWrite: boolean): Material
   m.mainPass.blendMode = BlendMode.Normal
   m.mainPass.depthWrite = depthWrite
   m.mainPass.twoSided = !depthWrite
+  return m
+}
+
+/**
+ * Depth-only clone of the unlit material for the listener pre-pass: every colour channel masked off, depth written and
+ * tested, back faces culled like the coloured parts. Blend mode Normal keeps it in the same blended queue as the rest of the
+ * arc, so Visual.renderOrder alone puts it after the seats and before the coloured figure. Its depth function is the
+ * material's LessEqual (PandangUnlit.mat), which the coloured clones share, so the coloured front surface passes at equal depth.
+ */
+export function makeDepthOnlyMaterial(base: Material): Material {
+  const m = base.clone()
+  m.mainPass.blendMode = BlendMode.Normal
+  m.mainPass.colorMask = new vec4b(false, false, false, false)
+  m.mainPass.depthWrite = true
+  m.mainPass.depthTest = true
+  m.mainPass.twoSided = false
+  m.mainPass.baseColor = new vec4(1, 1, 1, 1)
   return m
 }

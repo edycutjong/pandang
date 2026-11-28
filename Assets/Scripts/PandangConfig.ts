@@ -62,17 +62,17 @@ export const BEFORE = "#BFD0F2" // cooled / faded
 export const SEAT = "#A8998A" // darker than the listener ink so the figure separates from its cushion (rubric P1d, F2); still >= #8C7F74
 export const SEAT_COLD = "#A9B3C9" // cold blue-grey: the seat lerps SEAT -> SEAT_COLD by its listener's fade (every channel >= SEAT, so never darker)
 export const WAITING_OPACITY = 0.95 // waiting listener: solid, the room does not show through (was 0.85; 0.6 before P4)
-export const SEAT_OPACITY = 0.55 // was 0.7; lower so the figure stands off its cushion (rubric P1d round 3)
+export const SEAT_OPACITY = 0.7 // waiting / warm seat (was 0.55, P1d r3): reads as a cushion, not a glass cube; the depth pre-pass keeps the figure one clean silhouette in front of it (P4 r3)
 export const SEAT_FADED_OPACITY = 0.3 // the seat fades with its listener (same fade amount), so a faded figure is never dimmer than its cushion
 export const SHADES = [0.84, 0.92, 1.0] // facet shade buckets so the facets read on an unlit material (darkest SEAT facet = #8D8174, still >= #8C7F74; darkest SEAT_COLD facet = #8E96A9)
 
 // ---- aim rim (halo around the head, fills with dwell) ----
-export const RIM_OUTER_CM = 30
-export const RIM_INNER_CM = 25.5
-export const RIM_CENTER_Y_CM = 71
+export const RIM_OUTER_CM = 27 // was 30: a halo around the head, not a hoop over the shoulders (P4 r3)
+export const RIM_INNER_CM = 23 // was 25.5; an upright head stays inside the hole (its lowest point is 19-21 cm below the rim centre, by seat)
+export const RIM_CENTER_Y_CM = 74 // was 71: the band bottom sits 47 cm above the seat top (was 41 = across the shoulder tops); only the slope by the neck is behind it
 export const RIM_FORWARD_CM = 14
 export const RIM_SEGMENTS = 48
-export const RIM_TRACK_ALPHA = 0.18
+export const RIM_TRACK_ALPHA = 0.3 // was 0.18: the unfilled track still shows on the additive display
 
 // ---- motion ----
 export const HEAD_LIFT_CM = 2
@@ -86,9 +86,10 @@ export const NOD_OVERSHOOT = 1.3 // ease-out-back constant on the way up: ~6 % p
 export const STRAIGHTEN_S = 0.4 // a slumped listener won back straightens over this, then nods
 export const SLUMP_DEG = 12 // ignored: torso leans forward up to this as warmth drops (COOL_START_S -> FADE_END_S) (was 8: read upright from the front)
 export const LOOK_AWAY_DEG = 15 // ignored: head turns away from the user, toward the outside of the arc
-export const LOOK_DOWN_DEG = 12 // ignored: head drops this much (was 6)
+export const LOOK_DOWN_DEG = 20 // ignored: head pitches down this much at full fade (was 12; 6 before P4 r2)
 export const LOOK_AWAY_ROLL_DEG = 12 // ignored: head also tilts toward the outside, because a 15 deg turn of a faceless head does not read from the front (was 7)
-export const HEAD_CLEAR_CM = 0.3 // the tilted head (look-down, roll, nod, cheer) is lifted just enough to keep this gap above the shoulder slope: it never sinks into the torso
+export const HEAD_CLEAR_CM = 0.3 // a tilted head (nod, cheer, early look-down) is lifted just enough to keep this gap above the shoulder slope; the lift gives way to HEAD_SINK_CM as the slump grows
+export const HEAD_SINK_CM = 3.5 // ignored: the head sinks this far into the shoulders at full fade (with the slump, COOL_START_S -> FADE_END_S); the depth pre-pass hides its inside (P4 r3)
 export const BREATH_AMP = 0.012 // idle breathing: torso Y-scale 1 + amp * sin(2 pi t / period + seat * phase); head rides it (~0.8 cm)
 export const BREATH_PERIOD_S = 3.6
 export const BREATH_PHASE_RAD = 1.1 // per-seat phase step, so the audience never breathes in unison
@@ -119,6 +120,13 @@ export const ANIM_DT_MAX_S = 0.1 // only animations clamp dt; the run clock neve
 export const SHOULDER_VAR = 0.08 // shoulder width x (1 +/- this)
 export const HEAD_VAR = 0.04 // head diameter x (1 +/- this); the head top stays at the same height
 export const POSTURE_YAW_DEG = 4 // upper-body turn +/- this
+
+// ---- draw order (Visual.renderOrder: lower draws first; the button, labels and number stay at the default 0, so the arc draws before them) ----
+export const RO_SEAT = -40 // cushions first: the translucent figure blends over its seat
+export const RO_FIGURE_DEPTH = -30 // listener depth pre-pass: depth-only copies (colour writes off) of torso + arms, lap and head
+export const RO_FIGURE = -20 // coloured figure parts, depth test LessEqual (PandangUnlit.mat): only the front-most surface of the figure is blended
+export const RO_GEM = -15 // chest gem, after the figure so it sits on the chest; its front (everything ahead of the chest face) shows
+export const RO_RIM = -10 // aim rim track (+0), fill (+1), contact burst (+2): depth test off, so a slumped head never hides the ring
 
 export const LOG_TAG = "PANDANG"
 

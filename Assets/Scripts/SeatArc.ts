@@ -13,6 +13,7 @@ import {
   NECK_Y_CM,
   REVEAL_S,
   REVEAL_STAGGER_S,
+  RO_SEAT,
   SEATS,
   bearingsDeg,
   seatTopBelowEyeCm
@@ -83,6 +84,7 @@ export class SeatArc extends BaseScriptComponent {
           const v = o.createComponent("Component.RenderMeshVisual") as RenderMeshVisual
           v.mesh = p.mesh
           v.mainMaterial = m
+          v.setRenderOrder(RO_SEAT) // before the listener's depth pre-pass, so the figure blends over its cushion
         }
         this.seats.push(seat)
 

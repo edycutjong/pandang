@@ -2,7 +2,8 @@
 // Owns: one spatial AudioComponent per seat (the fade chime plays from where that listener sits) and one applause
 // AudioComponent on the arc; the chime FIFO (queued in fade order, ties by seat index, played >= CHIME_GAP_S apart,
 // so a whole side fading in the same frame is heard as a soft run of chimes, not one clipped blast); counters for LEAF.
-// Counters: chimeCount[i] counts model fade events on enqueue (= model.chimes(i)); playLog records each actual play.
+// Counters: chimeCount[i] counts model fade events on enqueue (= model.chimes(i)); playLog records only chimes that
+// actually started on a source with a clip (skipped counts the rest); a listener won back while queued is dropped (cancel).
 // Must not: decide when a listener fades (AttentionModel does) or touch visuals.
 
 import {APPLAUSE_VOLUME, CHIME_GAP_S, CHIME_VOLUME, LOG_TAG} from "./PandangConfig"
@@ -16,6 +17,7 @@ export class AudioCues {
   chimeCount: number[] = []
   applauseCount = 0
   playLog: ChimePlay[] = []
+  skipped = 0
 
   private chimeTrack: AudioTrackAsset | null = null
   private applauseTrack: AudioTrackAsset | null = null
@@ -35,9 +37,11 @@ export class AudioCues {
     } catch (e) {
       print(LOG_TAG + " audio: applause clip missing (" + e + ")")
     }
+    if (!this.chimeTrack) print(LOG_TAG + " audio: chime clip missing")
+    if (!this.applauseTrack) print(LOG_TAG + " audio: applause clip missing")
   }
 
-  /** Attach the sources after the arc is spawned: one spatial chime per seat, applause at the arc centre. */
+  /** Attach the sources after the arc is spawned: one spatial chime per seat; applause (not spatial) on the arc root. */
   attach(seats: (SceneObject | null)[], arcRoot: SceneObject): void {
     if (this.chimes.length === 0) {
       for (let i = 0; i < seats.length; i++) this.chimes.push(this.makeSource(seats[i], "PandangChime_" + i, this.chimeTrack, CHIME_VOLUME, true))
@@ -52,6 +56,7 @@ export class AudioCues {
     for (let i = 0; i < n; i++) this.chimeCount.push(0)
     this.applauseCount = 0
     this.playLog = []
+    this.skipped = 0
     this.queue = []
     this.lastPlayT = -1e9
     for (const a of this.chimes) if (a && a.isPlaying()) a.stop(false)
@@ -66,18 +71,27 @@ export class AudioCues {
     this.queue.push(i)
   }
 
+  /** Listener i was won back: a chime still waiting in the queue would now be wrong, so it is dropped (count stays). */
+  cancel(i: number): void {
+    this.queue = this.queue.filter((q) => q !== i)
+  }
+
   /** Call once per frame with the run clock; plays the queue head when the gap allows. */
   update(runT: number): void {
     if (this.queue.length === 0 || runT - this.lastPlayT < CHIME_GAP_S) return
     const i = this.queue.shift()
     this.lastPlayT = runT
-    this.playLog.push({seat: i, t: runT})
     const a = this.chimes[i]
+    const tt = (Math.round(runT * 100) / 100).toFixed(2)
     if (a && a.audioTrack) {
       if (a.isPlaying()) a.stop(false)
       a.play(1)
+      this.playLog.push({seat: i, t: runT})
+      print(LOG_TAG + " chime played seat=" + i + " t=" + tt + " queued=" + this.queue.length)
+    } else {
+      this.skipped++
+      print(LOG_TAG + " chime skipped (no source/clip) seat=" + i + " t=" + tt)
     }
-    print(LOG_TAG + " chime played seat=" + i + " t=" + (Math.round(runT * 100) / 100).toFixed(2) + " queued=" + this.queue.length)
   }
 
   /** Pass: the queue is dropped (the talk is over) and the audience applauds once. */

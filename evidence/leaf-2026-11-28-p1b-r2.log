@@ -1,0 +1,327 @@
+# LEAF run evidence (P1b, after loop-QA round 1 fixes) | 2026-11-28 22:07 local (UTC+7) | Lens Studio 5.25.0 | LEAF 4.0.0 | target: preview (Preview 1)
+# All 9 registered scenarios run serially with the run_leaf_scenario MCP tool. seat_coverage_pass and seat_coverage_fail_reset outlast the MCP call's ~60 s client timeout; their verdicts are the PASSED lines below.
+# Source: the Lens Studio log from byte 55232630, filtered to PANDANG / PANDANG_TEST prints and DefaultLeafScenarioManager PASSED/FAILED lines; engine path prefixes stripped.
+I 22:03:17.360 PANDANG audio listener added on Camera Object
+I 22:03:17.361 PANDANG phase idle (ready)
+I 22:03:17.434 PANDANG start pose eye=(0.00,0.00,0.00) yaw=0.00
+I 22:03:18.917 PANDANG arc spawned seats=6 radius=250 yaw=0 bearings=-60,-36,-12,12,36,60
+I 22:03:18.955 PANDANG phase running (Start)
+I 22:03:19.100 PANDANG_TEST start_spawns_arc start pose eye=(0.00,0.00,0.00) yaw=0.00 button_err_cm=0.00
+I 22:03:19.104 PANDANG_TEST start_spawns_arc listener 0 bearing=-60.00 want=-60.00 dist_cm=250.00 want=250
+I 22:03:19.108 PANDANG_TEST start_spawns_arc listener 1 bearing=-36.00 want=-36.00 dist_cm=250.00 want=250
+I 22:03:19.114 PANDANG_TEST start_spawns_arc listener 2 bearing=-12.00 want=-12.00 dist_cm=250.00 want=250
+I 22:03:19.117 PANDANG_TEST start_spawns_arc listener 3 bearing=12.00 want=12.00 dist_cm=250.00 want=250
+I 22:03:19.119 PANDANG_TEST start_spawns_arc listener 4 bearing=36.00 want=36.00 dist_cm=250.00 want=250
+I 22:03:19.123 PANDANG_TEST start_spawns_arc listener 5 bearing=60.00 want=60.00 dist_cm=250.00 want=250
+I 22:03:19.125 PANDANG_TEST start_spawns_arc spread=120.00 want=120
+I 22:03:19.125 PANDANG_TEST start_spawns_arc OK seats=6 label=End phase=running
+I 22:03:19.129 I [DefaultLeafScenarioManager] [  1.365s]PASSED: start_spawns_arc
+I 22:03:24.767 PANDANG audio listener added on Camera Object
+I 22:03:24.767 PANDANG phase idle (ready)
+I 22:03:24.808 PANDANG start pose eye=(0.00,0.00,0.00) yaw=0.00
+I 22:03:26.387 PANDANG_TEST model_reference OK fixture params match PandangConfig | fixture N=6 SEATS=6 (regenerate AttentionFixtures.ts if the config changed)
+I 22:03:26.388 PANDANG_TEST model_reference OK S1_glance_1.2s_then_away | coverage ts=0.0000 ref=0.0000 |d|=0.0000 nods=0,0,0,0,0,0 chimes=0,0,0,0,0,0 pass=false
+I 22:03:26.388 PANDANG_TEST model_reference OK S1_dwell_1.6s | coverage ts=0.1106 ref=0.1111 |d|=0.0005 nods=0,0,1,0,0,0 chimes=0,0,0,0,0,0 pass=false
+I 22:03:26.388 PANDANG_TEST model_reference OK S2_left_alone_20s | coverage ts=0.0965 ref=0.0966 |d|=0.0001 nods=1,0,0,0,0,0 chimes=1,1,1,1,1,1 pass=false
+I 22:03:26.388 PANDANG_TEST model_reference OK S2_win_back_at_19s | coverage ts=0.1046 ref=0.1048 |d|=0.0002 nods=2,0,0,0,0,0 chimes=1,1,1,1,1,1 pass=false
+I 22:03:26.388 PANDANG_TEST model_reference OK S3_round_robin_45s | coverage ts=0.7386 ref=0.7393 |d|=0.0007 nods=4,4,3,3,3,3 chimes=0,0,0,0,0,0 pass=true
+I 22:03:26.388 PANDANG_TEST model_reference OK S3_ignore_right_45s | coverage ts=0.4526 ref=0.4528 |d|=0.0002 nods=5,10,5,0,0,0 chimes=0,0,0,1,1,1 pass=false
+I 22:03:26.389 PANDANG_TEST model_reference OK S3_pingpong_45s | coverage ts=0.6384 ref=0.6389 |d|=0.0005 nods=2,4,4,4,4,2 chimes=2,2,0,0,1,1 pass=false
+I 22:03:26.389 PANDANG_TEST model_reference OK S4_round_robin_30s | coverage ts=0.6732 ref=0.6740 |d|=0.0008 nods=3,2,2,2,2,2 chimes=0,0,0,0,0,0 pass=false
+I 22:03:26.389 PANDANG_TEST model_reference OK S4_round_robin_fast_30s | coverage ts=0.7314 ref=0.7322 |d|=0.0008 nods=3,3,3,2,2,2 chimes=0,0,0,0,0,0 pass=true
+I 22:03:26.390 PANDANG_TEST model_reference OK S4_ignore_right_30s | coverage ts=0.4292 ref=0.4295 |d|=0.0003 nods=4,6,3,0,0,0 chimes=0,0,0,1,1,1 pass=false
+I 22:03:26.390 PANDANG_TEST model_reference OK S4_round_robin_60s | coverage ts=0.7711 ref=0.7717 |d|=0.0006 nods=5,5,5,4,4,4 chimes=0,0,0,0,0,0 pass=true
+I 22:03:26.390 PANDANG_TEST model_reference OK S4_ignore_right_60s | coverage ts=0.4642 ref=0.4644 |d|=0.0002 nods=7,13,7,0,0,0 chimes=0,0,0,1,1,1 pass=false
+I 22:03:26.390 PANDANG_TEST model_reference OK S4_pingpong_60s | coverage ts=0.6678 ref=0.6683 |d|=0.0005 nods=3,5,5,5,6,3 chimes=2,2,0,0,2,2 pass=false
+I 22:03:26.391 PANDANG_TEST model_reference OK S4_stare_centre_60s | coverage ts=0.1611 ref=0.1611 |d|=0.0000 nods=0,0,1,0,0,0 chimes=1,1,0,1,1,1 pass=false
+I 22:03:26.391 PANDANG_TEST model_reference OK S5_warm_glance_no_refresh | coverage ts=0.0965 ref=0.0966 |d|=0.0001 nods=1,0,0,0,0,0 chimes=1,1,1,1,1,1 pass=false
+I 22:03:26.391 PANDANG_TEST model_reference OK seat_coverage_pass_90s | coverage ts=0.8035 ref=0.8040 |d|=0.0005 nods=7,7,7,7,6,6 chimes=0,0,0,0,0,0 pass=true
+I 22:03:26.391 PANDANG_TEST model_reference OK formatCoverage 0.6999 | got 69% want 69%
+I 22:03:26.391 PANDANG_TEST model_reference OK formatCoverage 0.7 | got 70% want 70%
+I 22:03:26.392 PANDANG_TEST model_reference OK formatCoverage 0 | got 0% want 0%
+I 22:03:26.392 PANDANG_TEST model_reference OK formatCoverage 1 | got 100% want 100%
+I 22:03:26.392 PANDANG_TEST model_reference summary 21/21
+I 22:03:26.400 I [DefaultLeafScenarioManager] [  1.265s]PASSED: model_reference
+I 22:03:28.870 PANDANG audio listener added on Camera Object
+I 22:03:28.870 PANDANG phase idle (ready)
+I 22:03:28.906 PANDANG start pose eye=(0.00,0.00,0.00) yaw=0.00
+I 22:03:30.206 PANDANG_TEST aim_resolver_gaps OK gap width | bearing spacing 24.0 deg, cones 10 deg, gap 4.0 deg
+I 22:03:30.206 PANDANG_TEST aim_resolver_gaps OK seat 0, pitch -16, yaw err +9.5 aims | yaw -50.5 pitch -16.0 -> seat 0 (want seat 0)
+I 22:03:30.207 PANDANG_TEST aim_resolver_gaps OK seat 0, pitch -16, yaw err -9.5 aims | yaw -69.5 pitch -16.0 -> seat 0 (want seat 0)
+I 22:03:30.207 PANDANG_TEST aim_resolver_gaps OK seat 0, pitch -16, yaw err +10.5 nobody | yaw -49.5 pitch -16.0 -> nobody (want nobody)
+I 22:03:30.207 PANDANG_TEST aim_resolver_gaps OK seat 0, pitch -16, yaw err -10.5 nobody | yaw -70.5 pitch -16.0 -> nobody (want nobody)
+I 22:03:30.207 PANDANG_TEST aim_resolver_gaps OK seat 2, pitch -20, yaw -6: button blocks | yaw -6.0 pitch -20.0 -> nobody (want nobody)
+I 22:03:30.208 PANDANG_TEST aim_resolver_gaps OK seat 2, pitch -11, yaw -6: face height aims | yaw -6.0 pitch -11.0 -> seat 2 (want seat 2)
+I 22:03:30.208 PANDANG_TEST aim_resolver_gaps OK level view, seat 0, yaw err +5.5 aims | yaw -54.5 pitch 0.0 -> seat 0 (want seat 0)
+I 22:03:30.208 PANDANG_TEST aim_resolver_gaps OK level view, seat 0, yaw err -5.5 aims | yaw -65.5 pitch 0.0 -> seat 0 (want seat 0)
+I 22:03:30.209 PANDANG_TEST aim_resolver_gaps OK level view, seat 0, yaw err +6.5 nobody | yaw -53.5 pitch 0.0 -> nobody (want nobody)
+I 22:03:30.210 PANDANG_TEST aim_resolver_gaps OK level view, seat 0, yaw err -6.5 nobody | yaw -66.5 pitch 0.0 -> nobody (want nobody)
+I 22:03:30.210 PANDANG_TEST aim_resolver_gaps OK level view, seat 5, yaw err -6.5 nobody | yaw 53.5 pitch 0.0 -> nobody (want nobody)
+I 22:03:30.210 PANDANG_TEST aim_resolver_gaps OK gap between seats 3|4, pitch -16, mid | yaw 24.0 pitch -16.0 -> nobody (want nobody)
+I 22:03:30.210 PANDANG_TEST aim_resolver_gaps OK gap between seats 3|4, pitch -16, 10.5 past 3 | yaw 22.5 pitch -16.0 -> nobody (want nobody)
+I 22:03:30.210 PANDANG_TEST aim_resolver_gaps OK gap between seats 3|4, pitch -16, 9.5 past 3 aims | yaw 21.5 pitch -16.0 -> seat 3 (want seat 3)
+I 22:03:30.210 PANDANG_TEST aim_resolver_gaps OK gap mid, pitch -40 (below the span) nobody | yaw 24.0 pitch -40.0 -> nobody (want nobody)
+I 22:03:30.210 PANDANG_TEST aim_resolver_gaps OK ray through the button centre nobody | yaw 0.0 pitch -21.8 -> nobody (want nobody)
+I 22:03:30.210 PANDANG_TEST aim_resolver_gaps summary 17/17
+I 22:03:30.219 I [DefaultLeafScenarioManager] [  0.834s]PASSED: aim_resolver_gaps
+I 22:03:33.263 PANDANG audio listener added on Camera Object
+I 22:03:33.263 PANDANG phase idle (ready)
+I 22:03:33.306 PANDANG start pose eye=(0.00,0.00,0.00) yaw=0.00
+I 22:03:34.900 PANDANG arc spawned seats=6 radius=250 yaw=0 bearings=-60,-36,-12,12,36,60
+I 22:03:34.936 PANDANG phase running (Start)
+I 22:03:35.201 PANDANG_TEST dwell_lands attempt=1 look1 on t=0.396
+I 22:03:35.684 PANDANG_TEST dwell_lands rim progress=0.325 seen_at=+0.488s (target ~0.6) step_t=0.884 first_frame_after_turn=+0.062
+I 22:03:36.405 PANDANG_TEST dwell_lands look1 off t=1.604 held=1.208s nods=0
+I 22:03:36.959 PANDANG_TEST dwell_lands short look: state=waiting nodCount=0 model_nods=0 t=2.158
+I 22:03:36.960 PANDANG_TEST dwell_lands look2 on t=2.158
+I 22:03:38.513 PANDANG landed 2 t=3.71 frame_t=3.71 nods=1
+I 22:03:38.967 PANDANG_TEST dwell_lands LANDING on=2.158 landed_at=3.708 offset=1.550 want=1.5 + [0, frame_dt=0.050] (landing step t=3.715, step overshoot=0.007)
+I 22:03:38.968 PANDANG_TEST dwell_lands OK attempt=1 offset_minus_dwell=0.050 frame_dt=0.050 | frames=59 dt_mean=0.064 dt_p50=0.060 dt_max=0.204 fps=15.661 order(ctrl_before_recorder/after)=59/0
+I 22:03:38.990 I [DefaultLeafScenarioManager] [  5.349s]PASSED: dwell_lands
+I 22:03:42.382 PANDANG audio listener added on Camera Object
+I 22:03:42.382 PANDANG phase idle (ready)
+I 22:03:42.422 PANDANG start pose eye=(0.00,0.00,0.00) yaw=0.00
+I 22:03:43.805 PANDANG arc spawned seats=6 radius=250 yaw=0 bearings=-60,-36,-12,12,36,60
+I 22:03:43.849 PANDANG phase running (Start)
+I 22:03:45.486 PANDANG landed 0 t=1.74 frame_t=1.74 nods=1
+I 22:03:45.842 PANDANG_TEST ignored_seat_cools attempt=1 look seat=0 on=0.235 landed=1.735 off=2.091
+I 22:03:45.896 PANDANG_TEST ignored_seat_cools view left listener 0: model last contact t=2.091 (turn at 2.091, gap 0.000)
+I 22:03:53.455 PANDANG_TEST ignored_seat_cools SAMPLE warm-window age=7.556 (target 7.5) model=warm view=warm opacity=1.000
+I 22:03:54.430 PANDANG_TEST ignored_seat_cools SAMPLE cooling-window age=8.542 (target 8.5) model=cooling view=cooling opacity=0.946
+I 22:03:58.786 PANDANG faded 1 t=15.04 chimes=1
+I 22:03:58.786 PANDANG faded 2 t=15.04 chimes=1
+I 22:03:58.786 PANDANG faded 3 t=15.04 chimes=1
+I 22:03:58.786 PANDANG faded 4 t=15.04 chimes=1
+I 22:03:58.786 PANDANG faded 5 t=15.04 chimes=1
+I 22:03:58.788 PANDANG chime played seat=1 t=15.04 queued=4
+I 22:03:59.587 PANDANG chime played seat=2 t=15.84 queued=3
+I 22:04:00.405 PANDANG chime played seat=3 t=16.66 queued=2
+I 22:04:00.850 PANDANG faded 0 t=17.10 chimes=1
+I 22:04:01.218 PANDANG chime played seat=4 t=17.47 queued=2
+I 22:04:01.382 PANDANG_TEST ignored_seat_cools SAMPLE faded-window age=15.521 (target 15.5) model=faded view=faded opacity=0.300 chimeCount=1
+I 22:04:01.382 PANDANG_TEST ignored_seat_cools chime (model fade event) at step t=17.101 age=15.010 want >= 15 (+ <= one frame, max frame dt 0.345)
+I 22:04:01.383 PANDANG_TEST ignored_seat_cools SAMPLE never-contacted listener 5 at t=11.049 (target 11) model=cooling view=cooling opacity=0.469 (expected 0.469) colour_ok=true max_colour_err=0.000 blue/red=1.041 amber_threshold=0.783 glow_on=false parts=6
+I 22:04:02.062 PANDANG chime played seat=5 t=18.31 queued=1
+I 22:04:02.885 PANDANG chime played seat=0 t=19.13 queued=0
+I 22:04:05.850 PANDANG_TEST ignored_seat_cools at age=20.009 chimeCount[0]=1 model chimes=1
+I 22:04:05.850 PANDANG_TEST ignored_seat_cools playLog=1@15.036,2@15.838,3@16.656,4@17.469,5@18.312,0@19.135
+I 22:04:05.850 PANDANG_TEST ignored_seat_cools age rule held on 513 frames (warm=110 cooling=188 faded=215) mismatch=none
+I 22:04:07.377 PANDANG landed 0 t=23.63 frame_t=23.63 nods=2
+I 22:04:07.867 PANDANG_TEST ignored_seat_cools WIN BACK on=22.100 landed=23.626 offset=1.526 (DWELL_S + [0, 0.026]) state=warm nodCount=2 model_nods=2 chimeCount=1
+I 22:04:07.869 PANDANG_TEST ignored_seat_cools OK attempt=1 t_left=2.091 warm@7.556 cooling@8.542 faded@15.521 chime@15.010 | frames=640 dt_mean=0.037 dt_p50=0.026 dt_max=0.345 fps=26.782 order(ctrl_before_recorder/after)=640/0
+I 22:04:07.874 I [DefaultLeafScenarioManager] [ 25.125s]PASSED: ignored_seat_cools
+I 22:04:12.007 PANDANG audio listener added on Camera Object
+I 22:04:12.007 PANDANG phase idle (ready)
+I 22:04:12.016 PANDANG start pose eye=(0.00,0.00,0.00) yaw=0.00
+I 22:04:12.452 PANDANG arc spawned seats=6 radius=250 yaw=0 bearings=-60,-36,-12,12,36,60
+I 22:04:12.458 PANDANG phase running (Start)
+I 22:04:14.173 PANDANG landed 0 t=1.72 frame_t=1.73 nods=1
+I 22:04:14.484 PANDANG_TEST seat_coverage_pass look 1 seat=0 on=0.203 landed=1.723 off=2.041 dwell_offset=1.520
+I 22:04:16.015 PANDANG landed 1 t=3.56 frame_t=3.57 nods=1
+I 22:04:16.320 PANDANG_TEST seat_coverage_pass look 2 seat=1 on=2.041 landed=3.561 off=3.877 dwell_offset=1.520
+I 22:04:17.858 PANDANG landed 2 t=5.40 frame_t=5.42 nods=1
+I 22:04:18.150 PANDANG_TEST seat_coverage_pass look 3 seat=2 on=3.877 landed=5.405 off=5.707 dwell_offset=1.527
+I 22:04:19.687 PANDANG landed 3 t=7.23 frame_t=7.24 nods=1
+I 22:04:19.990 PANDANG_TEST seat_coverage_pass look 4 seat=3 on=5.707 landed=7.228 off=7.548 dwell_offset=1.521
+I 22:04:21.557 PANDANG landed 4 t=9.11 frame_t=9.11 nods=1
+I 22:04:21.874 PANDANG_TEST seat_coverage_pass look 5 seat=4 on=7.548 landed=9.112 off=9.431 dwell_offset=1.564
+I 22:04:23.410 PANDANG landed 5 t=10.95 frame_t=10.97 nods=1
+I 22:04:23.696 PANDANG_TEST seat_coverage_pass look 6 seat=5 on=9.431 landed=10.953 off=11.254 dwell_offset=1.522
+I 22:04:25.221 PANDANG landed 0 t=12.78 frame_t=12.78 nods=2
+I 22:04:25.538 PANDANG_TEST seat_coverage_pass look 7 seat=0 on=11.254 landed=12.776 off=13.095 dwell_offset=1.522
+I 22:04:27.065 PANDANG landed 1 t=14.62 frame_t=14.62 nods=2
+I 22:04:27.378 PANDANG_TEST seat_coverage_pass look 8 seat=1 on=13.095 landed=14.616 off=14.935 dwell_offset=1.521
+I 22:04:28.906 PANDANG landed 2 t=16.46 frame_t=16.46 nods=2
+I 22:04:29.218 PANDANG_TEST seat_coverage_pass look 9 seat=2 on=14.935 landed=16.462 off=16.775 dwell_offset=1.527
+I 22:04:30.742 PANDANG landed 3 t=18.29 frame_t=18.30 nods=2
+I 22:04:31.059 PANDANG_TEST seat_coverage_pass look 10 seat=3 on=16.775 landed=18.294 off=18.616 dwell_offset=1.518
+I 22:04:32.603 PANDANG landed 4 t=20.14 frame_t=20.16 nods=2
+I 22:04:32.897 PANDANG_TEST seat_coverage_pass look 11 seat=4 on=18.616 landed=20.141 off=20.455 dwell_offset=1.525
+I 22:04:34.439 PANDANG landed 5 t=21.98 frame_t=22.00 nods=2
+I 22:04:34.726 PANDANG_TEST seat_coverage_pass look 12 seat=5 on=20.455 landed=21.976 off=22.283 dwell_offset=1.522
+I 22:04:36.264 PANDANG landed 0 t=23.80 frame_t=23.82 nods=3
+I 22:04:36.558 PANDANG_TEST seat_coverage_pass look 13 seat=0 on=22.283 landed=23.804 off=24.115 dwell_offset=1.520
+I 22:04:38.086 PANDANG landed 1 t=25.64 frame_t=25.64 nods=3
+I 22:04:38.393 PANDANG_TEST seat_coverage_pass look 14 seat=1 on=24.115 landed=25.636 off=25.951 dwell_offset=1.522
+I 22:04:39.935 PANDANG landed 2 t=27.47 frame_t=27.49 nods=3
+I 22:04:40.222 PANDANG_TEST seat_coverage_pass look 15 seat=2 on=25.951 landed=27.472 off=27.779 dwell_offset=1.521
+I 22:04:41.754 PANDANG landed 3 t=29.30 frame_t=29.31 nods=3
+I 22:04:42.055 PANDANG_TEST seat_coverage_pass look 16 seat=3 on=27.779 landed=29.299 off=29.612 dwell_offset=1.520
+I 22:04:43.587 PANDANG landed 4 t=31.14 frame_t=31.14 nods=3
+I 22:04:43.898 PANDANG_TEST seat_coverage_pass look 17 seat=4 on=29.612 landed=31.140 off=31.455 dwell_offset=1.528
+I 22:04:45.437 PANDANG landed 5 t=32.98 frame_t=32.99 nods=3
+I 22:04:45.722 PANDANG_TEST seat_coverage_pass look 18 seat=5 on=31.455 landed=32.976 off=33.279 dwell_offset=1.521
+I 22:04:47.259 PANDANG landed 0 t=34.81 frame_t=34.82 nods=4
+I 22:04:47.565 PANDANG_TEST seat_coverage_pass look 19 seat=0 on=33.279 landed=34.807 off=35.123 dwell_offset=1.528
+I 22:04:49.099 PANDANG landed 1 t=36.64 frame_t=36.66 nods=4
+I 22:04:49.387 PANDANG_TEST seat_coverage_pass look 20 seat=1 on=35.123 landed=36.643 off=36.944 dwell_offset=1.520
+I 22:04:50.919 PANDANG landed 2 t=38.47 frame_t=38.48 nods=4
+I 22:04:51.230 PANDANG_TEST seat_coverage_pass look 21 seat=2 on=36.944 landed=38.471 off=38.787 dwell_offset=1.527
+I 22:04:52.753 PANDANG landed 3 t=40.31 frame_t=40.31 nods=4
+I 22:04:53.059 PANDANG_TEST seat_coverage_pass look 22 seat=3 on=38.787 landed=40.309 off=40.616 dwell_offset=1.522
+I 22:04:54.587 PANDANG landed 4 t=42.13 frame_t=42.14 nods=4
+I 22:04:54.898 PANDANG_TEST seat_coverage_pass look 23 seat=4 on=40.616 landed=42.134 off=42.455 dwell_offset=1.517
+I 22:04:56.455 PANDANG landed 5 t=43.98 frame_t=44.01 nods=4
+I 22:04:56.746 PANDANG_TEST seat_coverage_pass look 24 seat=5 on=42.455 landed=43.977 off=44.301 dwell_offset=1.522
+I 22:04:58.308 PANDANG landed 0 t=45.86 frame_t=45.86 nods=5
+I 22:04:58.612 PANDANG_TEST seat_coverage_pass look 25 seat=0 on=44.301 landed=45.864 off=46.167 dwell_offset=1.563
+I 22:05:00.179 PANDANG landed 1 t=47.72 frame_t=47.74 nods=5
+I 22:05:00.492 PANDANG_TEST seat_coverage_pass look 26 seat=1 on=46.167 landed=47.720 off=48.040 dwell_offset=1.552
+I 22:05:02.097 PANDANG landed 2 t=49.62 frame_t=49.65 nods=5
+I 22:05:02.417 PANDANG_TEST seat_coverage_pass look 27 seat=2 on=48.040 landed=49.617 off=49.969 dwell_offset=1.578
+I 22:05:04.038 PANDANG landed 3 t=51.53 frame_t=51.59 nods=5
+I 22:05:04.311 PANDANG_TEST seat_coverage_pass look 28 seat=3 on=49.969 landed=51.533 off=51.867 dwell_offset=1.565
+I 22:05:05.894 PANDANG landed 4 t=53.42 frame_t=53.45 nods=5
+I 22:05:06.194 PANDANG_TEST seat_coverage_pass look 29 seat=4 on=51.867 landed=53.423 off=53.750 dwell_offset=1.556
+I 22:05:07.752 PANDANG landed 5 t=55.29 frame_t=55.31 nods=5
+I 22:05:08.100 PANDANG_TEST seat_coverage_pass look 30 seat=5 on=53.750 landed=55.294 off=55.654 dwell_offset=1.544
+I 22:05:09.694 PANDANG landed 0 t=57.20 frame_t=57.25 nods=6
+I 22:05:09.989 PANDANG_TEST seat_coverage_pass look 31 seat=0 on=55.654 landed=57.204 off=57.545 dwell_offset=1.550
+I 22:05:11.627 PANDANG landed 1 t=59.11 frame_t=59.18 nods=6
+I 22:05:11.856 PANDANG_TEST seat_coverage_pass look 32 seat=1 on=57.545 landed=59.106 off=59.411 dwell_offset=1.561
+I 22:05:13.435 PANDANG landed 2 t=60.96 frame_t=60.99 nods=6
+I 22:05:13.723 PANDANG_TEST seat_coverage_pass look 33 seat=2 on=59.411 landed=60.964 off=61.278 dwell_offset=1.552
+I 22:05:15.299 PANDANG landed 3 t=62.83 frame_t=62.86 nods=6
+I 22:05:15.601 PANDANG_TEST seat_coverage_pass look 34 seat=3 on=61.278 landed=62.831 off=63.157 dwell_offset=1.552
+I 22:05:17.195 PANDANG landed 4 t=64.72 frame_t=64.75 nods=6
+I 22:05:17.497 PANDANG_TEST seat_coverage_pass look 35 seat=4 on=63.157 landed=64.716 off=65.054 dwell_offset=1.559
+I 22:05:19.114 PANDANG landed 5 t=66.61 frame_t=66.67 nods=6
+I 22:05:19.386 PANDANG_TEST seat_coverage_pass look 36 seat=5 on=65.054 landed=66.608 off=66.938 dwell_offset=1.554
+I 22:05:20.989 PANDANG landed 0 t=68.49 frame_t=68.55 nods=7
+I 22:05:21.256 PANDANG_TEST seat_coverage_pass look 37 seat=0 on=66.938 landed=68.494 off=68.811 dwell_offset=1.557
+I 22:05:22.837 PANDANG landed 1 t=70.38 frame_t=70.39 nods=7
+I 22:05:23.163 PANDANG_TEST seat_coverage_pass look 38 seat=1 on=68.811 landed=70.379 off=70.718 dwell_offset=1.568
+I 22:05:25.104 PANDANG landed 2 t=72.27 frame_t=72.66 nods=7
+I 22:05:25.152 PANDANG_TEST seat_coverage_pass look 39 seat=2 on=70.718 landed=72.274 off=72.707 dwell_offset=1.556
+I 22:05:26.709 PANDANG landed 3 t=74.26 frame_t=74.27 nods=7
+I 22:05:27.010 PANDANG_TEST seat_coverage_pass look 40 seat=3 on=72.707 landed=74.263 off=74.565 dwell_offset=1.556
+I 22:05:28.684 PANDANG landed 4 t=76.13 frame_t=76.24 nods=7
+I 22:05:28.913 PANDANG_TEST seat_coverage_pass look 41 seat=4 on=74.565 landed=76.129 off=76.462 dwell_offset=1.564
+I 22:05:30.672 PANDANG landed 5 t=78.22 frame_t=78.23 nods=7
+I 22:05:30.999 PANDANG_TEST seat_coverage_pass look 42 seat=5 on=76.462 landed=78.216 off=78.554 dwell_offset=1.754
+I 22:05:32.613 PANDANG landed 0 t=80.11 frame_t=80.16 nods=8
+I 22:05:32.904 PANDANG_TEST seat_coverage_pass look 43 seat=0 on=78.554 landed=80.106 off=80.456 dwell_offset=1.551
+I 22:05:34.723 PANDANG landed 1 t=82.24 frame_t=82.28 nods=8
+I 22:05:34.987 PANDANG_TEST seat_coverage_pass look 44 seat=1 on=80.456 landed=82.238 off=82.543 dwell_offset=1.782
+I 22:05:36.701 PANDANG landed 2 t=84.19 frame_t=84.26 nods=8
+I 22:05:36.955 PANDANG_TEST seat_coverage_pass look 45 seat=2 on=82.543 landed=84.188 off=84.512 dwell_offset=1.645
+I 22:05:38.605 PANDANG landed 3 t=86.11 frame_t=86.16 nods=8
+I 22:05:38.954 PANDANG_TEST seat_coverage_pass look 46 seat=3 on=84.512 landed=86.115 off=86.498 dwell_offset=1.603
+I 22:05:40.575 PANDANG landed 4 t=88.10 frame_t=88.13 nods=8
+I 22:05:40.904 PANDANG_TEST seat_coverage_pass look 47 seat=4 on=86.498 landed=88.097 off=88.459 dwell_offset=1.600
+I 22:05:42.590 PANDANG landed 5 t=90.01 frame_t=90.15 nods=8
+I 22:05:42.812 PANDANG_TEST seat_coverage_pass look 48 seat=5 on=88.459 landed=90.008 off=90.368 dwell_offset=1.549
+I 22:05:43.331 PANDANG applause count=1
+I 22:05:43.331 PANDANG phase debrief (End) T=90.69 coverage=0.88 number=88% pass=true glow=0.93,0.91,0.89,0.87,0.85,0.83
+I 22:05:43.380 PANDANG_TEST seat_coverage_pass looks=48 per_seat=8,8,8,8,8,8 end_pressed_from_t=90.368 T=90.690 | frames=2641 dt_mean=0.034 dt_p50=0.022 dt_max=0.399 fps=29.151 order(ctrl_before_recorder/after)=2641/0
+I 22:05:43.380 PANDANG_TEST seat_coverage_pass DEBRIEF coverage=0.882 pass=true number=88% glow=0.931,0.913,0.893,0.872,0.851,0.830 applause=1 label=Rehearse again
+I 22:05:43.380 PANDANG_TEST seat_coverage_pass seat 0 glow=0.931 displayed=0.931 cheerCount=1 pulseCount=0 visual=debrief
+I 22:05:43.380 PANDANG_TEST seat_coverage_pass seat 1 glow=0.913 displayed=0.913 cheerCount=1 pulseCount=0 visual=debrief
+I 22:05:43.380 PANDANG_TEST seat_coverage_pass seat 2 glow=0.893 displayed=0.893 cheerCount=1 pulseCount=0 visual=debrief
+I 22:05:43.380 PANDANG_TEST seat_coverage_pass seat 3 glow=0.872 displayed=0.872 cheerCount=1 pulseCount=0 visual=debrief
+I 22:05:43.381 PANDANG_TEST seat_coverage_pass seat 4 glow=0.851 displayed=0.851 cheerCount=1 pulseCount=0 visual=debrief
+I 22:05:43.381 PANDANG_TEST seat_coverage_pass seat 5 glow=0.830 displayed=0.830 cheerCount=1 pulseCount=0 visual=debrief
+I 22:05:43.381 PANDANG_TEST seat_coverage_pass OK coverage=0.882 number=88% T=90.690 looks=48
+I 22:05:43.382 I [DefaultLeafScenarioManager] [ 91.303s]PASSED: seat_coverage_pass
+I 22:05:47.195 PANDANG audio listener added on Camera Object
+I 22:05:47.196 PANDANG phase idle (ready)
+I 22:05:47.206 PANDANG start pose eye=(0.00,0.00,0.00) yaw=0.00
+I 22:05:47.666 PANDANG arc spawned seats=6 radius=250 yaw=0 bearings=-60,-36,-12,12,36,60
+I 22:05:47.673 PANDANG phase running (Start)
+I 22:05:49.389 PANDANG landed 0 t=1.73 frame_t=1.73 nods=1
+I 22:05:49.683 PANDANG_TEST seat_coverage_fail_reset look 1 seat=0 on=0.206 landed=1.728 off=2.028 dwell_offset=1.522
+I 22:05:51.209 PANDANG landed 1 t=3.55 frame_t=3.55 nods=1
+I 22:05:51.521 PANDANG_TEST seat_coverage_fail_reset look 2 seat=1 on=2.028 landed=3.548 off=3.867 dwell_offset=1.520
+I 22:05:53.052 PANDANG landed 2 t=5.39 frame_t=5.40 nods=1
+I 22:05:53.356 PANDANG_TEST seat_coverage_fail_reset look 3 seat=2 on=3.867 landed=5.388 off=5.702 dwell_offset=1.522
+I 22:05:54.882 PANDANG landed 0 t=7.22 frame_t=7.23 nods=2
+I 22:05:55.187 PANDANG_TEST seat_coverage_fail_reset look 4 seat=0 on=5.702 landed=7.221 off=7.532 dwell_offset=1.519
+I 22:05:56.718 PANDANG landed 1 t=9.05 frame_t=9.06 nods=2
+I 22:05:57.009 PANDANG_TEST seat_coverage_fail_reset look 5 seat=1 on=7.532 landed=9.054 off=9.354 dwell_offset=1.522
+I 22:05:58.543 PANDANG landed 2 t=10.88 frame_t=10.89 nods=2
+I 22:05:58.835 PANDANG_TEST seat_coverage_fail_reset look 6 seat=2 on=9.354 landed=10.876 off=11.180 dwell_offset=1.522
+I 22:06:00.365 PANDANG landed 0 t=12.70 frame_t=12.71 nods=3
+I 22:06:00.678 PANDANG_TEST seat_coverage_fail_reset look 7 seat=0 on=11.180 landed=12.701 off=13.023 dwell_offset=1.521
+I 22:06:02.215 PANDANG landed 1 t=14.54 frame_t=14.56 nods=3
+I 22:06:02.519 PANDANG_TEST seat_coverage_fail_reset look 8 seat=1 on=13.023 landed=14.544 off=14.865 dwell_offset=1.521
+I 22:06:02.679 PANDANG faded 3 t=15.02 chimes=1
+I 22:06:02.679 PANDANG faded 4 t=15.02 chimes=1
+I 22:06:02.679 PANDANG faded 5 t=15.02 chimes=1
+I 22:06:02.679 PANDANG chime played seat=3 t=15.02 queued=2
+I 22:06:03.500 PANDANG chime played seat=4 t=15.84 queued=1
+I 22:06:04.057 PANDANG landed 2 t=16.39 frame_t=16.40 nods=3
+I 22:06:04.310 PANDANG chime played seat=5 t=16.66 queued=0
+I 22:06:04.357 PANDANG_TEST seat_coverage_fail_reset look 9 seat=2 on=14.865 landed=16.386 off=16.702 dwell_offset=1.522
+I 22:06:05.890 PANDANG landed 0 t=18.22 frame_t=18.24 nods=4
+I 22:06:06.184 PANDANG_TEST seat_coverage_fail_reset look 10 seat=0 on=16.702 landed=18.222 off=18.529 dwell_offset=1.520
+I 22:06:07.758 PANDANG landed 1 t=20.05 frame_t=20.10 nods=4
+I 22:06:08.044 PANDANG_TEST seat_coverage_fail_reset look 11 seat=1 on=18.529 landed=20.050 off=20.389 dwell_offset=1.521
+I 22:06:09.582 PANDANG landed 2 t=21.92 frame_t=21.93 nods=4
+I 22:06:09.889 PANDANG_TEST seat_coverage_fail_reset look 12 seat=2 on=20.389 landed=21.921 off=22.234 dwell_offset=1.533
+I 22:06:11.425 PANDANG landed 0 t=23.77 frame_t=23.77 nods=5
+I 22:06:11.738 PANDANG_TEST seat_coverage_fail_reset look 13 seat=0 on=22.234 landed=23.766 off=24.083 dwell_offset=1.532
+I 22:06:13.278 PANDANG landed 1 t=25.60 frame_t=25.62 nods=5
+I 22:06:13.586 PANDANG_TEST seat_coverage_fail_reset look 14 seat=1 on=24.083 landed=25.604 off=25.931 dwell_offset=1.521
+I 22:06:15.125 PANDANG landed 2 t=27.45 frame_t=27.47 nods=5
+I 22:06:15.415 PANDANG_TEST seat_coverage_fail_reset look 15 seat=2 on=25.931 landed=27.451 off=27.760 dwell_offset=1.520
+I 22:06:16.950 PANDANG landed 0 t=29.28 frame_t=29.30 nods=6
+I 22:06:17.235 PANDANG_TEST seat_coverage_fail_reset look 16 seat=0 on=27.760 landed=29.280 off=29.580 dwell_offset=1.520
+I 22:06:18.766 PANDANG landed 1 t=31.10 frame_t=31.11 nods=6
+I 22:06:19.067 PANDANG_TEST seat_coverage_fail_reset look 17 seat=1 on=29.580 landed=31.102 off=31.412 dwell_offset=1.522
+I 22:06:20.592 PANDANG landed 2 t=32.93 frame_t=32.94 nods=6
+I 22:06:20.898 PANDANG_TEST seat_coverage_fail_reset look 18 seat=2 on=31.412 landed=32.933 off=33.242 dwell_offset=1.521
+I 22:06:22.430 PANDANG landed 0 t=34.77 frame_t=34.77 nods=7
+I 22:06:22.746 PANDANG_TEST seat_coverage_fail_reset look 19 seat=0 on=33.242 landed=34.773 off=35.091 dwell_offset=1.530
+I 22:06:24.270 PANDANG landed 1 t=36.61 frame_t=36.61 nods=7
+I 22:06:24.569 PANDANG_TEST seat_coverage_fail_reset look 20 seat=1 on=35.091 landed=36.613 off=36.914 dwell_offset=1.522
+I 22:06:26.109 PANDANG landed 2 t=38.44 frame_t=38.45 nods=7
+I 22:06:26.405 PANDANG_TEST seat_coverage_fail_reset look 21 seat=2 on=36.914 landed=38.437 off=38.750 dwell_offset=1.523
+I 22:06:27.953 PANDANG landed 0 t=40.28 frame_t=40.30 nods=8
+I 22:06:28.238 PANDANG_TEST seat_coverage_fail_reset look 22 seat=0 on=38.750 landed=40.279 off=40.583 dwell_offset=1.529
+I 22:06:29.782 PANDANG landed 1 t=42.11 frame_t=42.13 nods=8
+I 22:06:30.077 PANDANG_TEST seat_coverage_fail_reset look 23 seat=1 on=40.583 landed=42.107 off=42.422 dwell_offset=1.524
+I 22:06:31.606 PANDANG landed 2 t=43.94 frame_t=43.95 nods=8
+I 22:06:31.915 PANDANG_TEST seat_coverage_fail_reset look 24 seat=2 on=42.422 landed=43.943 off=44.260 dwell_offset=1.521
+I 22:06:33.439 PANDANG landed 0 t=45.78 frame_t=45.78 nods=9
+I 22:06:33.755 PANDANG_TEST seat_coverage_fail_reset look 25 seat=0 on=44.260 landed=45.782 off=46.100 dwell_offset=1.522
+I 22:06:35.284 PANDANG landed 1 t=47.63 frame_t=47.63 nods=9
+I 22:06:35.587 PANDANG_TEST seat_coverage_fail_reset look 26 seat=1 on=46.100 landed=47.627 off=47.932 dwell_offset=1.527
+I 22:06:37.120 PANDANG landed 2 t=49.45 frame_t=49.46 nods=9
+I 22:06:37.421 PANDANG_TEST seat_coverage_fail_reset look 27 seat=2 on=47.932 landed=49.454 off=49.766 dwell_offset=1.522
+I 22:06:38.956 PANDANG landed 0 t=51.29 frame_t=51.30 nods=10
+I 22:06:39.244 PANDANG_TEST seat_coverage_fail_reset look 28 seat=0 on=49.766 landed=51.286 off=51.588 dwell_offset=1.520
+I 22:06:40.793 PANDANG landed 1 t=53.11 frame_t=53.14 nods=10
+I 22:06:41.069 PANDANG_TEST seat_coverage_fail_reset look 29 seat=1 on=51.588 landed=53.111 off=53.414 dwell_offset=1.523
+I 22:06:42.608 PANDANG landed 2 t=54.94 frame_t=54.95 nods=10
+I 22:06:42.897 PANDANG_TEST seat_coverage_fail_reset look 30 seat=2 on=53.414 landed=54.936 off=55.241 dwell_offset=1.523
+I 22:06:44.442 PANDANG landed 0 t=56.76 frame_t=56.79 nods=11
+I 22:06:44.735 PANDANG_TEST seat_coverage_fail_reset look 31 seat=0 on=55.241 landed=56.762 off=57.080 dwell_offset=1.521
+I 22:06:46.269 PANDANG landed 1 t=58.61 frame_t=58.61 nods=11
+I 22:06:46.580 PANDANG_TEST seat_coverage_fail_reset look 32 seat=1 on=57.080 landed=58.610 off=58.924 dwell_offset=1.529
+I 22:06:48.102 PANDANG landed 2 t=60.45 frame_t=60.45 nods=11
+I 22:06:48.425 PANDANG_TEST seat_coverage_fail_reset look 33 seat=2 on=58.924 landed=60.445 off=60.769 dwell_offset=1.521
+I 22:06:48.538 PANDANG phase debrief (End) T=60.88 coverage=0.47 number=47% pass=false glow=0.97,0.94,0.91,0.00,0.00,0.00
+I 22:06:48.594 PANDANG_TEST seat_coverage_fail_reset kept=0,1,2 ignored=3,4,5 looks=33 T=60.880 | frames=2681 dt_mean=0.023 dt_p50=0.021 dt_max=0.086 fps=44.084 order(ctrl_before_recorder/after)=2681/0
+I 22:06:48.595 PANDANG_TEST seat_coverage_fail_reset DEBRIEF coverage=0.471 pass=false number=47% glow=0.972,0.942,0.911,0.000,0.000,0.000 dim=false,false,false,true,true,true applause=0
+I 22:06:48.595 PANDANG_TEST seat_coverage_fail_reset ignored seat 3 glow=0.000 pulseCount=1 nodCount=0
+I 22:06:48.595 PANDANG_TEST seat_coverage_fail_reset ignored seat 4 glow=0.000 pulseCount=1 nodCount=0
+I 22:06:48.595 PANDANG_TEST seat_coverage_fail_reset ignored seat 5 glow=0.000 pulseCount=1 nodCount=0
+I 22:06:48.595 PANDANG_TEST seat_coverage_fail_reset kept seat 0 glow=0.972 pulseCount=0 nodCount=11
+I 22:06:48.596 PANDANG_TEST seat_coverage_fail_reset kept seat 1 glow=0.942 pulseCount=0 nodCount=11
+I 22:06:48.596 PANDANG_TEST seat_coverage_fail_reset kept seat 2 glow=0.911 pulseCount=0 nodCount=11
+I 22:06:48.712 PANDANG phase running (Rehearse again)
+I 22:06:48.763 PANDANG_TEST seat_coverage_fail_reset RESET displayed/model glow=0.000/0.000,0.000/0.000,0.000/0.000,0.000/0.000,0.000/0.000,0.000/0.000 states=waiting,waiting,waiting,waiting,waiting,waiting label=End phase=running run_t=0.050
+I 22:06:48.763 PANDANG_TEST seat_coverage_fail_reset OK coverage=0.471 number=47% T=60.880 looks=33
+I 22:06:48.768 I [DefaultLeafScenarioManager] [ 61.503s]PASSED: seat_coverage_fail_reset
+I 22:06:55.752 PANDANG audio listener added on Camera Object
+I 22:06:55.753 PANDANG phase idle (ready)
+I 22:06:55.763 PANDANG start pose eye=(0.00,0.00,0.00) yaw=0.00
+I 22:06:56.398 PANDANG_TEST probe_viewrig_gaze RESULT viewrig_turn_deg=30 viewDir_moved_deg=29.15 viewDir_yaw_delta_deg=30.00 turned=true
+I 22:06:56.400 I [DefaultLeafScenarioManager] [  0.579s]PASSED: probe_viewrig_gaze
+I 22:06:57.026 PANDANG audio listener added on Camera Object
+I 22:06:57.026 PANDANG phase idle (ready)
+I 22:06:57.035 PANDANG start pose eye=(0.00,0.00,0.00) yaw=0.00
+I 22:07:00.005 PANDANG arc spawned seats=6 radius=250 yaw=0 bearings=-60,-36,-12,12,36,60
+I 22:07:00.038 PANDANG phase running (Start)
+I 22:07:00.276 PANDANG_TEST probe_ik_head RESULT avatar_ready=true head_max_turn_deg=8.31 phase=running trigger_error=none
+I 22:07:00.306 I [DefaultLeafScenarioManager] [  3.207s]PASSED: probe_ik_head

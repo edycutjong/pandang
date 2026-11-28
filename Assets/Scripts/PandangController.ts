@@ -75,6 +75,7 @@ export class PandangController extends BaseScriptComponent {
       print(LOG_TAG + " controller missing: " + missing.join(", "))
       return
     }
+    this.ensureAudioListener()
     this.button.onPress.add(() => this.onPress())
     this.debrief.hide()
     this.ready = true
@@ -115,6 +116,10 @@ export class PandangController extends BaseScriptComponent {
     const again = this._phase === "debrief"
     this.capturePose()
     this.seatArc.spawn(this.startPos, this.startYaw)
+    if (!this.seatArc.isSpawned()) {
+      print(LOG_TAG + " start refused: the seat arc did not spawn (see SeatArc log)")
+      return
+    }
     const seats: SceneObject[] = []
     for (let i = 0; i < this.seatArc.count(); i++) seats.push(this.seatArc.seat(i))
     this.cues.attach(seats, this.seatArc.getSceneObject()) // sources once; counters and queue reset every run
@@ -174,6 +179,7 @@ export class PandangController extends BaseScriptComponent {
     const aimed = resolveAim(this.gaze.viewOrigin(), this.gaze.viewDir(), this.seatArc.figures(), this.button.buttonRect())
     const res = this.model.step(dt, aimed)
     for (const i of res.landed) {
+      this.cues.cancel(i) // won back before its queued chime played: stay quiet
       const v = this.seatArc.listener(i)
       if (v) v.playNod()
       const at = this.model.lastContactS(i)
@@ -207,6 +213,16 @@ export class PandangController extends BaseScriptComponent {
       if (v) v.cheer(i * CHEER_STAGGER_S)
     }
     print(LOG_TAG + " applause count=" + this.cues.applauseCount)
+  }
+
+  /** Spatial chimes need an AudioListener on the head camera; add one if the scene has none. */
+  private ensureAudioListener(): void {
+    const cam = this.gaze.camera
+    if (!cam) return
+    const o = cam.getSceneObject()
+    if (o.getComponent("Component.AudioListenerComponent")) return
+    o.createComponent("Component.AudioListenerComponent")
+    print(LOG_TAG + " audio listener added on " + o.name)
   }
 
   private capturePose(): void {

@@ -1,8 +1,8 @@
 // ListenerView: the look of one seated listener (Listener_i), created at runtime by SeatArc.
 // Owns: the faceted body / head (ListenerHead_i, nod pivot) / glow core (ListenerGlow_i) / aim rim meshes,
 // colour + opacity per state, head lift, nod, bloom, debrief glow, the dim-seat pulse.
-// Inputs: build(index, unlitMaterial, seatObject) once, then render(...) every frame from the controller.
-// Readable for tests: aimProgress, visualState, opacity, nodCount, pulseCount.
+// Inputs: build(index, unlitMaterial, seatObject, seatMaterials) once, then render(...) every frame from the controller.
+// Readable for tests: aimProgress, visualState, opacity, nodCount, pulseCount, cheerCount (reset every run).
 // Must not: decide attention state (AttentionModel owns it) or read the camera.
 
 import {
@@ -81,7 +81,6 @@ export class ListenerView extends BaseScriptComponent {
   index = -1
 
   private built = false
-  private seatObj: SceneObject | null = null
   private bodyObj: SceneObject
   private headPivot: SceneObject
   private glowObj: SceneObject
@@ -109,7 +108,6 @@ export class ListenerView extends BaseScriptComponent {
     if (this.built) return
     this.built = true
     this.index = index
-    this.seatObj = seatObj
     this.seatMats = seatMats
 
     this.bodyObj = this.child("ListenerBody_" + index, this.sceneObject)

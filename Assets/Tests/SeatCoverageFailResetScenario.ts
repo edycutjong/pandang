@@ -72,6 +72,11 @@ export class SeatCoverageFailResetScenario extends Scenario {
         expect(glowObj ? glowObj.enabled : false, "ListenerGlow_" + i + " hidden").toBe(false)
         expect(v.pulseCount + v.nodCount + v.cheerCount, "listener " + i + " counters reset").toBe(0)
       }
+      const au = live.ctrl.audio()
+      expect(au.chimeCount.reduce((a, b) => a + b, 0), "chimeCount cleared after Rehearse again").toBe(0)
+      expect(au.applauseCount, "applauseCount after Rehearse again").toBe(0)
+      expect(au.playLog.length, "playLog cleared after Rehearse again").toBe(0)
+      expect(au.pending(), "no chime still queued after Rehearse again").toBe(0)
       expect(live.debrief.isShown(), "coverage number hidden").toBe(false)
       expect(live.label.text, "label after Rehearse again").toBe(LABELS.end)
       expect(live.ctrl.phase(), "phase after Rehearse again").toBe("running")

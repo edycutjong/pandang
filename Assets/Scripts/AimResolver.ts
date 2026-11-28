@@ -78,7 +78,8 @@ export function buttonHitDistance(origin: V3, dir: V3, b: ButtonRect): number {
   return t
 }
 
-export function resolveAim(origin: V3, dir: V3, figures: AimFigure[], buttonRect: ButtonRect | null): number | null {
+/** Index of the aimed figure (index = seat index; null entries are skipped, never compacted), or null. */
+export function resolveAim(origin: V3, dir: V3, figures: (AimFigure | null)[], buttonRect: ButtonRect | null): number | null {
   let best: number | null = null
   let bestErr = Infinity
   for (let i = 0; i < figures.length; i++) {
@@ -94,7 +95,7 @@ export function resolveAim(origin: V3, dir: V3, figures: AimFigure[], buttonRect
   if (buttonRect) {
     const t = buttonHitDistance(origin, dir, buttonRect)
     if (t > 0) {
-      const f = figures[best]
+      const f = figures[best] as AimFigure // non-null: best only ever indexes a non-null entry
       const dx = f.base.x - origin.x
       const dz = f.base.z - origin.z
       if (t < Math.sqrt(dx * dx + dz * dz)) return null // the button is in front of the figure

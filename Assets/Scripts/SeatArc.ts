@@ -117,12 +117,10 @@ export class SeatArc extends BaseScriptComponent {
     return this.toWorld(this.localSeatTop(i).add(new vec3(0, NECK_Y_CM + HEAD_D_CM / 2, 0)))
   }
 
-  figures(): AimFigure[] {
-    const out: AimFigure[] = []
-    for (let i = 0; i < this.listeners.length; i++) {
-      const f = this.figure(i)
-      if (f) out.push(f)
-    }
+  /** One entry per listener, index = seat index (a missing figure stays null, so later indices never shift). */
+  figures(): (AimFigure | null)[] {
+    const out: (AimFigure | null)[] = []
+    for (let i = 0; i < this.listeners.length; i++) out.push(this.figure(i))
     return out
   }
 

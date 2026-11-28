@@ -10,7 +10,7 @@ import {Scenario} from "Leaf.lspkg/Scenarios/scenario/Scenario"
 import {expect} from "Leaf.lspkg/Utils/common/Expect"
 import {findSceneObjectByName, waitUntil} from "Leaf.lspkg/Utils/common/Utils"
 import {PandangController} from "../Scripts/PandangController"
-import {ARC_RADIUS_CM, ARC_SPAN_DEG, BUTTON_DIST_CM, BUTTON_DROP_CM, LABELS, SEATS} from "../Scripts/PandangConfig"
+import {ARC_RADIUS_CM, ARC_SPAN_DEG, BUTTON_DIST_CM, BUTTON_DROP_CM, LABELS, MIN_PHASE_S, SEATS} from "../Scripts/PandangConfig"
 
 const TAG = "PANDANG_TEST start_spawns_arc"
 const WAIT_MS = 30000
@@ -70,6 +70,15 @@ export class StartSpawnsArcScenario extends Scenario {
 
     // 1. phase
     expect(ctrl.phase(), "phase after Start").toBe("running")
+    // 1b. double-click guard: a second press right after Start is ignored, so a fumbled click never ends a run at 0%
+    const age = ctrl.phaseAgeSeconds()
+    if (age < MIN_PHASE_S - 0.1) {
+      ctrl.onPress()
+      expect(ctrl.phase(), "phase after a second press " + age.toFixed(3) + " s after Start").toBe("running")
+      print(TAG + " double-click guard OK (second press at " + age.toFixed(3) + " s ignored)")
+    } else {
+      print(TAG + " double-click guard NOT CHECKED (a preview stall: phase age " + age.toFixed(3) + " s at the check)")
+    }
 
     // ---- the start pose: the controller's own, cross-checked against the world-locked button ----
     const origin = ctrl.startPose().pos

@@ -13,7 +13,7 @@ import {resolveAim} from "./AimResolver"
 import {DebriefUI} from "./DebriefUI"
 import {GazeSource} from "./GazeSource"
 import {MainButtonUI} from "./MainButtonUI"
-import {ANIM_DT_MAX_S, BUTTON_DIST_CM, BUTTON_DROP_CM, CHEER_STAGGER_S, LABELS, LOG_TAG, SEATS} from "./PandangConfig"
+import {ANIM_DT_MAX_S, BUTTON_DIST_CM, BUTTON_DROP_CM, CHEER_STAGGER_S, LABELS, LOG_TAG, MIN_PHASE_S, SEATS} from "./PandangConfig"
 import {SeatArc} from "./SeatArc"
 
 export type Phase = "idle" | "running" | "debrief"
@@ -55,6 +55,7 @@ export class PandangController extends BaseScriptComponent {
   private startYaw = 0
   private lastResult: DebriefResult | null = null
   private ready = false
+  private phaseChangedAt = -Infinity // Lens time of the last phase change (presses inside MIN_PHASE_S are ignored)
 
   onAwake(): void {
     this.createEvent("OnStartEvent").bind(() => this.onStart())
@@ -129,9 +130,19 @@ export class PandangController extends BaseScriptComponent {
     return this.button
   }
 
+  /** Seconds (Lens time) since the last phase change; Infinity before the first Start. */
+  phaseAgeSeconds(): number {
+    return getTime() - this.phaseChangedAt
+  }
+
   /** The one button: Start (idle) / End (running) / Rehearse again (debrief). */
   onPress(): void {
     if (!this.ready) return
+    const age = this.phaseAgeSeconds()
+    if (age < MIN_PHASE_S) {
+      print(LOG_TAG + " press ignored (" + this._phase + " began " + r2(age) + " s ago, < " + MIN_PHASE_S + " s)")
+      return
+    }
     if (this._phase === "running") this.endRun()
     else this.startRun()
   }
@@ -164,6 +175,7 @@ export class PandangController extends BaseScriptComponent {
     this.lastRunT = 0
     this.lastResult = null
     this._phase = "running"
+    this.phaseChangedAt = getTime()
     this.button.setLabel(LABELS.end)
     this.button.setDimmed(true)
     print(LOG_TAG + " phase running (" + (again ? "Rehearse again" : "Start") + ")")
@@ -175,6 +187,7 @@ export class PandangController extends BaseScriptComponent {
     this.frozenT = res.T
     this.lastResult = res
     this._phase = "debrief"
+    this.phaseChangedAt = getTime()
     this.debrief.show(res)
     for (let i = 0; i < this.seatArc.count(); i++) {
       const v = this.seatArc.listener(i)

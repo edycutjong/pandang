@@ -21,7 +21,7 @@ import {GazeSource} from "../Scripts/GazeSource"
 import {ListenerView} from "../Scripts/ListenerView"
 import {MainButtonUI} from "../Scripts/MainButtonUI"
 import {PandangController} from "../Scripts/PandangController"
-import {LABELS, SEATS} from "../Scripts/PandangConfig"
+import {LABELS, MIN_PHASE_S, SEATS} from "../Scripts/PandangConfig"
 import {SeatArc} from "../Scripts/SeatArc"
 
 export const WAIT_MS = 60000 // generous: a single preview stall can last 3-24 s
@@ -340,6 +340,8 @@ export class Live {
       WAIT_MS,
       () => "no enabled Interactable on MainButton"
     )
+    // the controller ignores a press inside MIN_PHASE_S of the last phase change (double-click guard): wait it out
+    await waitUntil(() => this.ctrl.phaseAgeSeconds() >= MIN_PHASE_S + 0.05, WAIT_MS, () => "phase age " + this.ctrl.phaseAgeSeconds())
     await this.interactor.trigger(button)
     await waitUntil(() => this.ctrl.phase() === expectPhase, WAIT_MS, () => "phase is " + this.ctrl.phase() + ", want " + expectPhase)
   }

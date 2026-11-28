@@ -35,6 +35,7 @@ export const BUTTON_PLATE_ALPHA = 0.15 // idle plate opacity
 export const BUTTON_PLATE_AIMED_ALPHA = 0.3 // plate opacity while hovered / aimed
 export const BUTTON_DIMMED = 0.5 // whole-button opacity during a run (rubric P1d, F3: 0.35 left the End glyph hard to read)
 export const BUTTON_PRESS_S = 0.25 // press highlight duration
+export const MIN_PHASE_S = 1.0 // a press this soon after Start / End / Rehearse again is ignored (a double click never ends a run at 0%)
 export const BUTTON_PRESS_SCALE = 0.96
 export const LABEL_BOX_W_CM = 26
 export const LABEL_BOX_H_CM = 11

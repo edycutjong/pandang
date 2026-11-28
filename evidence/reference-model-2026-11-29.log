@@ -1,0 +1,26 @@
+# tests/reference/check-fixtures.sh and attention_ref.py --pace, run 2026-11-29 on HEAD 32f0c35 + this commit's tests/reference/ (python3 3.11.1)
+$ tests/reference/check-fixtures.sh
+OK: Assets/Tests/AttentionFixtures.ts is byte-identical to attention_ref.py --json output
+
+$ python3 tests/reference/attention_ref.py --pace   # look = hold per listener; each turn adds 0.4 s
+N=6 cool=8.0 fade=15.0 ignore_half_order=[0, 1, 2, 1]
+P_round_robin_1.8s_45s       cov=0.7393 pass=True  dim=[4, 5] chimes=0
+P_round_robin_1.8s_60s       cov=0.7717 pass=True  dim=[5] chimes=0
+P_round_robin_1.8s_90s       cov=0.8040 pass=True  dim=[] chimes=0
+P_round_robin_2.0s_45s       cov=0.6997 pass=False dim=[3, 4, 5] chimes=0
+P_round_robin_2.0s_60s       cov=0.7316 pass=True  dim=[4, 5] chimes=0
+P_round_robin_2.0s_90s       cov=0.7634 pass=True  dim=[] chimes=0
+P_round_robin_2.5s_45s       cov=0.6067 pass=False dim=[1, 2, 3, 4, 5] chimes=11
+P_round_robin_2.5s_60s       cov=0.6339 pass=False dim=[1, 2, 3, 4, 5] chimes=16
+P_round_robin_2.5s_90s       cov=0.6625 pass=False dim=[1, 2, 3, 4, 5] chimes=26
+P_round_robin_3.0s_45s       cov=0.5389 pass=False dim=[0, 1, 2, 3, 4, 5] chimes=10
+P_round_robin_3.0s_60s       cov=0.5626 pass=False dim=[0, 1, 2, 3, 4, 5] chimes=15
+P_round_robin_3.0s_90s       cov=0.5874 pass=False dim=[0, 1, 2, 3, 4, 5] chimes=24
+P_round_robin_4.0s_45s       cov=0.4485 pass=False dim=[0, 1, 2, 3, 4, 5] chimes=9
+P_round_robin_4.0s_60s       cov=0.4685 pass=False dim=[0, 1, 2, 3, 4, 5] chimes=13
+P_round_robin_4.0s_90s       cov=0.4884 pass=False dim=[0, 1, 2, 3, 4, 5] chimes=20
+P_ignore_half_1.8s_45s       cov=0.4528 pass=False dim=[3, 4, 5] chimes=3
+P_ignore_half_1.8s_60s       cov=0.4644 pass=False dim=[3, 4, 5] chimes=3
+P_ignore_half_3.0s_45s       cov=0.4177 pass=False dim=[3, 4, 5] chimes=3
+P_ignore_half_3.0s_60s       cov=0.4314 pass=False dim=[3, 4, 5] chimes=3
+P_stare_one_60s              cov=0.1611 pass=False dim=[0, 1, 3, 4, 5] chimes=5

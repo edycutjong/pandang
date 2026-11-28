@@ -26,7 +26,7 @@ metaInfo:
   lensClientCompatibilities:
     - Spectacles
   platformBundlesEnabled: false
-  iconHash: 545febae48332da3d69ab9d068d73f50
+  iconHash: d695448751cad65df966799a9db956bc
   videoPreviewHash: ""
   localizationsHash: ""
   fromTemplateName: Base Template

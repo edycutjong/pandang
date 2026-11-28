@@ -1,4 +1,4 @@
-// DebriefView: the one big coverage number (CoverageNumber), hidden until End.
+// DebriefUI: the one big coverage number (CoverageNumber), hidden until End.
 // Owns: show(result) / hide(), the floored whole-percent text, its colour (amber on a pass, linen otherwise),
 // and the glows it displayed (displayedGlow(i)) for tests.
 // Inputs: coverageText (the Text on CoverageNumber; found on this object if empty), numberFont.
@@ -8,8 +8,8 @@ import {DebriefResult} from "./AttentionModel"
 import {AFTER, DIGIT_CM, INK, LOG_TAG, NUMBER_TEXT_SIZE, TEXT_SIZE_PER_CAP_CM, rgb} from "./PandangConfig"
 
 @component
-export class DebriefView extends BaseScriptComponent {
-  @ui.label('<span style="color: #60A5FA;">DebriefView – the coverage number</span>')
+export class DebriefUI extends BaseScriptComponent {
+  @ui.label('<span style="color: #60A5FA;">DebriefUI – the coverage number</span>')
   @ui.separator
   @ui.group_start("References")
   @input
@@ -28,7 +28,7 @@ export class DebriefView extends BaseScriptComponent {
   onAwake(): void {
     if (!this.coverageText) this.coverageText = this.sceneObject.getComponent("Component.Text") as Text
     if (!this.coverageText) {
-      print(LOG_TAG + " DebriefView: CoverageNumber has no Text")
+      print(LOG_TAG + " DebriefUI: CoverageNumber has no Text")
       return
     }
     const t = this.coverageText
@@ -55,7 +55,7 @@ export class DebriefView extends BaseScriptComponent {
     this.glows = result.glow.slice()
     this.shown = true
     if (!this.coverageText) return
-    this.coverageText.text = DebriefView.format(result.coverage)
+    this.coverageText.text = DebriefUI.format(result.coverage)
     const c = rgb(result.pass ? AFTER : INK)
     this.coverageText.textFill.color = new vec4(c[0], c[1], c[2], 1)
     this.coverageText.enabled = true

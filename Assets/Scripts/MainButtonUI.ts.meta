@@ -48,7 +48,7 @@
     -
       {}
   InputLines:
-    - '// @ui {"widget":"label", "label":"<span style=\"color: #60A5FA;\">MainButtonView – Start / End / Rehearse again</span>"}'
+    - '// @ui {"widget":"label", "label":"<span style=\"color: #60A5FA;\">MainButtonUI – Start / End / Rehearse again</span>"}'
     - '// @ui {"widget":"separator"}'
     - '// @ui {"widget":"group_start", "label":"References"}'
     - '// @input Component.Text labelText {"hint":"Text on the MainButtonLabel child (found by name if empty)"}'

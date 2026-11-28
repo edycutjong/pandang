@@ -9,9 +9,9 @@
 
 import {AttentionModel, DebriefResult} from "./AttentionModel"
 import {resolveAim} from "./AimResolver"
-import {DebriefView} from "./DebriefView"
+import {DebriefUI} from "./DebriefUI"
 import {GazeSource} from "./GazeSource"
-import {MainButtonView} from "./MainButtonView"
+import {MainButtonUI} from "./MainButtonUI"
 import {ANIM_DT_MAX_S, BUTTON_DIST_CM, BUTTON_DROP_CM, LABELS, LOG_TAG, SEATS} from "./PandangConfig"
 import {SeatArc} from "./SeatArc"
 
@@ -36,12 +36,12 @@ export class PandangController extends BaseScriptComponent {
   seatArc: SeatArc
   @input
   @allowUndefined
-  @hint("MainButtonView on MainButton (found by name if empty)")
-  button: MainButtonView
+  @hint("MainButtonUI on MainButton (found by name if empty)")
+  button: MainButtonUI
   @input
   @allowUndefined
-  @hint("DebriefView on CoverageNumber (found by name if empty)")
-  debrief: DebriefView
+  @hint("DebriefUI on CoverageNumber (found by name if empty)")
+  debrief: DebriefUI
   @ui.group_end
 
   private model = new AttentionModel(SEATS)
@@ -62,13 +62,13 @@ export class PandangController extends BaseScriptComponent {
   private onStart(): void {
     if (!this.gaze) this.gaze = this.discover<GazeSource>("ViewRig", GazeSource.getTypeName())
     if (!this.seatArc) this.seatArc = this.discover<SeatArc>("SeatArc", SeatArc.getTypeName())
-    if (!this.button) this.button = this.discover<MainButtonView>("MainButton", MainButtonView.getTypeName())
-    if (!this.debrief) this.debrief = this.discover<DebriefView>("CoverageNumber", DebriefView.getTypeName())
+    if (!this.button) this.button = this.discover<MainButtonUI>("MainButton", MainButtonUI.getTypeName())
+    if (!this.debrief) this.debrief = this.discover<DebriefUI>("CoverageNumber", DebriefUI.getTypeName())
     const missing: string[] = []
     if (!this.gaze) missing.push("GazeSource")
     if (!this.seatArc) missing.push("SeatArc")
-    if (!this.button) missing.push("MainButtonView")
-    if (!this.debrief) missing.push("DebriefView")
+    if (!this.button) missing.push("MainButtonUI")
+    if (!this.debrief) missing.push("DebriefUI")
     if (missing.length > 0) {
       print(LOG_TAG + " controller missing: " + missing.join(", "))
       return

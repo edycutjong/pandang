@@ -10,7 +10,11 @@ import {
   BEFORE,
   BLOOM_S,
   FADED_OPACITY,
+  ANIM_DT_MAX_S,
   GLOW_MIN_OPACITY,
+  GLOW_RADIUS_CM,
+  GLOW_Y_CM,
+  GLOW_Z_CM,
   HEAD_LIFT_CM,
   HEAD_LIFT_S,
   INK,
@@ -45,9 +49,6 @@ export interface RenderExtra {
 }
 
 const RAD = Math.PI / 180
-const GLOW_RADIUS_CM = 7
-const GLOW_Y_CM = 34
-const GLOW_Z_CM = 13
 
 function mix(a: number[], b: number[], t: number): number[] {
   return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t]
@@ -134,7 +135,7 @@ export class ListenerView extends BaseScriptComponent {
     this.rimFillObj.enabled = false
 
     this.resetLook()
-    this.createEvent("UpdateEvent").bind(() => this.animate(Math.min(0.1, Math.max(0, getDeltaTime()))))
+    this.createEvent("UpdateEvent").bind(() => this.animate(Math.min(ANIM_DT_MAX_S, Math.max(0, getDeltaTime()))))
   }
 
   /** Back to the waiting look (Start / Rehearse again). */

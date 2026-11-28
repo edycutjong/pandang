@@ -1,5 +1,5 @@
 # LEAF run evidence | 2026-11-28 21:06-21:08 local (UTC+7) | Lens Studio 5.25.0 (5.25.0.26111423) | LEAF 4.0.0 (Leaf.lspkg) + InteractionKit 4.0.0 | target: preview (Preview 1 panel, device SPECS 27, Interactive)
-# Source: Lens Studio log, lines filtered to the Lens-side DefaultLeafScenarioManager RUNS/PASSED/FAILED lines, the LeafPlugin run/result lines and the PANDANG / PANDANG_TEST prints.
+# Source: Lens Studio log, lines filtered to the Lens-side DefaultLeafScenarioManager RUNS + pass/fail result lines, the LeafPlugin run/result lines and the PANDANG / PANDANG_TEST prints.
 # Each run was started serially with the run_leaf_scenario MCP tool (onDevice=false); its result JSON follows each block.
 
 ## run: start_spawns_arc (done criterion 1)
@@ -47,3 +47,15 @@ I 21:07:59.225 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:147] I [D
 I 21:07:59.226 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:147] I [DefaultLeafScenarioManager] [ 21.755s][probe_ik_head] PASSED
 I 21:07:59.231 [LeafPlugin][PluginViewModel] ✅ Scenario probe_ik_head completed successfully.
 run_leaf_scenario result: {"scenarioId":"probe_ik_head","status":"succeeded","target":"preview"}
+
+## run: start_spawns_arc after the MainButtonUI/DebriefUI rename (2026-11-28 21:17 local, preview, Evening Room)
+[Preview 1] [Assets/Tests/StartSpawnsArcScenario.ts:96] PANDANG_TEST start_spawns_arc listener 0 bearing=-60.00 want=-60.00 dist_cm=250.00 want=250
+[Preview 1] [Assets/Tests/StartSpawnsArcScenario.ts:96] PANDANG_TEST start_spawns_arc listener 1 bearing=-36.00 want=-36.00 dist_cm=250.00 want=250
+[Preview 1] [Assets/Tests/StartSpawnsArcScenario.ts:96] PANDANG_TEST start_spawns_arc listener 2 bearing=-12.00 want=-12.00 dist_cm=250.00 want=250
+[Preview 1] [Assets/Tests/StartSpawnsArcScenario.ts:96] PANDANG_TEST start_spawns_arc listener 3 bearing=12.00 want=12.00 dist_cm=250.00 want=250
+[Preview 1] [Assets/Tests/StartSpawnsArcScenario.ts:96] PANDANG_TEST start_spawns_arc listener 4 bearing=36.00 want=36.00 dist_cm=250.00 want=250
+[Preview 1] [Assets/Tests/StartSpawnsArcScenario.ts:96] PANDANG_TEST start_spawns_arc listener 5 bearing=60.00 want=60.00 dist_cm=250.00 want=250
+[Preview 1] [Assets/Tests/StartSpawnsArcScenario.ts:107] PANDANG_TEST start_spawns_arc spread=120.00 want=120
+[Preview 1] [Assets/Tests/StartSpawnsArcScenario.ts:113] PANDANG_TEST start_spawns_arc OK seats=6 label=End phase=running
+[Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:147] I [DefaultLeafScenarioManager] [  8.821s]PASSED: start_spawns_arc
+{"scenarioId":"start_spawns_arc","status":"succeeded","target":"preview"}

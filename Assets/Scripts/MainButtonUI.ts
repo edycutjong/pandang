@@ -1,4 +1,4 @@
-// MainButtonView: the one button (Start -> End -> Rehearse again) on the authored `MainButton` object.
+// MainButtonUI: the one button (Start -> End -> Rehearse again) on the authored `MainButton` object.
 // Owns: the UIKit Button (with its InteractionKit Interactable + collider) on MainButton, the light plate
 // (UIKit RoundedRectangle on the authored MainButtonPlate child, linen at 15 % with a 1 cm linen rim),
 // the Lexend Bold label on MainButtonLabel, hover / press feedback and dimming by opacity.
@@ -11,6 +11,7 @@ import {RoundedRectangle} from "UIKit.lspkg/Scripts/Visuals/RoundedRectangle/Rou
 import {ButtonRect} from "./AimResolver"
 import {
   AFTER,
+  ANIM_DT_MAX_S,
   BUTTON_CORNER_CM,
   BUTTON_DIMMED,
   BUTTON_H_CM,
@@ -31,8 +32,8 @@ import {
 } from "./PandangConfig"
 
 @component
-export class MainButtonView extends BaseScriptComponent {
-  @ui.label('<span style="color: #60A5FA;">MainButtonView – Start / End / Rehearse again</span>')
+export class MainButtonUI extends BaseScriptComponent {
+  @ui.label('<span style="color: #60A5FA;">MainButtonUI – Start / End / Rehearse again</span>')
   @ui.separator
   @ui.group_start("References")
   @input
@@ -97,7 +98,7 @@ export class MainButtonView extends BaseScriptComponent {
       plate.borderSize = BUTTON_RIM_CM
       this.plate = plate
     } else {
-      print(LOG_TAG + " MainButtonView: MainButtonPlate missing, button has no face")
+      print(LOG_TAG + " MainButtonUI: MainButtonPlate missing, button has no face")
     }
 
     if (this.labelText) {
@@ -111,11 +112,11 @@ export class MainButtonView extends BaseScriptComponent {
       t.depthTest = true
       t.layoutRect = Rect.create(-LABEL_BOX_W_CM / 2, LABEL_BOX_W_CM / 2, -LABEL_BOX_H_CM / 2, LABEL_BOX_H_CM / 2)
     } else {
-      print(LOG_TAG + " MainButtonView: MainButtonLabel Text missing")
+      print(LOG_TAG + " MainButtonUI: MainButtonLabel Text missing")
     }
     this.setLabel(LABELS.start)
     this.applyLook()
-    this.createEvent("UpdateEvent").bind(() => this.tick(Math.min(0.1, Math.max(0, getDeltaTime()))))
+    this.createEvent("UpdateEvent").bind(() => this.tick(Math.min(ANIM_DT_MAX_S, Math.max(0, getDeltaTime()))))
   }
 
   setLabel(s: string): void {

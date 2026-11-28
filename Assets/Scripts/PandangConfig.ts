@@ -78,6 +78,9 @@ export const NOD_UP_S = 0.24
 export const PULSE_S = 0.6
 export const PULSE_SCALE = 1.08
 export const PULSE_PEAK_OPACITY = 0.9
+export const GLOW_RADIUS_CM = 7 // debrief glow core radius
+export const GLOW_Y_CM = 34 // glow height above the seat top (chest)
+export const GLOW_Z_CM = 13 // glow offset toward the user
 export const GLOW_MIN_OPACITY = 0.3 // debrief glow opacity = min + (1 - min) * glow
 export const ANIM_DT_MAX_S = 0.1 // only animations clamp dt; the run clock never does
 

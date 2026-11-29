@@ -72,7 +72,7 @@ Prompt 08 was written from CLAD's own `lens-evaluation` skill: its five AI judge
 
 ## 🧪 Engineering Rigor
 
-Last full LEAF run in the Lens Studio preview, 12 scenarios, **12 passed, 0 failed** ([`evidence/leaf-2026-11-29-p4.log`](evidence/leaf-2026-11-29-p4.log)):
+Last full LEAF run in the Lens Studio preview, 12 scenarios, **12 passed, 0 failed** ([`evidence/leaf-2026-11-29-p6b.log`](evidence/leaf-2026-11-29-p6b.log)):
 
 | Scenario | Checks | Result |
 |---|---|---|

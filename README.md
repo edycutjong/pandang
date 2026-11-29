@@ -2,7 +2,7 @@
   <img src="docs/assets/icon.svg" alt="Pandang Icon" width="144">
   <h1>Pandang 👀</h1>
   <p><em>Rehearse a talk to a room of listeners on cushion seats standing in for your sofa and chairs. Turn your head to one for 1.5 seconds to hold their attention, then see who you kept and who you lost.</em></p>
-  <img src="docs/assets/readme-hero.png" alt="Pandang: rehearse a talk to a room of listeners" width="100%">
+  <img src="docs/assets/gallery-contact.png" alt="Real Lens Studio preview frames: a look lands on a seated listener" width="100%">
 
   Rehearsing alone, you end up talking to one wall; a real audience notices who you ignore. Pandang is a Spectacles Lens that seats six listeners on cushion seats standing in for your sofa and chairs: hold your head on one for 1.5 s and they warm and nod; neglect them and they fade, each with a chime from its own seat. Built for the Learn AR with SPECS hackathon with CLAD (the coding-agent plugin for Lens Studio) over the Lens Studio MCP, and checked in Lens Studio's preview (no headset): 12 of 12 tests in LEAF, a Lens testing framework, pass. Every measured number below comes from a run log in [`evidence/`](evidence/); configured thresholds are in `Assets/Scripts/PandangConfig.ts`.
 
@@ -141,4 +141,4 @@ licenses/fonts/   licences of the two bundled fonts
 
 ## 📄 License
 
-No license file has been added yet; all rights reserved until the author chooses one. The bundled fonts keep their own licences: Ultra (Apache 2.0) and Lexend (SIL OFL 1.1), see [`licenses/fonts/`](licenses/fonts/).
+No license file has been added yet; all rights reserved by the author, who grants Devpost, the sponsor and the judges the right to run and evaluate this project for judging. The bundled fonts keep their own licences: Ultra (Apache 2.0) and Lexend (SIL OFL 1.1), see [`licenses/fonts/`](licenses/fonts/).

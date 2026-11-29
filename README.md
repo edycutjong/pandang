@@ -24,8 +24,8 @@
 ## 📸 See it in Action
 
 <div align="center">
-  <img src="docs/broll.gif" alt="Lens Studio preview: listeners warm as the view lands on them, a cold seat fades and chimes, then the debrief number" width="720">
-  <p><em>Lens Studio preview · scripted view from a LEAF test run, no headset · silent. A 12 s cut of a real run of about 95 s (<a href="evidence/broll-capture-2026-11-29.log">log</a>), recorded before the listener polish, so the figures here are the earlier standing ones.</em></p>
+  <img src="docs/broll.gif" alt="Lens Studio preview: a look lands on a seated listener and warms it, listeners left alone fade out of view, the view turns back and one look wins one back, then the 39% debrief and, from 4 m back, the cold seats" width="720">
+  <p><em>Lens Studio preview · scripted view from a LEAF test run, no headset · silent. An 11.5 s cut of the demo video's uncut take 1, 28.6 s from Start to End (<a href="evidence/demo-takes-2026-11-29.log">log</a>): speeds are shown on every frame, with one labelled skip before the stepped-back debrief.</em></p>
 </div>
 
 ## 💡 The Problem & Solution
@@ -117,7 +117,7 @@ tests/node/run-pure.sh                 # the 21 + 17 pure checks, no Lens Studio
 tests/reference/check-fixtures.sh      # the Python reference model regenerates the LEAF fixtures byte for byte
 ```
 
-LEAF scenarios run from the LEAF panel in Lens Studio (`Assets/Tests/LeafIndex.ts` registers 15: the 12 above plus three screen-recording helpers, not checks: `capture_broll` for the GIF and `capture_take1` / `capture_take2` for the demo video, which drive the view by script; their runs are logged in `evidence/broll-capture-2026-11-29.log` and `evidence/demo-takes-2026-11-29.log`). There is no hosted CI.
+LEAF scenarios run from the LEAF panel in Lens Studio (`Assets/Tests/LeafIndex.ts` registers 15: the 12 above plus three screen-recording helpers, not checks: `capture_broll` for the first GIF cut and `capture_take1` / `capture_take2` for the demo video (the current GIF is cut from `capture_take1`), which drive the view by script; their runs are logged in `evidence/broll-capture-2026-11-29.log` and `evidence/demo-takes-2026-11-29.log`). There is no hosted CI.
 
 ## 📁 Project Structure
 

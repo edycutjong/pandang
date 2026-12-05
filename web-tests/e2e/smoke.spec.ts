@@ -6,8 +6,12 @@ for (const path of ["/", "/judge/", "/pitch/"]) {
     page.on("console", (m) => { if (m.type() === "error") errors.push(m.text()); });
     page.on("pageerror", (e) => errors.push(String(e)));
     page.on("requestfailed", (r) => {
-      const u = r.url();
-      if (u.startsWith("http://127.0.0.1")) errors.push(`failed: ${u}`);
+      // a request the browser itself cancels (favicon or media on navigation) is not an error
+      if (r.url().startsWith("http://127.0.0.1") && !/ERR_ABORTED/.test(r.failure()?.errorText ?? ""))
+        errors.push(`failed: ${r.url()} ${r.failure()?.errorText}`);
+    });
+    page.on("response", (r) => {
+      if (r.url().startsWith("http://127.0.0.1") && r.status() >= 400) errors.push(`${r.status()}: ${r.url()}`);
     });
     const res = await page.goto(path);
     expect(res?.status()).toBe(200);

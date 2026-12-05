@@ -10,15 +10,6 @@
   var A = window.PandangAttention;
   var DWELL = A ? A.config.DWELL_S : 1.5;
 
-  /* ------------------------------------------------------------------ the YouTube link (one constant) */
-  // The demo's YouTube URL lives in ONE place: data-youtube="" on <figure id="demo"> in index.html.
-  var demo = $("demo");
-  var yt = demo ? (demo.getAttribute("data-youtube") || "").trim() : "";
-  if (yt && /^https:\/\/(www\.)?(youtube\.com|youtu\.be)\//.test(yt)) {
-    var ytl = $("yt-link");
-    if (ytl) { ytl.href = yt; ytl.hidden = false; }
-  }
-
   /* ------------------------------------------------------------------ hold to look (real preview frames) */
   (function lookCard() {
     var card = $("look-card"), stage = $("look-stage"), v = $("look-video"), btn = $("look-hold");

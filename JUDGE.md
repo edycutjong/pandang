@@ -31,4 +31,4 @@ The web version of this page, with the demo playing inline: **https://pandang.ed
 4. **The pace is strict.** With the brief's timings a relaxed 3 s look per listener fails at every run length from 30 s to 3 minutes (0.489 to 0.612); we kept the brief's numbers rather than tune the result.
 
 ## Links
-[Repository](https://github.com/edycutjong/pandang) · [Website](https://pandang.edycu.dev/) · [Judge page](https://pandang.edycu.dev/judge) · [Pitch deck](https://pandang.edycu.dev/pitch) · [Learn AR with SPECS on Devpost](https://learn-specs.devpost.com/)
+[Repository](https://github.com/edycutjong/pandang) · [Website](https://pandang.edycu.dev/) · [Judge page](https://pandang.edycu.dev/judge) · [Pitch deck](https://pandang.edycu.dev/pitch) · [Devpost project](https://devpost.com/software/pandang) · [Learn AR with SPECS on Devpost](https://learn-specs.devpost.com/) · [Write-up on dev.to](https://dev.to/edycutjong/an-ai-agent-built-my-spectacles-lens-a-second-model-i-wrote-showed-me-my-own-rules-were-the-problem-je)

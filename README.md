@@ -1,17 +1,20 @@
 <div align="center">
-  <img src="docs/assets/icon.svg" alt="Pandang Icon" width="144">
+  <img src="docs/assets/icon-animated.svg" alt="Pandang Icon" width="144">
   <h1>Pandang 👀</h1>
   <p><em>Rehearse a talk to a room of listeners on cushion seats standing in for your sofa and chairs. Turn your head to one for 1.5 seconds to hold their attention, then see who you kept and who you lost.</em></p>
-  <img src="docs/assets/gallery-contact.png" alt="Real Lens Studio preview frames: a look lands on a seated listener" width="100%">
+  <img src="docs/assets/readme-hero-animated.svg" alt="Real Lens Studio preview frames: a look lands on a seated listener" width="100%">
 
   Rehearsing alone, you end up talking to one wall; a real audience notices who you ignore. Pandang is a Spectacles Lens that seats six listeners on cushion seats standing in for your sofa and chairs: hold your head on one for 1.5 s and they warm and nod; neglect them and they fade, each with a chime from its own seat. Built for the Learn AR with SPECS hackathon with CLAD (the coding-agent plugin for Lens Studio) over the Lens Studio MCP, and checked in Lens Studio's preview (no headset): 12 of 12 tests in LEAF, a Lens testing framework, pass. Every measured number below comes from a run log in [`evidence/`](evidence/); configured thresholds are in `Assets/Scripts/PandangConfig.ts`.
 
   <br/>
 
-  [![Live Site](https://img.shields.io/badge/🚀_Live-Site-06b6d4?style=for-the-badge)](https://pandang.edycu.dev/)
   [![For Judges](https://img.shields.io/badge/⚖️_For-Judges-22c55e?style=for-the-badge)](https://pandang.edycu.dev/judge)
+  [![Live Site](https://img.shields.io/badge/🚀_Live-Site-06b6d4?style=for-the-badge)](https://pandang.edycu.dev/)
   [![Pitch Deck](https://img.shields.io/badge/📊_Pitch-Deck-f59e0b?style=for-the-badge)](https://pandang.edycu.dev/pitch)
   [![Demo Video](https://img.shields.io/badge/🎬_Demo-Video-ef4444?style=for-the-badge)](https://youtu.be/BbVBHtfD6Fc)
+  [![Devpost Project](https://img.shields.io/badge/Devpost-Project-003E54?style=for-the-badge&logo=devpost&logoColor=white)](https://devpost.com/software/pandang)
+  [![dev.to Write-up](https://img.shields.io/badge/dev.to-Write--up-0A0A0A?style=for-the-badge&logo=devdotto&logoColor=white)](https://dev.to/edycutjong/an-ai-agent-built-my-spectacles-lens-a-second-model-i-wrote-showed-me-my-own-rules-were-the-problem-je)
+  [![Post on X](https://img.shields.io/badge/X-Post-000000?style=for-the-badge&logo=x&logoColor=white)](https://x.com/edycutjong/status/2129233043080765855)
   [![Built for Learn AR with SPECS](https://img.shields.io/badge/Devpost-Learn_AR_with_SPECS-8b5cf6?style=for-the-badge)](https://learn-specs.devpost.com/)
 
   <br/>
@@ -157,6 +160,8 @@ licenses/fonts/   licences of the two bundled fonts
 ## 📽️ Demo Materials
 
 - **Demo video (2:13, English subtitles):** [youtu.be/BbVBHtfD6Fc](https://youtu.be/BbVBHtfD6Fc)
+- **Devpost project:** [devpost.com/software/pandang](https://devpost.com/software/pandang)
+- **Write-up:** [An AI agent built my Spectacles Lens. A second model I wrote showed me my own rules were the problem](https://dev.to/edycutjong/an-ai-agent-built-my-spectacles-lens-a-second-model-i-wrote-showed-me-my-own-rules-were-the-problem-je) (dev.to) · [thread on X](https://x.com/edycutjong/status/2129233043080765855)
 - **Website:** [pandang.edycu.dev](https://pandang.edycu.dev/)
 - **For judges, the 30-second path:** [pandang.edycu.dev/judge](https://pandang.edycu.dev/judge)
 - **Pitch deck:** [pandang.edycu.dev/pitch](https://pandang.edycu.dev/pitch)

@@ -265,7 +265,7 @@ main { overflow-x: clip; }
 .debrief + .cap { margin-top: 22px; }
 
 /* stop 4: cards */
-.cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
 .card {
   height: 100%; display: grid; align-content: start; gap: 8px; padding: 22px 22px 24px; border-radius: 16px;
   text-decoration: none; color: var(--ink); background: var(--bg-raise); border: 1px solid rgba(247, 237, 224, 0.1);

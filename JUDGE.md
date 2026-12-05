@@ -5,7 +5,7 @@
 The web version of this page, with the demo playing inline: **https://pandang.edycu.dev/judge**
 
 ## The 30-second path (nothing to install)
-1. **Watch the 2:13 demo** on [pandang.edycu.dev/judge](https://pandang.edycu.dev/judge#demo): one uncut run that fails (39 %), one that passes (85 %), how it was built, and what the preview cannot prove.
+1. **Watch the 2:13 demo** on [pandang.edycu.dev/judge](https://pandang.edycu.dev/judge#demo) or [on YouTube](https://youtu.be/BbVBHtfD6Fc): one uncut run that fails (39 %), one that passes (85 %), how it was built, and what the preview cannot prove.
 2. **See one look land:** a listener faded after 15 s is won back by a 1.5 s look ([`evidence/demo-takes-2026-11-29.log`](evidence/demo-takes-2026-11-29.log), `landed 5 t=24.61`).
 3. **See the debrief:** favour one side and the room ends at 39 % (fail); look at everyone in turn and it ends at 85 % (pass, applause).
 4. **Open the source:** the [10 CLAD prompts](prompts/), in order; the [plan-lens brief](devpost/design-brief.md); the [Lens project](Pandang.esproj).

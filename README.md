@@ -11,6 +11,7 @@
   [![Live Site](https://img.shields.io/badge/🚀_Live-Site-06b6d4?style=for-the-badge)](https://pandang.edycu.dev/)
   [![For Judges](https://img.shields.io/badge/⚖️_For-Judges-22c55e?style=for-the-badge)](https://pandang.edycu.dev/judge)
   [![Pitch Deck](https://img.shields.io/badge/📊_Pitch-Deck-f59e0b?style=for-the-badge)](https://pandang.edycu.dev/pitch)
+  [![Demo Video](https://img.shields.io/badge/🎬_Demo-Video-ef4444?style=for-the-badge)](https://youtu.be/BbVBHtfD6Fc)
   [![Built for Learn AR with SPECS](https://img.shields.io/badge/Devpost-Learn_AR_with_SPECS-8b5cf6?style=for-the-badge)](https://learn-specs.devpost.com/)
 
   <br/>
@@ -155,6 +156,7 @@ licenses/fonts/   licences of the two bundled fonts
 
 ## 📽️ Demo Materials
 
+- **Demo video (2:13, English subtitles):** [youtu.be/BbVBHtfD6Fc](https://youtu.be/BbVBHtfD6Fc)
 - **Website:** [pandang.edycu.dev](https://pandang.edycu.dev/)
 - **For judges, the 30-second path:** [pandang.edycu.dev/judge](https://pandang.edycu.dev/judge)
 - **Pitch deck:** [pandang.edycu.dev/pitch](https://pandang.edycu.dev/pitch)

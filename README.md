@@ -8,6 +8,9 @@
 
   <br/>
 
+  [![Live Site](https://img.shields.io/badge/🚀_Live-Site-06b6d4?style=for-the-badge)](https://pandang.edycu.dev/)
+  [![For Judges](https://img.shields.io/badge/⚖️_For-Judges-22c55e?style=for-the-badge)](https://pandang.edycu.dev/judge)
+  [![Pitch Deck](https://img.shields.io/badge/📊_Pitch-Deck-f59e0b?style=for-the-badge)](https://pandang.edycu.dev/pitch)
   [![Built for Learn AR with SPECS](https://img.shields.io/badge/Devpost-Learn_AR_with_SPECS-8b5cf6?style=for-the-badge)](https://learn-specs.devpost.com/)
 
   <br/>
@@ -16,6 +19,9 @@
   ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat&logo=typescript&logoColor=white)
   ![Spectacles](https://img.shields.io/badge/Spectacles_Interaction_Kit-black?style=flat)
   ![LEAF](https://img.shields.io/badge/LEAF_12%2F12_in_preview-22c55e?style=flat)
+  [![License: MIT](https://img.shields.io/badge/License-MIT-yellow)](LICENSE)
+  [![CI](https://github.com/edycutjong/pandang/actions/workflows/ci.yml/badge.svg)](https://github.com/edycutjong/pandang/actions/workflows/ci.yml)
+  [![Release](https://img.shields.io/github/v/release/edycutjong/pandang?sort=semver)](https://github.com/edycutjong/pandang/releases/latest)
 
 </div>
 
@@ -89,6 +95,8 @@ Last full LEAF run in the Lens Studio preview, 12 scenarios, **12 passed, 0 fail
 
 The 21 + 17 pure checks also run under Node outside Lens Studio: `tests/node/run-pure.sh` ([`evidence/pure-node-2026-11-28.log`](evidence/pure-node-2026-11-28.log)).
 
+**Exhaustive aim sweep: 6,413,381 view directions, 0 violations.** `tests/node/aim-sweep.sh` runs the aim resolver on every direction on a 0.1° grid (yaw −180…180 × pitch −89…89) at the same start pose the `aim_resolver_gaps` check uses, and checks five invariants on each: a returned listener is inside the 10° cone and the nearest one; no direction is ever inside two cones; a listener behind the End button is never returned; a miss means no cone or a button block; left/right mirror symmetry. 378,124 directions aim a listener, 11,406 are blocked by the button ([`evidence/aim-sweep-2026-12-05.log`](evidence/aim-sweep-2026-12-05.log)).
+
 ### Logic proven, feel unproven
 
 - **Logic proven** (LEAF in the Lens Studio preview, [`evidence/leaf-2026-11-29-p6b.log`](evidence/leaf-2026-11-29-p6b.log), run on 49405e0; the later commits change docs only): Start spawns six listeners (`start_spawns_arc`); a 1.5 s look lands and a shorter one does not (`dwell_lands`); an ignored listener cools, fades and chimes once, and a look wins it back (`ignored_seat_cools`, `audio_cues_queue`); even attention passes at 0.889 (`seat_coverage_pass`); ignoring half the room fails at 0.471 and Rehearse again resets (`seat_coverage_fail_reset`); the attention model matches the reference oracle (`model_reference`, 21 checks).
@@ -110,7 +118,6 @@ The 21 + 17 pure checks also run under Node outside Lens Studio: `tests/node/run
 ### Installation
 ```bash
 git clone https://github.com/edycutjong/pandang.git
-# (if the clone is refused, the repo is private and shared with Devpost only: use the repository link from the Devpost submission)
 # open Pandang.esproj in Lens Studio, press Start in the Interactive Preview
 ```
 
@@ -120,10 +127,14 @@ In the preview, look around with right-drag (or hold Shift); a click acts as the
 
 ```bash
 tests/node/run-pure.sh                 # the 21 + 17 pure checks, no Lens Studio needed
+tests/node/aim-sweep.sh                # 6,413,381 view directions x 5 invariants on the aim resolver
 tests/reference/check-fixtures.sh      # the Python reference model regenerates the LEAF fixtures byte for byte
+cd web-tests && npm ci && npm run ci   # the website: link check, Playwright E2E, Lighthouse
 ```
 
-LEAF scenarios run from the LEAF panel in Lens Studio (`Assets/Tests/LeafIndex.ts` registers 15: the 12 above plus three screen-recording helpers, not checks: `capture_broll` for the first GIF cut and `capture_take1` / `capture_take2` for the demo video (the current GIF is cut from `capture_take1`), which drive the view by script; their runs are logged in `evidence/broll-capture-2026-11-29.log` and `evidence/demo-takes-2026-11-29.log`). There is no hosted CI.
+LEAF scenarios run from the LEAF panel in Lens Studio (`Assets/Tests/LeafIndex.ts` registers 15: the 12 above plus three screen-recording helpers, not checks: `capture_broll` for the first GIF cut and `capture_take1` / `capture_take2` for the demo video (the current GIF is cut from `capture_take1`), which drive the view by script; their runs are logged in `evidence/broll-capture-2026-11-29.log` and `evidence/demo-takes-2026-11-29.log`). LEAF needs Lens Studio, so it runs on the desktop, not in hosted CI.
+
+Hosted CI ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) runs on every push in six stages: (1) the pure checks, the aim sweep, the reference fixtures and a strict typecheck of the pure modules; (2) gitleaks over the full history and `npm audit`; (3) a link check of the website; (4) Playwright E2E, including `/judge` with no session; (5) Lighthouse CI with accessibility as a hard gate; (6) deploy of `site/` to [pandang.edycu.dev](https://pandang.edycu.dev/) and a live smoke test. CodeQL, Dependabot and a weekly gitleaks scan run alongside. Releases are cut automatically from Conventional Commits ([`release.yml`](.github/workflows/release.yml)): `fix:` → patch, `feat:` → minor, `feat!:` → major.
 
 ## 📁 Project Structure
 
@@ -136,9 +147,19 @@ prompts/          the ten CLAD prompts, in order
 evidence/         LEAF and measurement logs the numbers above come from
 docs/             architecture diagram, b-roll, brand assets
 devpost/          the design brief the Lens was built from
+site/             the website: landing (/), judge guide (/judge), pitch deck (/pitch)
+web-tests/        link check, Playwright E2E and Lighthouse config for site/
+.github/          CI, CodeQL, gitleaks, release, Dependabot, community files
 licenses/fonts/   licences of the two bundled fonts
 ```
 
+## 📽️ Demo Materials
+
+- **Website:** [pandang.edycu.dev](https://pandang.edycu.dev/)
+- **For judges, the 30-second path:** [pandang.edycu.dev/judge](https://pandang.edycu.dev/judge)
+- **Pitch deck:** [pandang.edycu.dev/pitch](https://pandang.edycu.dev/pitch)
+- **Plan:** [`devpost/design-brief.md`](devpost/design-brief.md) · **CLAD prompts, in order:** [`prompts/`](prompts/)
+
 ## 📄 License
 
-No license file has been added yet; all rights reserved by the author, who grants Devpost, the sponsor and the judges the right to run and evaluate this project for judging. The bundled fonts keep their own licences: Ultra (Apache 2.0) and Lexend (SIL OFL 1.1), see [`licenses/fonts/`](licenses/fonts/).
+[MIT](LICENSE) © 2026 Edy Cu. The bundled fonts keep their own licences: Ultra (Apache 2.0) and Lexend (SIL OFL 1.1), see [`licenses/fonts/`](licenses/fonts/).

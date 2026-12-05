@@ -1,0 +1,9 @@
+# aim-sweep run 2026-12-05 17:17 WIB on 96cfd2d + working tree (tests/node/aim-sweep.sh), node v22.22.0
+aim_sweep rays 6413381 (0.1 deg grid, yaw -180..180 x pitch -89..89)
+aim_sweep aimed 378124 · per seat 64884 65000 59178 59178 65000 64884 · button-blocked 11406
+aim_sweep I1 violations 0
+aim_sweep I2 violations 0
+aim_sweep I3 violations 0
+aim_sweep I4 violations 0
+aim_sweep I5 violations 0
+aim_sweep summary PASS · 6413381 rays · 0 violations

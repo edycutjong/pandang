@@ -100,13 +100,13 @@ export function modelReferenceRows(): CheckRow[] {
 
 // ---- aim_resolver_gaps: a synthetic start pose (eye at EYE_HEIGHT_CM above the floor, facing -Z) ----
 
-const EYE = {x: 0, y: EYE_HEIGHT_CM, z: 0}
+export const EYE = {x: 0, y: EYE_HEIGHT_CM, z: 0}
 
 export function bearingDeg(i: number): number {
   return -ARC_SPAN_DEG / 2 + (i * ARC_SPAN_DEG) / (SEATS - 1)
 }
 
-function syntheticFigures(): AimFigure[] {
+export function syntheticFigures(): AimFigure[] {
   const out: AimFigure[] = []
   for (let i = 0; i < SEATS; i++) {
     const b = bearingDeg(i) * RAD
@@ -119,7 +119,7 @@ function syntheticFigures(): AimFigure[] {
   return out
 }
 
-function syntheticButton(): ButtonRect {
+export function syntheticButton(): ButtonRect {
   return {
     center: {x: 0, y: EYE_HEIGHT_CM - BUTTON_DROP_CM, z: -BUTTON_DIST_CM},
     normal: {x: 0, y: 0, z: 1},

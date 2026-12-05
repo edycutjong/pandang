@@ -1,0 +1,70 @@
+{
+"source": "evidence/pure-node-2026-11-28.log",
+"note": "model_reference lines of the TypeScript model under Node, copied verbatim",
+"lines": [
+{
+"line": 3,
+"text": "model_reference OK   S1_glance_1.2s_then_away | coverage ts=0.0000 ref=0.0000 |d|=0.0000 nods=0,0,0,0,0,0 chimes=0,0,0,0,0,0 pass=false"
+},
+{
+"line": 4,
+"text": "model_reference OK   S1_dwell_1.6s | coverage ts=0.1106 ref=0.1111 |d|=0.0005 nods=0,0,1,0,0,0 chimes=0,0,0,0,0,0 pass=false"
+},
+{
+"line": 5,
+"text": "model_reference OK   S2_left_alone_20s | coverage ts=0.0965 ref=0.0966 |d|=0.0001 nods=1,0,0,0,0,0 chimes=1,1,1,1,1,1 pass=false"
+},
+{
+"line": 6,
+"text": "model_reference OK   S2_win_back_at_19s | coverage ts=0.1046 ref=0.1048 |d|=0.0002 nods=2,0,0,0,0,0 chimes=1,1,1,1,1,1 pass=false"
+},
+{
+"line": 7,
+"text": "model_reference OK   S3_round_robin_45s | coverage ts=0.7386 ref=0.7393 |d|=0.0007 nods=4,4,3,3,3,3 chimes=0,0,0,0,0,0 pass=true"
+},
+{
+"line": 8,
+"text": "model_reference OK   S3_ignore_right_45s | coverage ts=0.4526 ref=0.4528 |d|=0.0002 nods=5,10,5,0,0,0 chimes=0,0,0,1,1,1 pass=false"
+},
+{
+"line": 9,
+"text": "model_reference OK   S3_pingpong_45s | coverage ts=0.6384 ref=0.6389 |d|=0.0005 nods=2,4,4,4,4,2 chimes=2,2,0,0,1,1 pass=false"
+},
+{
+"line": 10,
+"text": "model_reference OK   S4_round_robin_30s | coverage ts=0.6732 ref=0.6740 |d|=0.0008 nods=3,2,2,2,2,2 chimes=0,0,0,0,0,0 pass=false"
+},
+{
+"line": 11,
+"text": "model_reference OK   S4_round_robin_fast_30s | coverage ts=0.7314 ref=0.7322 |d|=0.0008 nods=3,3,3,2,2,2 chimes=0,0,0,0,0,0 pass=true"
+},
+{
+"line": 12,
+"text": "model_reference OK   S4_ignore_right_30s | coverage ts=0.4292 ref=0.4295 |d|=0.0003 nods=4,6,3,0,0,0 chimes=0,0,0,1,1,1 pass=false"
+},
+{
+"line": 13,
+"text": "model_reference OK   S4_round_robin_60s | coverage ts=0.7711 ref=0.7717 |d|=0.0006 nods=5,5,5,4,4,4 chimes=0,0,0,0,0,0 pass=true"
+},
+{
+"line": 14,
+"text": "model_reference OK   S4_ignore_right_60s | coverage ts=0.4642 ref=0.4644 |d|=0.0002 nods=7,13,7,0,0,0 chimes=0,0,0,1,1,1 pass=false"
+},
+{
+"line": 15,
+"text": "model_reference OK   S4_pingpong_60s | coverage ts=0.6678 ref=0.6683 |d|=0.0005 nods=3,5,5,5,6,3 chimes=2,2,0,0,2,2 pass=false"
+},
+{
+"line": 16,
+"text": "model_reference OK   S4_stare_centre_60s | coverage ts=0.1611 ref=0.1611 |d|=0.0000 nods=0,0,1,0,0,0 chimes=1,1,0,1,1,1 pass=false"
+},
+{
+"line": 17,
+"text": "model_reference OK   S5_warm_glance_no_refresh | coverage ts=0.0965 ref=0.0966 |d|=0.0001 nods=1,0,0,0,0,0 chimes=1,1,1,1,1,1 pass=false"
+},
+{
+"line": 18,
+"text": "model_reference OK   seat_coverage_pass_90s | coverage ts=0.8035 ref=0.8040 |d|=0.0005 nods=7,7,7,7,6,6 chimes=0,0,0,0,0,0 pass=true"
+}
+]
+}

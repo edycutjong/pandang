@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pandang for judges: a Spectacles Lens that looks back</title>
+<meta name="description" content="Rehearse a talk to six listeners on cushion seats standing in for your sofa. Hold your head on one for 1.5 s and they nod; ignore them and they fade.">
+<link rel="canonical" href="https://pandang.edycu.dev/judge">
+<meta name="theme-color" content="#1C1310">
+<meta name="color-scheme" content="dark">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Pandang">
+<meta property="og:title" content="Pandang: look at someone for 1.5 s, they light up and nod">
+<meta property="og:description" content="A Spectacles Lens for rehearsing a talk to six listeners in your room. The judge's page: the 2:13 demo, one look landing, the debrief, and every receipt.">
+<meta property="og:url" content="https://pandang.edycu.dev/judge">
+<meta property="og:image" content="https://pandang.edycu.dev/media/og-pandang.png?v=1">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Pandang: a seated low-poly listener lit amber inside a closed white ring, a real Lens Studio preview frame, beside the line: look at someone for 1.5 s, they light up and nod.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Pandang: look at someone for 1.5 s, they light up and nod">
+<meta name="twitter:description" content="A Spectacles Lens for rehearsing a talk to six listeners in your room. The demo, one look landing, the debrief, and every receipt.">
+<meta name="twitter:image" content="https://pandang.edycu.dev/media/og-pandang.png?v=1">
+<meta name="twitter:image:alt" content="A seated low-poly listener lit amber inside a closed white ring, from the Lens Studio preview.">
+
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/ultra-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/lexend-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/media/look-first.webp" as="image" type="image/webp">
+<link rel="stylesheet" href="/fonts/fonts.css">
+<link rel="stylesheet" href="/tokens.css">
+<link rel="stylesheet" href="/judge/judge.css">
+<script src="/judge/attention.js" defer></script>
+<script src="/judge/judge.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the judge's path</a>
+
+<header class="top">
+  <nav class="nav" aria-label="Site">
+    <a class="brand" href="/" aria-label="Pandang overview">
+      <img src="/favicon.svg" width="28" height="28" alt="">
+      <span>Pandang</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="/">Overview</a></li>
+      <li><a href="/judge" aria-current="page">Judge</a></li>
+      <li><a href="/pitch">Deck</a></li>
+      <li><a class="nav-gh" href="https://github.com/edycutjong/pandang" rel="noopener">Source<span class="vh"> on GitHub</span> <span aria-hidden="true">&#8599;</span></a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main">
+
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero-glow" aria-hidden="true"></div>
+  <div class="hero-text">
+    <p class="eyebrow">Learn AR with SPECS &middot; Round 2 &middot; a Spectacles Lens</p>
+    <h1 id="hero-title">Look at someone for a second and a half. They <span class="lit">light up</span> and nod.</h1>
+    <p id="claim" class="claim">Rehearse a talk to six listeners on cushion seats standing in for your sofa. Hold your head on one for <span class="nw">1.5 s</span> and they nod; ignore them and they fade.</p>
+    <div class="ctas">
+      <a class="btn btn-ink" href="#watch"><svg class="btn-ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg>Watch the 2:13 demo</a>
+      <a class="btn" href="https://github.com/edycutjong/pandang" rel="noopener">Source on GitHub</a>
+      <a class="btn" href="https://github.com/edycutjong/pandang/tree/main/prompts" rel="noopener">The 10 CLAD prompts</a>
+    </div>
+    <p class="fine">Built with CLAD over the Lens Studio MCP. Tested in the Lens Studio preview: 12 of 12 LEAF scenarios pass. No headset was used.</p>
+  </div>
+
+  <figure class="look" id="look-card" aria-labelledby="look-cap">
+    <div class="look-stage" id="look-stage">
+      <video id="look-video" class="look-video" muted playsinline preload="auto" width="864" height="1080" poster="/media/look-first.webp" aria-label="Lens Studio preview: the view rests on a faded, pale blue seated listener while a white ring fills around its head; at 1.5 seconds it turns amber and nods.">
+        <source src="/media/look-lands.webm" type="video/webm">
+        <source src="/media/look-lands.mp4" type="video/mp4">
+      </video>
+      <span class="chip chip-tl">Lens Studio preview &middot; real frames</span>
+      <div class="look-hud" aria-hidden="true">
+        <svg class="mini-ring" viewBox="0 0 36 36"><circle class="track" cx="18" cy="18" r="15.9155"/><circle class="fill" id="look-ring" cx="18" cy="18" r="15.9155" pathLength="100"/></svg>
+        <span class="look-count"><b id="look-time">0.0</b> / 1.5&nbsp;s</span>
+      </div>
+    </div>
+    <div class="look-ctl">
+      <button type="button" class="btn btn-hold" id="look-hold" aria-describedby="look-status">
+        <span class="hold-label">Press and hold to look</span>
+      </button>
+      <button type="button" class="btn-text" id="look-reset" hidden>Look away and try again</button>
+    </div>
+    <p class="look-status" id="look-status" role="status" aria-live="polite">Hold for 1.5&nbsp;s. Let go early and nothing happens.</p>
+    <figcaption id="look-cap" class="cap">Uncut frames from the demo's first run: listener 5 won back (<code>landed 5 t=24.61</code>, <a href="https://github.com/edycutjong/pandang/blob/main/evidence/demo-takes-2026-11-29.log#L40" rel="noopener">log line 40</a>). A LEAF script turns the view, not a head.</figcaption>
+  </figure>
+</section>
+
+<nav class="path" id="path" aria-labelledby="path-title">
+  <div class="path-head">
+    <h2 id="path-title" class="path-title">Your 30 seconds</h2>
+    <p class="path-sub">Four stops, live links, nothing to install.</p>
+  </div>
+  <ol class="path-list">
+    <li data-stop="watch"><a href="#watch"><span class="ring-num" aria-hidden="true"><svg viewBox="0 0 36 36"><circle class="track" cx="18" cy="18" r="15.9155"/><circle class="fill" cx="18" cy="18" r="15.9155" pathLength="100"/></svg><b>1</b></span><span class="path-t">Watch the demo</span><span class="path-d">2:13, inline, sound on</span></a></li>
+    <li data-stop="look"><a href="#look"><span class="ring-num" aria-hidden="true"><svg viewBox="0 0 36 36"><circle class="track" cx="18" cy="18" r="15.9155"/><circle class="fill" cx="18" cy="18" r="15.9155" pathLength="100"/></svg><b>2</b></span><span class="path-t">See one look land</span><span class="path-d">before and after, 1.5&nbsp;s apart</span></a></li>
+    <li data-stop="debrief"><a href="#debrief"><span class="ring-num" aria-hidden="true"><svg viewBox="0 0 36 36"><circle class="track" cx="18" cy="18" r="15.9155"/><circle class="fill" cx="18" cy="18" r="15.9155" pathLength="100"/></svg><b>3</b></span><span class="path-t">See the debrief</span><span class="path-d">39&nbsp;% fails, 85&nbsp;% passes</span></a></li>
+    <li data-stop="source"><a href="#source"><span class="ring-num" aria-hidden="true"><svg viewBox="0 0 36 36"><circle class="track" cx="18" cy="18" r="15.9155"/><circle class="fill" cx="18" cy="18" r="15.9155" pathLength="100"/></svg><b>4</b></span><span class="path-t">Open the source</span><span class="path-d">repo, 10 prompts, the brief</span></a></li>
+  </ol>
+  <p class="path-note">Each ring fills after you rest on its stop for 1.5&nbsp;s, the Lens's own rule.</p>
+</nav>
+
+<section class="stop" id="watch" data-stop="watch" aria-labelledby="watch-title">
+  <div class="stop-head">
+    <p class="eyebrow">Stop 1 &middot; the demo</p>
+    <h2 id="watch-title">Two runs, one room, 2:13.</h2>
+  </div>
+  <figure class="player" id="demo" data-youtube="">
+    <div class="player-frame">
+      <video id="demo-video" controls preload="none" playsinline width="1920" height="1080" poster="/media/demo-poster.webp" aria-label="Pandang demo video, 2 minutes 13 seconds, recorded in the Lens Studio preview">
+        <source src="/media/pandang-demo.mp4" type="video/mp4">
+        Your browser cannot play this video. <a href="/media/pandang-demo.mp4">Download the MP4 (8.9 MB)</a>.
+      </video>
+    </div>
+    <figcaption class="player-cap">
+      <span class="chip">Lens Studio preview &middot; view driven by a script</span>
+      <span class="cap">Voice-over by ElevenLabs TTS; music and effects synthesized by CLAD. <a class="yt-link" id="yt-link" href="#" rel="noopener" hidden>Also on YouTube <span aria-hidden="true">&#8599;</span></a></span>
+    </figcaption>
+  </figure>
+  <ol class="chapters" aria-label="Chapters">
+    <li><button type="button" data-t="0"><span>0:00</span>One uncut run, Start to End: ignore a listener and you hear it leave (39&nbsp;%)</button></li>
+    <li><button type="button" data-t="45"><span>0:45</span>A pass: every listener in turn (85&nbsp;%)</button></li>
+    <li><button type="button" data-t="70"><span>1:10</span>The two runs side by side</button></li>
+    <li><button type="button" data-t="83"><span>1:23</span>How it was built: brief, CLAD with the Lens Studio MCP, LEAF</button></li>
+    <li><button type="button" data-t="120"><span>2:00</span>What the preview proves, and what it can't</button></li>
+  </ol>
+</section>
+
+<section class="stop" id="look" data-stop="look" aria-labelledby="look-title">
+  <div class="stop-head">
+    <p class="eyebrow">Stop 2 &middot; one look</p>
+    <h2 id="look-title">Hold for 1.5&nbsp;s. Contact lands.</h2>
+  </div>
+  <div class="ba">
+    <figure class="ba-fig">
+      <img src="/media/contact-before-560.webp" srcset="/media/contact-before-560.webp 560w, /media/contact-before-1000.webp 1000w" sizes="(min-width: 960px) 380px, 44vw" width="560" height="712" loading="lazy" decoding="async" alt="Lens Studio preview: a seated low-poly listener, slumped and translucent pale blue, with a white ring a little under half filled around its head.">
+      <figcaption><b class="st-before">Faded.</b> 15&nbsp;s after the view left, slumped and pale. The ring counts the held look.</figcaption>
+    </figure>
+    <div class="ba-mid" aria-hidden="true"><span class="ba-num">1.5&thinsp;s</span><svg viewBox="0 0 80 12"><path d="M0 6h72M66 1l7 5-7 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></div>
+    <figure class="ba-fig">
+      <img src="/media/contact-after-560.webp" srcset="/media/contact-after-560.webp 560w, /media/contact-after-1000.webp 1000w" sizes="(min-width: 960px) 380px, 44vw" width="560" height="712" loading="lazy" decoding="async" alt="The same listener and camera pose, now upright and lit warm amber, the ring closed around its head.">
+      <figcaption><b class="st-after">Landed.</b> Warm and upright again; it nods, its second nod of the run.</figcaption>
+    </figure>
+  </div>
+  <p class="logline"><code>PANDANG landed 5 t=24.61 frame_t=24.61 nods=2</code> <a href="https://github.com/edycutjong/pandang/blob/main/evidence/demo-takes-2026-11-29.log#L40" rel="noopener">evidence/demo-takes-2026-11-29.log:40</a></p>
+  <p class="cap">Same camera pose, two moments of the LEAF <code>capture_take1</code> run in the Lens Studio preview. To play the 1.5&nbsp;s itself, hold the card at the top.</p>
+</section>
+
+<section class="stop" id="debrief" data-stop="debrief" aria-labelledby="debrief-title">
+  <div class="stop-head">
+    <p class="eyebrow">Stop 3 &middot; the debrief</p>
+    <h2 id="debrief-title">End the talk. The room keeps score.</h2>
+  </div>
+  <div class="debrief">
+    <figure class="db db-fail">
+      <img src="/media/debrief-39-700.webp" srcset="/media/debrief-39-700.webp 700w, /media/debrief-39-1392.webp 1392w" sizes="(min-width: 1100px) 540px, 92vw" width="700" height="547" loading="lazy" decoding="async" alt="Lens Studio preview debrief, camera stepped back 4 m: 39% in large linen-white wood type; two listeners on the left still warm, two on the right faded to translucent pale blue.">
+      <figcaption>
+        <span class="db-num">39&thinsp;%</span>
+        <span class="db-t"><b>Favoured one side.</b> 28.6&nbsp;s, two listeners never looked at. Fails: no applause.</span>
+        <a class="db-src" href="https://github.com/edycutjong/pandang/blob/main/evidence/demo-takes-2026-11-29.log#L43" rel="noopener"><code>pass=false glow=0.45,0.62,0.71,0.00,0.00,0.59</code> log:43</a>
+      </figcaption>
+    </figure>
+    <figure class="db db-pass">
+      <img src="/media/debrief-85-700.webp" srcset="/media/debrief-85-700.webp 700w, /media/debrief-85-1392.webp 1392w" sizes="(min-width: 1100px) 540px, 92vw" width="700" height="547" loading="lazy" decoding="async" alt="The same stepped-back view after the passing run: 85% in large amber wood type above four warm seated listeners, every one lit.">
+      <figcaption>
+        <span class="db-num">85&thinsp;%</span>
+        <span class="db-t"><b>Every listener in turn,</b> about 2&nbsp;s each. 90.3&nbsp;s. Passes: applause.</span>
+        <a class="db-src" href="https://github.com/edycutjong/pandang/blob/main/evidence/demo-takes-2026-11-29.log#L114" rel="noopener"><code>pass=true glow=0.91,0.89,0.86,0.85,0.83,0.81</code> log:114</a>
+      </figcaption>
+    </figure>
+  </div>
+  <p class="cap">Both frames: Lens Studio preview, same camera stepped back 4&nbsp;m, four of the six listeners in view. Coverage is the average share of the talk the listeners stayed warm; the number is floored (0.394 shows 39&nbsp;%, 0.858 shows 85&nbsp;%). 70&nbsp;% passes.</p>
+</section>
+
+<section class="stop" id="source" data-stop="source" aria-labelledby="source-title">
+  <div class="stop-head">
+    <p class="eyebrow">Stop 4 &middot; the source</p>
+    <h2 id="source-title">Read what was built, and how.</h2>
+  </div>
+  <ul class="cards">
+    <li><a class="card" href="https://github.com/edycutjong/pandang" rel="noopener"><span class="card-k">Repository</span><span class="card-t">github.com/edycutjong/pandang</span><span class="card-d">The Lens Studio project, LEAF scenarios, the run logs behind every number here.</span></a></li>
+    <li><a class="card" href="https://github.com/edycutjong/pandang/tree/main/prompts" rel="noopener"><span class="card-k">10 CLAD prompts</span><span class="card-t">prompts/, in order</span><span class="card-d">Every prompt sent to CLAD while it drove Lens Studio, as sent.</span></a></li>
+    <li><a class="card" href="https://github.com/edycutjong/pandang/blob/main/devpost/design-brief.md" rel="noopener"><span class="card-k">The plan-lens brief</span><span class="card-t">devpost/design-brief.md</span><span class="card-d">The one spatial moment, the stand-in seats and five done criteria.</span></a></li>
+  </ul>
+</section>
+
+<section class="receipts" id="receipts" aria-labelledby="receipts-title">
+  <div class="receipts-in">
+    <h2 id="receipts-title">Receipts</h2>
+    <p class="lede">Every number is a line in a run log in the repo. Follow the source under each.</p>
+    <ul class="rc">
+      <li class="rc-cell rc-wide">
+        <span class="rc-num"><span data-count="12">12</span><span class="rc-of">/12</span></span>
+        <span class="rc-l">LEAF scenarios passed in the Lens Studio preview, 0 failed</span>
+        <a class="rc-src" href="https://github.com/edycutjong/pandang/blob/main/evidence/leaf-2026-11-29-p6b.log" rel="noopener">evidence/leaf-2026-11-29-p6b.log</a>
+      </li>
+      <li class="rc-cell rc-pair">
+        <span class="rc-num"><span class="pass" data-count="0.889" data-dec="3">0.889</span><span class="rc-vs">vs</span><span class="fail" data-count="0.471" data-dec="3">0.471</span></span>
+        <span class="rc-l">Even attention passes; ignoring half the room fails</span>
+        <a class="rc-src" href="https://github.com/edycutjong/pandang/blob/main/evidence/leaf-2026-11-29-p6b.log#L51-L53" rel="noopener">leaf-2026-11-29-p6b.log:51, :53</a>
+      </li>
+      <li class="rc-cell">
+        <span class="rc-num"><span data-count="21">21</span><span class="rc-vs">+</span><span data-count="17">17</span></span>
+        <span class="rc-l">Pure checks also pass under Node, outside Lens Studio</span>
+        <a class="rc-src" href="https://github.com/edycutjong/pandang/blob/main/evidence/pure-node-2026-11-28.log#L23" rel="noopener">pure-node-2026-11-28.log:23, :41</a>
+      </li>
+      <li class="rc-cell">
+        <span class="rc-num"><span class="rc-le">&le;</span>0.001</span>
+        <span class="rc-l">TypeScript model vs an independent Python reference, on all 16 fixtures</span>
+        <a class="rc-src" href="https://github.com/edycutjong/pandang/blob/main/evidence/leaf-2026-11-29-p6b.log#L6-L21" rel="noopener">leaf-2026-11-29-p6b.log:6&ndash;21</a>
+      </li>
+      <li class="rc-cell">
+        <span class="rc-num"><span data-count="10">10</span></span>
+        <span class="rc-l">CLAD prompts published, in the order sent</span>
+        <a class="rc-src" href="https://github.com/edycutjong/pandang/blob/main/prompts/README.md" rel="noopener">prompts/README.md</a>
+      </li>
+      <li class="rc-cell rc-pair">
+        <span class="rc-num"><span class="pass" data-count="85">85</span><span class="rc-u">%</span><span class="rc-vs">vs</span><span class="fail" data-count="39">39</span><span class="rc-u">%</span></span>
+        <span class="rc-l">The demo's two takes: every listener in turn, then one side favoured</span>
+        <a class="rc-src" href="https://github.com/edycutjong/pandang/blob/main/evidence/demo-takes-2026-11-29.log#L114" rel="noopener">demo-takes-2026-11-29.log:114, :43</a>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="rules" id="rules" aria-labelledby="rules-title">
+  <div class="rules-text">
+    <h2 id="rules-title">Six listeners, four rules.</h2>
+    <p class="lede">Six seats in a 120&deg; arc, 2.5&nbsp;m out. Head direction is the only input while you talk; Start and End are one pinch each.</p>
+    <ol class="rule-list">
+      <li><span class="rl-n">1.5&thinsp;s</span><span>Hold your view on a listener and <b class="st-after">contact lands</b>: it warms and nods. A shorter glance does nothing.</span></li>
+      <li><span class="rl-n">8&thinsp;s</span><span>After your last look, it starts to <b class="st-before">cool</b>.</span></li>
+      <li><span class="rl-n">15&thinsp;s</span><span>Faded to 30&nbsp;%, with <b>one chime</b> from a sound source at its own seat.</span></li>
+      <li><span class="rl-n">End</span><span>Each listener glows for its share of the talk spent warm, under one coverage number. <b class="st-after">70&nbsp;% passes</b> and they applaud; below, the dim seats pulse once.</span></li>
+    </ol>
+    <p class="cap">All thresholds live in <a href="https://github.com/edycutjong/pandang/blob/main/Assets/Scripts/PandangConfig.ts" rel="noopener"><code>PandangConfig.ts</code></a>.</p>
+  </div>
+
+  <figure class="toy" id="toy" aria-labelledby="toy-cap">
+    <div class="toy-bar">
+      <span class="toy-k">Try the rules</span>
+      <span class="toy-clock" aria-hidden="true">run <b id="toy-t">0.0</b> s</span>
+    </div>
+    <svg id="toy-svg" class="toy-svg" viewBox="0 0 640 410" role="application" tabindex="0" aria-label="Seat plan seen from above: six listeners in an arc, you at the bottom. Move the pointer, drag, or use the left and right arrow keys to turn your head." aria-describedby="toy-help">
+      <defs>
+        <radialGradient id="cone-g" cx="0.5" cy="1" r="1"><stop offset="0" stop-color="#FFB861" stop-opacity=".32"/><stop offset="1" stop-color="#FFB861" stop-opacity="0"/></radialGradient>
+      </defs>
+      <g class="toy-arc" aria-hidden="true"><path d="M 60.2 222 A 300 300 0 0 1 579.8 222" fill="none"/></g>
+      <path id="toy-cone" class="toy-cone" d="M320 380 L320 380" aria-hidden="true"/>
+      <line id="toy-aim" class="toy-aimline" x1="320" y1="380" x2="320" y2="60" aria-hidden="true"/>
+      <g id="toy-seats"></g>
+      <g class="toy-you" aria-hidden="true"><circle cx="320" cy="380" r="9"/><text x="320" y="404" text-anchor="middle">you</text></g>
+      <g id="toy-verdict" class="toy-verdict" aria-hidden="true"><text id="toy-num" x="320" y="262" text-anchor="middle"></text><text id="toy-sub" x="320" y="292" text-anchor="middle"></text></g>
+    </svg>
+    <div class="toy-meter" aria-hidden="true"><span class="toy-meter-fill" id="toy-meter"></span><span class="toy-meter-pass"></span></div>
+    <div class="toy-ctl">
+      <button type="button" class="btn btn-ink" id="toy-btn">Start</button>
+      <span class="toy-cov" id="toy-cov" aria-live="polite">coverage so far &mdash;</span>
+    </div>
+    <p class="toy-help" id="toy-help">Turn with the pointer, a horizontal drag, or &larr; &rarr;. The amber wedge is a 32&deg; field of view: one or two listeners at a time.</p>
+    <figcaption id="toy-cap" class="cap">A sketch, not the Lens: no room, no head, no sound, yaw only. It runs <a href="/judge/attention.js"><code>attention.js</code></a>, a JavaScript copy of <code>AttentionModel.ts</code> with the Lens's constants.</figcaption>
+  </figure>
+
+  <div class="replay" id="replay">
+    <div class="replay-head">
+      <p class="replay-t">Check the copy: replay the repo's 16 reference timelines in your browser and compare each result with the logged TypeScript run.</p>
+      <button type="button" class="btn" id="replay-btn">Run the 16 fixtures</button>
+    </div>
+    <pre class="term" id="replay-out" tabindex="0" aria-label="Fixture replay output" hidden></pre>
+    <p class="replay-sum" id="replay-sum" role="status" aria-live="polite"></p>
+  </div>
+</section>
+
+<section class="glasses" id="glasses" aria-labelledby="glasses-title">
+  <div class="glasses-text">
+    <h2 id="glasses-title">Why it needs glasses</h2>
+    <p>A screen puts the whole audience in one rectangle, so you stare at one spot again. Pandang spreads six listeners across the room at real scale. The preview shows about 32&deg; of a 120&deg; arc, so one or two are in view at a time: you turn your head to find the rest, hands free.</p>
+    <p>The ones out of view reach you another way. Each fading listener chimes from a sound source at its own seat.</p>
+  </div>
+  <figure class="broll">
+    <video id="broll" class="broll-v" muted loop playsinline preload="none" width="960" height="1060" poster="/media/broll-poster.webp" aria-label="Silent loop from the Lens Studio preview: a look lands on a seated listener, listeners left alone fade, the view turns back and wins one back, then the 39 percent debrief.">
+      <source src="/media/broll.webm" type="video/webm">
+      <source src="/media/broll.mp4" type="video/mp4">
+    </video>
+    <button type="button" class="broll-play" id="broll-btn" aria-pressed="false">Play loop</button>
+    <figcaption class="cap">Lens Studio preview, scripted view from a LEAF run, no headset, silent: an 11.5&nbsp;s cut of the demo's uncut first run. Speeds are labelled on every frame.</figcaption>
+  </figure>
+  <figure class="arch">
+    <a href="/media/architecture.png" class="arch-link">
+      <img src="/media/architecture-1280.webp" srcset="/media/architecture-1280.webp 1280w, /media/architecture-1920.webp 1920w" sizes="(min-width: 1200px) 1100px, 94vw" width="1280" height="912" loading="lazy" decoding="async" alt="Architecture as built: MainButtonUI presses into PandangController; every frame it reads the view (GazeSource), resolves which listener it is on (AimResolver), steps the AttentionModel and renders six ListenerViews; AudioCues plays the fade chime and applause; DebriefUI shows the number; LEAF tests drive and check it.">
+    </a>
+    <figcaption class="cap">Under the Lens: every box is a file in <code>Assets/</code>. Open the full-size diagram; source <code>docs/architecture.html</code>.</figcaption>
+  </figure>
+</section>
+
+<section class="built" id="built" aria-labelledby="built-title">
+  <h2 id="built-title">Planned, prompted, tested, judged, fixed.</h2>
+  <ol class="steps">
+    <li><span class="sn">Plan</span><p>The <code>plan-lens</code> interview wrote the brief: the one spatial moment, stand-in seats for your furniture, five done criteria.</p></li>
+    <li><span class="sn">Prompt</span><p>CLAD drove Lens Studio over the Lens Studio MCP in 10 prompted turns. Between turns, smaller fixes went in directly with Claude Code; the commit history shows both.</p></li>
+    <li><span class="sn">Test</span><p>Every done criterion became a LEAF scenario. From turn 05 on, CLAD re-ran the suite in the same turn: 12 of 12 pass in the preview.</p></li>
+    <li><span class="sn">Judge</span><p>CLAD's own <code>lens-evaluation</code> skill (five AI judge personas, not people) scored visual quality lowest.</p></li>
+    <li><span class="sn">Fix</span><p>Prompts 08&ndash;10 turned its notes into design changes: seated, solid, alive. LEAF stayed 12/12 after each turn.</p></li>
+  </ol>
+  <blockquote class="quote">
+    <p>&ldquo;The attention model runs like a Swiss watch; the audience is six chess pawns that blush on cue.&rdquo;</p>
+    <footer>the critic persona, <a href="https://github.com/edycutjong/pandang/blob/main/evidence/lens-evaluation-2026-11-29.md#L14" rel="noopener">evidence/lens-evaluation-2026-11-29.md</a></footer>
+  </blockquote>
+  <div class="pawns">
+    <figure>
+      <img src="/media/pawns-before-edcaea9.webp" width="398" height="640" loading="lazy" decoding="async" alt="Before: two translucent white pawn-like figures without arms, either side of the End button.">
+      <figcaption><b>Before prompt 08.</b> Build <code>edcaea9</code>, the one lens-evaluation scored: a frame from its own preview capture.</figcaption>
+    </figure>
+    <figure>
+      <img src="/media/seated-after-prompt10.webp" width="559" height="900" loading="lazy" decoding="async" alt="After: two solid oat-coloured low-poly listeners seated on cushion blocks, hands on their laps, either side of the End button.">
+      <figcaption><b>After prompt 10.</b> The same default view after Start, Lens Studio preview.</figcaption>
+    </figure>
+  </div>
+  <ol class="prompts" aria-label="The ten CLAD prompts">
+    <li><a href="https://github.com/edycutjong/pandang/blob/main/prompts/01-basic-flow.md" rel="noopener"><span class="pn">01</span>Basic flow<span class="pa">specs-experience-builder</span></a></li>
+    <li><a href="https://github.com/edycutjong/pandang/blob/main/prompts/02-first-leaf-scenario.md" rel="noopener"><span class="pn">02</span>First LEAF scenario<span class="pa">live-lens-tester</span></a></li>
+    <li><a href="https://github.com/edycutjong/pandang/blob/main/prompts/03-the-fade-chime.md" rel="noopener"><span class="pn">03</span>The fade chime<span class="pa">step-music</span></a></li>
+    <li><a href="https://github.com/edycutjong/pandang/blob/main/prompts/04-the-applause.md" rel="noopener"><span class="pn">04</span>The applause<span class="pa">step-sfx</span></a></li>
+    <li><a href="https://github.com/edycutjong/pandang/blob/main/prompts/05-leaf-scenarios-for-done-criteria-2-5.md" rel="noopener"><span class="pn">05</span>LEAF scenarios for done criteria 2&ndash;5<span class="pa">live-lens-tester</span></a></li>
+    <li><a href="https://github.com/edycutjong/pandang/blob/main/prompts/06-lows-audio-queue-leaf-room-floor-fit.md" rel="noopener"><span class="pn">06</span>Audio queue, room-floor fit<span class="pa">live-lens-tester</span></a></li>
+    <li><a href="https://github.com/edycutjong/pandang/blob/main/prompts/07-coverage-number-on-the-arc-centre.md" rel="noopener"><span class="pn">07</span>Coverage number on the arc centre<span class="pa">live-lens-tester</span></a></li>
+    <li><a href="https://github.com/edycutjong/pandang/blob/main/prompts/08-polish-warm-seated-alive-listeners.md" rel="noopener"><span class="pn">08</span>Polish: warm, seated, alive listeners<span class="pa">live-lens-tester</span></a></li>
+    <li><a href="https://github.com/edycutjong/pandang/blob/main/prompts/09-polish-legible-button-solid-waiting.md" rel="noopener"><span class="pn">09</span>Polish: legible button, solid waiting<span class="pa">live-lens-tester</span></a></li>
+    <li><a href="https://github.com/edycutjong/pandang/blob/main/prompts/10-polish-one-clean-silhouette.md" rel="noopener"><span class="pn">10</span>Polish: one clean silhouette<span class="pa">live-lens-tester</span></a></li>
+  </ol>
+</section>
+
+<section class="repro" id="reproduce" aria-labelledby="repro-title">
+  <h2 id="repro-title">Run it yourself</h2>
+  <div class="repro-cols">
+    <div class="repro-col">
+      <h3>With Lens Studio 5.25 or newer</h3>
+      <ol class="repro-steps">
+        <li>Clone the repo and open <code>Pandang.esproj</code>.</li>
+        <li>In the Preview, press Start. Right-drag (or hold Shift) to look; a click is the pinch.</li>
+        <li>Hold the view on a listener for 1.5&nbsp;s. Look away from the others for 15&nbsp;s.</li>
+        <li>Open the LEAF panel and run the 12 scenarios.</li>
+      </ol>
+    </div>
+    <div class="repro-col">
+      <h3>Without Lens Studio</h3>
+      <div class="code">
+        <pre id="repro-code"><code>git clone https://github.com/edycutjong/pandang.git
+cd pandang
+# the 21 + 17 pure checks, under Node
+tests/node/run-pure.sh
+# the Python reference, byte for byte
+tests/reference/check-fixtures.sh</code></pre>
+        <button type="button" class="copy" data-copy="repro-code">Copy</button>
+      </div>
+      <p class="cap">Needs Node (with <code>tsc</code> or <code>npx</code>) and Python 3.</p>
+    </div>
+  </div>
+</section>
+
+<section class="limits" id="limits" aria-labelledby="limits-title">
+  <div class="limits-in">
+    <h2 id="limits-title">What the preview can&rsquo;t prove</h2>
+    <ol class="lim">
+      <li><b>Preview only.</b> No Spectacles device was available. Every run on this page is the Lens Studio preview, with the view turned by the mouse or by a script.</li>
+      <li><b>Head direction, not eye gaze.</b> A look counts when the centre of your view is within 10&deg; of a listener.</li>
+      <li><b>Feel unproven.</b> How 1.5&nbsp;s feels on a real head while talking, how the number reads at 2.5&nbsp;m, and whether you can hear a chime&rsquo;s direction: only glasses can tell.</li>
+      <li><b>The seats are stand-ins.</b> Six cushion blocks stand in for your sofa and chairs; the Lens does not find furniture.</li>
+      <li><b>The pace is strict.</b> With the brief&rsquo;s timings, a relaxed 3&nbsp;s look per listener fails at every run length from 30&nbsp;s to 3&nbsp;minutes (0.489 to 0.612), and even a brisk lap leaves each listener 10 to 12&nbsp;s between looks, so everyone starts to cool every lap. We kept the brief&rsquo;s numbers rather than tune the result. <a href="https://github.com/edycutjong/pandang/blob/main/evidence/reference-model-2026-11-29.log#L32-L37" rel="noopener">reference-model log</a></li>
+    </ol>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="foot-in">
+    <ul class="foot-links">
+      <li><a href="https://github.com/edycutjong/pandang" rel="noopener">Repository</a></li>
+      <li><a href="https://learn-specs.devpost.com/" rel="noopener">Learn AR with SPECS on Devpost</a></li>
+      <li><a href="#watch">Demo video</a></li>
+      <li><a href="https://github.com/edycutjong/pandang/blob/main/devpost/design-brief.md" rel="noopener">The brief</a></li>
+      <li><a href="https://github.com/edycutjong/pandang/tree/main/prompts" rel="noopener">The prompts</a></li>
+      <li><a href="https://github.com/edycutjong/pandang/tree/main/evidence" rel="noopener">Evidence logs</a></li>
+    </ul>
+    <p>Built for Learn AR with SPECS (Round 2). Code under the <a href="https://github.com/edycutjong/pandang/blob/main/LICENSE" rel="noopener">MIT licence</a>. Fonts keep their own licences: Ultra (<a href="/fonts/Ultra-Apache-2.0.txt">Apache 2.0</a>) and Lexend (<a href="/fonts/Lexend-OFL-1.1.txt">SIL OFL 1.1</a>). An independent hackathon entry; Spectacles and Lens Studio are Snap Inc. products.</p>
+  </div>
+</footer>
+</body>
+</html>

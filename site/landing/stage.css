@@ -1,0 +1,55 @@
+/* Pandang stage: shared by / and /pitch. Colours come from the Lens's own constants (PandangConfig.ts) via
+   CSS variables that stage.js sets per listener; facet shades are the Lens's three buckets (0.84, 0.92, 1.0). */
+.stage-svg { display: block; width: 100%; height: auto; overflow: visible; -webkit-user-select: none; user-select: none;
+  -webkit-touch-callout: none; touch-action: pan-y; }
+.stage-svg .wall { fill: rgba(247, 237, 224, 0.028); }
+.stage-svg .skirting { stroke: rgba(247, 237, 224, 0.12); stroke-width: 1.5; }
+.stage-svg .boards line { stroke: rgba(247, 237, 224, 0.05); stroke-width: 1; }
+.stage-svg .arcline { fill: none; stroke: rgba(247, 237, 224, 0.13); stroke-width: 1.2; stroke-dasharray: 2 7; }
+.stage-svg .cone { opacity: 0.55; transition: opacity 0.25s; pointer-events: none; }
+.stage-svg .cone.on { opacity: 1; }
+.stage-svg .num { font-family: var(--font-display); font-size: 172px; fill: var(--ink); letter-spacing: -0.01em;
+  font-variant-numeric: lining-nums; pointer-events: none; }
+.stage-svg .num.pass { fill: var(--after); }
+.stage-svg .you circle { fill: var(--ink); }
+.stage-svg .you text { font: 500 15px/1 var(--font-body); fill: var(--muted); letter-spacing: 0.08em; }
+.stage-svg .shadow { fill: rgba(0, 0, 0, 0.45); }
+.lsn .pool { opacity: var(--bloom); pointer-events: none; }
+
+.lsn { --body: rgb(233 211 184); --head: rgb(233 211 184); --gem: rgb(233 211 184); --fig-a: 0.95;
+  --seat: rgb(168 153 138); --seat-a: 0.7; --bloom: 0; --ring: 0; --ring-on: 0; }
+.lsn .seat { opacity: var(--seat-a); }
+.lsn .s1 { fill: color-mix(in srgb, var(--seat) 84%, #000); }
+.lsn .s2 { fill: color-mix(in srgb, var(--seat) 92%, #000); }
+.lsn .s3 { fill: var(--seat); }
+.lsn .fig { opacity: var(--fig-a); }
+/* facet seams: each facet is stroked in its own fill, so anti-aliasing does not draw dark lines between them */
+.lsn .fig :is(polygon, path) { stroke-width: 0.5; stroke-linejoin: round; }
+.lsn .b1 { fill: color-mix(in srgb, var(--body) 84%, #000); stroke: color-mix(in srgb, var(--body) 84%, #000); }
+.lsn .b2 { fill: color-mix(in srgb, var(--body) 92%, #000); stroke: color-mix(in srgb, var(--body) 92%, #000); }
+.lsn .b3 { fill: var(--body); stroke: var(--body); }
+.lsn .h1 { fill: color-mix(in srgb, var(--head) 84%, #000); stroke: color-mix(in srgb, var(--head) 84%, #000); }
+.lsn .h2 { fill: color-mix(in srgb, var(--head) 92%, #000); stroke: color-mix(in srgb, var(--head) 92%, #000); }
+.lsn .h3 { fill: var(--head); stroke: var(--head); }
+.lsn .g1 { fill: color-mix(in srgb, var(--gem) 84%, #000); stroke: color-mix(in srgb, var(--gem) 84%, #000); }
+.lsn .g2 { fill: color-mix(in srgb, var(--gem) 92%, #000); stroke: color-mix(in srgb, var(--gem) 92%, #000); }
+.lsn .g3 { fill: var(--gem); stroke: var(--gem); }
+.lsn .bloom { opacity: var(--bloom); mix-blend-mode: screen; pointer-events: none; }
+.lsn .rim { pointer-events: none; }
+.lsn .rim circle { fill: none; }
+.lsn .rim .track { stroke: rgba(247, 237, 224, 0.3); opacity: var(--ring-on); transition: opacity 0.2s; }
+.lsn .rim .fill { stroke: #F7EDE0; stroke-dasharray: 100; stroke-dashoffset: calc(100 - 100 * var(--ring));
+  opacity: var(--ring-on); stroke-linecap: butt; }
+.lsn .rim .burst { stroke: #F7EDE0; opacity: 0; }
+.lsn .ripple { fill: none; stroke: var(--before); stroke-width: 3; opacity: 0; pointer-events: none; vector-effect: non-scaling-stroke; }
+.lsn .hit { fill: transparent; stroke: none; cursor: crosshair; outline: none; }
+.lsn .hit:focus-visible { stroke: var(--ink); stroke-width: 2; stroke-dasharray: 5 5; vector-effect: non-scaling-stroke; }
+[data-phase="debrief"] .lsn .hit, [data-phase="recorded"] .lsn .hit { cursor: default; }
+
+.plan-svg { display: block; width: 100%; height: auto; }
+.plan-svg .plan-arc { fill: none; stroke: rgba(247, 237, 224, 0.16); stroke-dasharray: 2 6; }
+.plan-svg .halo { fill: none; stroke-width: 2; }
+.plan-svg .plan-v { font: 500 14px/1 var(--font-data); fill: var(--ink); font-variant-numeric: tabular-nums; }
+.plan-svg .plan-v.cold { fill: var(--before); }
+.plan-svg .plan-you { fill: var(--ink); }
+.plan-svg .plan-lab { font: 500 12px/1 var(--font-body); fill: var(--muted); letter-spacing: 0.08em; }

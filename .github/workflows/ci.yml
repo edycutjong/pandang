@@ -1,0 +1,164 @@
+name: CI/CD Pipeline
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  # ── STAGE 1: Lens logic (the same pure checks LEAF runs in the Lens Studio preview) ──
+  lens-logic:
+    name: "Stage 1 · Lens logic (Node + Python reference)"
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node-version: ${{ github.event_name == 'push' && fromJSON('[20, 22]') || fromJSON('[22]') }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install TypeScript
+        run: npm install -g typescript@5
+      - name: Pure checks (model_reference 21 + aim_resolver_gaps 17)
+        run: bash tests/node/run-pure.sh
+      - name: Exhaustive aim sweep (6.4 M view directions, 5 invariants)
+        run: bash tests/node/aim-sweep.sh
+      - name: Reference model regenerates the LEAF fixtures byte for byte
+        run: bash tests/reference/check-fixtures.sh
+      - name: Strict typecheck of the pure Lens modules
+        run: |
+          out=$(mktemp -d)
+          tsc --strict --noEmit --target es2019 --module commonjs --skipLibCheck --rootDir Assets --outDir "$out" Assets/Tests/PureChecks.ts
+
+  # ── STAGE 2: Security (parallel with Stage 1) ──
+  secret-scan:
+    name: "Stage 2 · Secret scan (gitleaks, full history)"
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  dependency-audit:
+    name: "Stage 2 · Dependency audit (web tests)"
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: web-tests
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: web-tests/package-lock.json
+      - run: npm ci
+      - name: npm audit (high + critical)
+        run: npm audit --audit-level=high
+
+  # ── STAGE 3: Site build check ──
+  site:
+    name: "Stage 3 · Site integrity (every local link resolves)"
+    needs: [lens-logic]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check local references in site/
+        run: python3 -I web-tests/check_site.py site
+
+  # ── STAGE 4: E2E (Playwright against the static site) ──
+  e2e:
+    name: "Stage 4 · E2E (Playwright)"
+    needs: [site]
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: web-tests
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: web-tests/package-lock.json
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npx playwright test
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: playwright-report
+          path: |
+            web-tests/playwright-report/
+            web-tests/test-results/
+          retention-days: 7
+
+  # ── STAGE 5: Performance + accessibility (Lighthouse CI) ──
+  performance:
+    name: "Stage 5 · Lighthouse CI"
+    needs: [site]
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: web-tests
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: web-tests/package-lock.json
+      - run: npm ci
+      - run: npx lhci autorun
+
+  # ── STAGE 6: Deploy (main only, after every gate) ──
+  deploy:
+    name: "Stage 6 · Deploy to pandang.edycu.dev"
+    needs: [lens-logic, secret-scan, dependency-audit, site, e2e, performance]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment:
+      name: production
+      url: https://pandang.edycu.dev
+    env:
+      VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+      VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+      VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Deploy site/ with the Vercel CLI
+        if: env.VERCEL_TOKEN != ''
+        run: |
+          npm install -g vercel@latest
+          cd site
+          vercel pull --yes --environment=production --token="$VERCEL_TOKEN"
+          vercel deploy --prod --yes --token="$VERCEL_TOKEN"
+      - name: Smoke-test the live judge page
+        run: |
+          sleep 10
+          for p in / /judge /pitch; do
+            code=$(curl -s -o /dev/null -w '%{http_code}' "https://pandang.edycu.dev$p")
+            echo "$p -> $code"; test "$code" = 200
+          done

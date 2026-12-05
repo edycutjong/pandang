@@ -52,7 +52,7 @@ Six plain low-poly listeners sit on cushion seats in a 120° arc, 2.5 m in front
 
 The product is the audience; no hand input is needed while you talk (Start and End are one pinch each). No speech is recorded or analysed, and nothing is saved.
 
-Typical VR public-speaking simulators replace your room with a virtual venue. On glasses, the audience would sit in your own room (the preview shows Lens Studio's stock room). The glasses show only one or two listeners at a time, so the ones out of view need another way to reach you: each fading listener plays a chime from a sound source at its own seat.
+VR public-speaking trainers put you in a virtual venue: [VirtualSpeech](https://virtualspeech.com/) has you "present to a virtual audience, from a 1:1 pitch to a conference stage", and [Ovation](https://www.ovationvr.com/) offers venues from a boardroom and a classroom to a hotel conference room. On glasses, the audience would sit in your own room (the preview shows Lens Studio's stock room). The glasses show only one or two listeners at a time, so the ones out of view need another way to reach you: each fading listener plays a chime from a sound source at its own seat.
 
 ## 🏗️ Architecture & Tech Stack
 

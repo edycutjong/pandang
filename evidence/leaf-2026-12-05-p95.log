@@ -1,0 +1,63 @@
+# LEAF full run, frame-time p95 added to dtStats, preview, Lens Studio 5.25.0, build HEAD 8caf6c2 + PandangLive.ts dt_p95 (Assets/Scene.scene has uncommitted plugin churn, not committed).
+# Extracted from the Lens Studio log (PANDANG_TEST result lines + scenario verdicts; per-look timing lines omitted). Live coverage varies with frame timing.
+PANDANG_TEST start_spawns_arc OK seats=6 label=End phase=running
+PASSED: start_spawns_arc
+PANDANG_TEST model_reference OK fixture params match PandangConfig | fixture N=6 SEATS=6 (regenerate AttentionFixtures.ts if the config changed)
+PANDANG_TEST model_reference OK S1_glance_1.2s_then_away | coverage ts=0.0000 ref=0.0000 |d|=0.0000 nods=0,0,0,0,0,0 chimes=0,0,0,0,0,0 pass=false
+PANDANG_TEST model_reference OK S1_dwell_1.6s | coverage ts=0.1106 ref=0.1111 |d|=0.0005 nods=0,0,1,0,0,0 chimes=0,0,0,0,0,0 pass=false
+PANDANG_TEST model_reference OK S2_left_alone_20s | coverage ts=0.0965 ref=0.0966 |d|=0.0001 nods=1,0,0,0,0,0 chimes=1,1,1,1,1,1 pass=false
+PANDANG_TEST model_reference OK S2_win_back_at_19s | coverage ts=0.1046 ref=0.1048 |d|=0.0002 nods=2,0,0,0,0,0 chimes=1,1,1,1,1,1 pass=false
+PANDANG_TEST model_reference OK S3_round_robin_45s | coverage ts=0.7386 ref=0.7393 |d|=0.0007 nods=4,4,3,3,3,3 chimes=0,0,0,0,0,0 pass=true
+PANDANG_TEST model_reference OK S3_ignore_right_45s | coverage ts=0.4526 ref=0.4528 |d|=0.0002 nods=5,10,5,0,0,0 chimes=0,0,0,1,1,1 pass=false
+PANDANG_TEST model_reference OK S3_pingpong_45s | coverage ts=0.6384 ref=0.6389 |d|=0.0005 nods=2,4,4,4,4,2 chimes=2,2,0,0,1,1 pass=false
+PANDANG_TEST model_reference OK S4_round_robin_30s | coverage ts=0.6732 ref=0.6740 |d|=0.0008 nods=3,2,2,2,2,2 chimes=0,0,0,0,0,0 pass=false
+PANDANG_TEST model_reference OK S4_round_robin_fast_30s | coverage ts=0.7314 ref=0.7322 |d|=0.0008 nods=3,3,3,2,2,2 chimes=0,0,0,0,0,0 pass=true
+PANDANG_TEST model_reference OK S4_ignore_right_30s | coverage ts=0.4292 ref=0.4295 |d|=0.0003 nods=4,6,3,0,0,0 chimes=0,0,0,1,1,1 pass=false
+PANDANG_TEST model_reference OK S4_round_robin_60s | coverage ts=0.7711 ref=0.7717 |d|=0.0006 nods=5,5,5,4,4,4 chimes=0,0,0,0,0,0 pass=true
+PANDANG_TEST model_reference OK S4_ignore_right_60s | coverage ts=0.4642 ref=0.4644 |d|=0.0002 nods=7,13,7,0,0,0 chimes=0,0,0,1,1,1 pass=false
+PANDANG_TEST model_reference OK S4_pingpong_60s | coverage ts=0.6678 ref=0.6683 |d|=0.0005 nods=3,5,5,5,6,3 chimes=2,2,0,0,2,2 pass=false
+PANDANG_TEST model_reference OK S4_stare_centre_60s | coverage ts=0.1611 ref=0.1611 |d|=0.0000 nods=0,0,1,0,0,0 chimes=1,1,0,1,1,1 pass=false
+PANDANG_TEST model_reference OK S5_warm_glance_no_refresh | coverage ts=0.0965 ref=0.0966 |d|=0.0001 nods=1,0,0,0,0,0 chimes=1,1,1,1,1,1 pass=false
+PANDANG_TEST model_reference OK seat_coverage_pass_90s | coverage ts=0.8035 ref=0.8040 |d|=0.0005 nods=7,7,7,7,6,6 chimes=0,0,0,0,0,0 pass=true
+PANDANG_TEST model_reference OK formatCoverage 0.6999 | got 69% want 69%
+PANDANG_TEST model_reference OK formatCoverage 0.7 | got 70% want 70%
+PANDANG_TEST model_reference OK formatCoverage 0 | got 0% want 0%
+PANDANG_TEST model_reference OK formatCoverage 1 | got 100% want 100%
+PASSED: model_reference
+PANDANG_TEST aim_resolver_gaps OK gap width | bearing spacing 24.0 deg, cones 10 deg, gap 4.0 deg
+PANDANG_TEST aim_resolver_gaps OK seat 0, pitch -16, yaw err +9.5 aims | yaw -50.5 pitch -16.0 -> seat 0 (want seat 0)
+PANDANG_TEST aim_resolver_gaps OK seat 0, pitch -16, yaw err -9.5 aims | yaw -69.5 pitch -16.0 -> seat 0 (want seat 0)
+PANDANG_TEST aim_resolver_gaps OK seat 0, pitch -16, yaw err +10.5 nobody | yaw -49.5 pitch -16.0 -> nobody (want nobody)
+PANDANG_TEST aim_resolver_gaps OK seat 0, pitch -16, yaw err -10.5 nobody | yaw -70.5 pitch -16.0 -> nobody (want nobody)
+PANDANG_TEST aim_resolver_gaps OK seat 2, button-centre pitch -27.5, yaw -6: button blocks | yaw -6.0 pitch -27.5 -> nobody (want nobody)
+PANDANG_TEST aim_resolver_gaps OK seat 2, pitch -11, yaw -6: face height aims | yaw -6.0 pitch -11.0 -> seat 2 (want seat 2)
+PANDANG_TEST aim_resolver_gaps OK level view, seat 0, yaw err +5.5 aims | yaw -54.5 pitch 0.0 -> seat 0 (want seat 0)
+PANDANG_TEST aim_resolver_gaps OK level view, seat 0, yaw err -5.5 aims | yaw -65.5 pitch 0.0 -> seat 0 (want seat 0)
+PANDANG_TEST aim_resolver_gaps OK level view, seat 0, yaw err +6.5 nobody | yaw -53.5 pitch 0.0 -> nobody (want nobody)
+PANDANG_TEST aim_resolver_gaps OK level view, seat 0, yaw err -6.5 nobody | yaw -66.5 pitch 0.0 -> nobody (want nobody)
+PANDANG_TEST aim_resolver_gaps OK level view, seat 5, yaw err -6.5 nobody | yaw 53.5 pitch 0.0 -> nobody (want nobody)
+PANDANG_TEST aim_resolver_gaps OK gap between seats 3|4, pitch -16, mid | yaw 24.0 pitch -16.0 -> nobody (want nobody)
+PANDANG_TEST aim_resolver_gaps OK gap between seats 3|4, pitch -16, 10.5 past 3 | yaw 22.5 pitch -16.0 -> nobody (want nobody)
+PANDANG_TEST aim_resolver_gaps OK gap between seats 3|4, pitch -16, 9.5 past 3 aims | yaw 21.5 pitch -16.0 -> seat 3 (want seat 3)
+PANDANG_TEST aim_resolver_gaps OK gap mid, pitch -40 (below the span) nobody | yaw 24.0 pitch -40.0 -> nobody (want nobody)
+PANDANG_TEST aim_resolver_gaps OK ray through the button centre nobody | yaw 0.0 pitch -27.5 -> nobody (want nobody)
+PASSED: aim_resolver_gaps
+PANDANG_TEST dwell_lands OK attempt=1 offset_minus_dwell=0.021 frame_dt=0.021 | frames=176 dt_mean=0.022 dt_p50=0.021 dt_p95=0.027 dt_max=0.065 fps=45.353 order(ctrl_before_recorder/after)=176/0
+PASSED: dwell_lands
+PANDANG_TEST ignored_seat_cools OK attempt=1 t_left=2.043 warm@7.506 cooling@8.513 faded@15.516 chime@15.009 | frames=1021 dt_mean=0.023 dt_p50=0.021 dt_p95=0.029 dt_max=0.267 fps=42.627 order(ctrl_before_recorder/after)=1021/0
+PASSED: ignored_seat_cools
+PANDANG_TEST audio_cues_queue OK attempt=1 plays=0,1,3,4,2 cancelled=5 min_gap=0.806 skipped=0 | frames=881 dt_mean=0.022 dt_p50=0.021 dt_p95=0.028 dt_max=0.121 fps=44.513 order(ctrl_before_recorder/after)=881/0
+PASSED: audio_cues_queue
+PANDANG_TEST seat_coverage_pass looks=49 per_seat=9,8,8,8,8,8 end_pressed_from_t=90.042 T=90.155 | frames=4045 dt_mean=0.022 dt_p50=0.021 dt_p95=0.027 dt_max=0.100 fps=44.899 order(ctrl_before_recorder/after)=4045/0
+PANDANG_TEST seat_coverage_pass OK coverage=0.889 number=88% T=90.155 looks=49
+PASSED: seat_coverage_pass
+PANDANG_TEST seat_coverage_fail_reset kept=0,1,2 ignored=3,4,5 looks=33 T=60.932 | frames=2702 dt_mean=0.023 dt_p50=0.021 dt_p95=0.029 dt_max=0.079 fps=44.422 order(ctrl_before_recorder/after)=2702/0
+PANDANG_TEST seat_coverage_fail_reset OK coverage=0.471 number=47% T=60.932 looks=33
+PASSED: seat_coverage_fail_reset
+PANDANG_TEST probe_viewrig_gaze RESULT viewrig_turn_deg=30 viewDir_moved_deg=29.15 viewDir_yaw_delta_deg=30.00 turned=true
+PASSED: probe_viewrig_gaze
+PANDANG_TEST probe_ik_head RESULT avatar_ready=true head_max_turn_deg=13.98 phase=running trigger_error=none
+PASSED: probe_ik_head
+PANDANG_TEST number_on_arc_centre OK number on the arc centre after Start, End and Rehearse again
+PASSED: number_on_arc_centre
+PASSED: probe_number_size

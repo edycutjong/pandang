@@ -249,7 +249,7 @@ export class Live {
     for (let k = 1; k < f.length; k++) dts.push(f[k] - f[k - 1])
     dts.sort((a, b) => a - b)
     const mean = (f[f.length - 1] - f[0]) / dts.length
-    return "frames=" + f.length + " dt_mean=" + f3(mean) + " dt_p50=" + f3(dts[Math.floor(dts.length / 2)]) + " dt_max=" + f3(dts[dts.length - 1]) +
+    return "frames=" + f.length + " dt_mean=" + f3(mean) + " dt_p50=" + f3(dts[Math.floor(dts.length / 2)]) + " dt_p95=" + f3(dts[Math.min(dts.length - 1, Math.ceil(dts.length * 0.95) - 1)]) + " dt_max=" + f3(dts[dts.length - 1]) +
       " fps=" + f3(1 / mean) + " order(ctrl_before_recorder/after)=" + this.orderAfter + "/" + this.orderBefore
   }
 

@@ -13,7 +13,7 @@ The web version of this page, with the demo playing inline: **https://pandang.ed
 ## Receipts (every number is a line in a log in this repo)
 | | Number | Source |
 |---|---|---|
-| LEAF scenarios in the Lens Studio preview | **12 passed / 12, 0 failed** | [`evidence/leaf-2026-11-29-p6b.log`](evidence/leaf-2026-11-29-p6b.log) |
+| LEAF scenarios in the Lens Studio preview | **12 passed / 12, 0 failed** (re-run 2026-12-05 with frame-time p95: 27–29 ms) | [`evidence/leaf-2026-12-05-p95.log`](evidence/leaf-2026-12-05-p95.log), [`evidence/leaf-2026-11-29-p6b.log`](evidence/leaf-2026-11-29-p6b.log) |
 | Even attention vs ignoring half the room | **0.889 passes · 0.471 fails** | same log |
 | Pure checks, also under Node | **21 + 17** | [`evidence/pure-node-2026-11-28.log`](evidence/pure-node-2026-11-28.log) |
 | Exhaustive aim-resolver sweep | **6,413,381 view directions × 5 invariants, 0 violations** | [`evidence/aim-sweep-2026-12-05.log`](evidence/aim-sweep-2026-12-05.log) |

@@ -82,7 +82,7 @@ Prompt 08 was written from CLAD's own `lens-evaluation` skill: its five AI judge
 
 ## 🧪 Engineering Rigor
 
-Last full LEAF run in the Lens Studio preview, 12 scenarios, **12 passed, 0 failed** ([`evidence/leaf-2026-11-29-p6b.log`](evidence/leaf-2026-11-29-p6b.log)):
+Last full LEAF run in the Lens Studio preview, 12 scenarios, **12 passed, 0 failed** ([`evidence/leaf-2026-12-05-p95.log`](evidence/leaf-2026-12-05-p95.log); the earlier run is [`evidence/leaf-2026-11-29-p6b.log`](evidence/leaf-2026-11-29-p6b.log)). Frame time in the preview, over the five timed scenarios (176 to 4,045 frames each): **p50 21 ms, p95 27–29 ms**, worst single frame 65–267 ms, 42.6–45.4 fps. That is Lens Studio on a Mac, not a Spectacles device:
 
 | Scenario | Checks | Result |
 |---|---|---|

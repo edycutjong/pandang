@@ -11,8 +11,8 @@
     "ci": "npm run check:site && npm run e2e && npm run lighthouse"
   },
   "devDependencies": {
-    "@lhci/cli": "^0.16.1",
-    "@playwright/test": "^1.52.0"
+    "@lhci/cli": "^0.18.0",
+    "@playwright/test": "^1.66.1"
   },
   "overrides": {
     "@lhci/cli": {
